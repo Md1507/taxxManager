@@ -22,11 +22,14 @@ public sealed class EmailRecoveryHttpTests
     private const string Address = "alice@example.invalid";
 
     [Fact]
-    public async Task Disabled_recovery_has_no_entry_and_endpoints_are_unavailable()
+    public async Task Disabled_email_keeps_recovery_hub_but_email_endpoints_are_unavailable()
     {
         await using var host = await DemoHost.StartAsync(accounts: true);
         using var client = host.AccountClient();
-        Assert.DoesNotContain("Quên mật khẩu", Html(await client.GetStringAsync(Login)));
+        Assert.Contains("Quên mật khẩu", Html(await client.GetStringAsync(Login)));
+        var recovery = Html(await client.GetStringAsync("/tai-khoan/khoi-phuc-tai-khoan"));
+        Assert.Contains("Dùng mã dự phòng", recovery);
+        Assert.DoesNotContain("Gửi email khôi phục", recovery);
         foreach (var path in new[] { Forgot, "/tai-khoan/dat-lai-mat-khau", "/tai-khoan/xac-minh-email" })
             Assert.Equal(HttpStatusCode.NotFound, (await client.GetAsync(path)).StatusCode);
     }
@@ -116,6 +119,28 @@ public sealed class EmailRecoveryHttpTests
             Assert.True(await users.CheckPasswordAsync(account, NewPassword));
         });
         await SignIn(client, NewPassword);
+    }
+
+    [Fact]
+    public async Task Email_password_reset_preserves_authenticator_and_still_requires_second_factor()
+    {
+        var sender = new Sender();
+        await using var host = await Host(sender);
+        var user = await Account(host, confirmed: true);
+        var key = await TwoFactorHttpTests.EnableDirect(host, user.Id);
+        using var client = host.AccountClient();
+        await RequestReset(client, Address);
+        var link = Link(Assert.Single(sender.Messages)).PathAndQuery;
+        using var reset = await client.PostAsync(link, Form(Token(await client.GetStringAsync(link)), ("Password", NewPassword), ("ConfirmPassword", NewPassword)));
+        Assert.Equal(HttpStatusCode.Redirect, reset.StatusCode);
+        Assert.True((await Read(host, user.Id)).TwoFactorEnabled);
+        Assert.Equal(key, await TwoFactorHttpTests.Key(host, user.Id));
+        using var login = await client.PostAsync("/tai-khoan/dang-nhap", Form(Token(await client.GetStringAsync("/tai-khoan/dang-nhap")), ("Username", "alice"), ("Password", NewPassword)));
+        Assert.Equal(TwoFactorHttpTests.Prompt, login.Headers.Location!.OriginalString);
+        Assert.Equal(HttpStatusCode.Redirect, (await client.GetAsync("/ho-so")).StatusCode);
+        using var verified = await client.PostAsync(TwoFactorHttpTests.Prompt, Form(Token(await client.GetStringAsync(TwoFactorHttpTests.Prompt)), ("Code", TwoFactorHttpTests.Totp(key))));
+        Assert.Equal(HttpStatusCode.Redirect, verified.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/ho-so")).StatusCode);
     }
 
     [Fact]

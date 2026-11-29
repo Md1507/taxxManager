@@ -2,16 +2,18 @@
 @model TaxManager.Web.Pages.Accounts.IndexModel
 @inject TaxManager.Web.Accounts.GoogleSignIn Google
 @inject TaxManager.Web.Accounts.EmailRecoverySettings Recovery
+@inject TaxManager.Web.Accounts.PasskeySettings Passkeys
 @{ ViewData["Title"] = "Tài khoản thử"; ViewData["AccountWide"] = true; }
 <div class="page-heading account-page-heading"><div><h1>Tài khoản thử</h1><p>Quản lý dữ liệu và phiên đăng nhập của bạn.</p></div><a asp-page="/ForecastProfiles" class="button primary">Trở lại hồ sơ</a></div>
 <section class="input-panel account-settings" aria-labelledby="account-identity-heading">
     <div class="account-identity"><partial name="Shared/_Icon" model='@("account")' /><div><h2 id="account-identity-heading">@User.Identity?.Name</h2><p>Đang đăng nhập trên thiết bị này.</p></div></div>
-    @if (Google.Enabled || Recovery.Enabled) {
     <div class="account-group" role="group" aria-labelledby="account-login-heading"><h2 id="account-login-heading">Đăng nhập và khôi phục</h2>
+        @if (Model.HasPassword) { <div class="account-setting-row"><partial name="Shared/_Icon" model='@("shield")' /><div><h3>Xác thực hai bước</h3><p>@(Model.TwoFactorEnabled ? "Đã bật · mã 6 số trong ứng dụng Authenticator." : "Thêm mã Authenticator sau khi đăng nhập bằng mật khẩu.")</p></div><a class="button" asp-page="/Accounts/TwoFactor">@(Model.TwoFactorEnabled ? "Quản lý 2FA" : "Thiết lập 2FA")</a></div> }
         @if (Google.Enabled) { <div class="account-setting-row"><partial name="Shared/_Icon" model='@("shield")' /><div><h3>Google</h3><p>Đăng nhập bằng Google hoặc quản lý liên kết với tài khoản này.</p></div><a class="button" asp-page="/Accounts/Google">Quản lý Google</a></div> }
         @if (Recovery.Enabled) { <div class="account-setting-row"><partial name="Shared/_Icon" model='@("email")' /><div><h3>Email khôi phục</h3><p>@(Model.EmailState.Confirmed is not null ? "Đã xác minh: " + Model.EmailState.Confirmed : Model.EmailState.Pending is not null ? "Đang chờ xác minh: " + Model.EmailState.Pending : "Thêm email đã xác minh để lấy lại quyền truy cập.")</p></div><a class="button" asp-page="/Accounts/Email">Quản lý email</a></div> }
+        @if (Passkeys.Enabled) { <div class="account-setting-row"><partial name="Shared/_Icon" model='@("key")' /><div><h3>Passkey</h3><p>Đăng nhập bằng xác nhận trên thiết bị, không nhập mật khẩu.</p></div><a class="button" asp-page="/Accounts/Passkeys">Quản lý passkey</a></div> }
+        <div class="account-setting-row"><partial name="Shared/_Icon" model='@("backup")' /><div><h3>Mã dự phòng</h3><p>Lưu mã dùng một lần để lấy lại tài khoản khi cần.</p></div><a class="button" asp-page="/Accounts/BackupCodes">Quản lý mã</a></div>
     </div>
-    }
     <div class="account-group" role="group" aria-labelledby="account-data-heading">
         <h2 id="account-data-heading">Dữ liệu của bạn</h2>
         <div class="account-setting-row"><partial name="Shared/_Icon" model='@("download")' /><div><h3>Xuất dữ liệu tài khoản</h3><p>Tải hồ sơ, các phiên bản và lịch sử từ kho gốc để đọc và tự lưu giữ.</p></div><a class="button" asp-page="/Accounts/Export">Xuất dữ liệu</a></div>

@@ -24,7 +24,7 @@ public sealed class GoogleAccountConfirmation(GoogleSignIn google, UserManager<L
 
     public async Task<ChallengeResult> StartAsync(LocalUser user, string purpose, IUrlHelper url)
     {
-        if (!google.Enabled || purpose is not ("export" or "delete" or "email"))
+        if (!google.Enabled || purpose is not ("export" or "delete" or "email" or "passkeys" or "codes"))
             throw new InvalidOperationException("Google confirmation is unavailable.");
         await accessor.HttpContext!.SignOutAsync(IdentityConstants.ExternalScheme);
         var properties = signIn.ConfigureExternalAuthenticationProperties(GoogleSignIn.Scheme,

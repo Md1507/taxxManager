@@ -9,7 +9,7 @@ using TaxManager.Web.Accounts;
 namespace TaxManager.Web.Pages.Accounts;
 
 [AllowAnonymous, EnableRateLimiting("account-entry")]
-public sealed class LoginModel(SignInManager<LocalUser> signIn) : PageModel
+public sealed class LoginModel(SignInManager<LocalUser> signIn, TwoFactorChallenges challenges) : PageModel
 {
     [BindProperty, Required(ErrorMessage = "Nhập tên đăng nhập."), StringLength(64, ErrorMessage = "Tên đăng nhập tối đa 64 ký tự.")]
     public string? Username { get; set; }
@@ -28,6 +28,15 @@ public sealed class LoginModel(SignInManager<LocalUser> signIn) : PageModel
         if (ModelState.IsValid)
         {
             var result = await signIn.PasswordSignInAsync(Username!, Password!, isPersistent: false, lockoutOnFailure: true);
+            if (result.RequiresTwoFactor)
+            {
+                var user = await signIn.GetTwoFactorAuthenticationUserAsync();
+                if (user is not null)
+                {
+                    challenges.Issue(HttpContext, user, LocalDataUse.Destination(ReturnUrl, Url));
+                    return RedirectToPage("/Accounts/TwoFactorLogin");
+                }
+            }
             if (result.Succeeded) return LocalRedirect(Url.IsLocalUrl(ReturnUrl) ? ReturnUrl! : "/ho-so");
             ModelState.AddModelError(string.Empty, "Chưa đăng nhập được. Kiểm tra tên và mật khẩu; nếu đã thử nhiều lần, chờ 5 phút rồi thử lại.");
         }

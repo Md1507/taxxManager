@@ -63,7 +63,7 @@ public sealed class GoogleModel(GoogleSignIn google, UserManager<LocalUser> user
         if (!ModelState.IsValid) return Page();
         if (remove && !HasPassword)
         {
-            ModelState.AddModelError(string.Empty, "Google là cách đăng nhập duy nhất. Cần thêm cách đăng nhập khác trước khi gỡ liên kết.");
+            ModelState.AddModelError(string.Empty, "Cần đặt mật khẩu riêng trước khi gỡ liên kết Google.");
             return Page();
         }
         if (remove && !(await signIn.CheckPasswordSignInAsync(user, password!, lockoutOnFailure: true)).Succeeded)

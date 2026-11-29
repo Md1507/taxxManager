@@ -28,9 +28,9 @@ public sealed class GoogleResultModel(GoogleSignIn google, SignInManager<LocalUs
         if (info?.LoginProvider != GoogleSignIn.Scheme) return Page();
         info.AuthenticationProperties!.Items.TryGetValue(GoogleSignIn.FlowKey, out var flow);
         if (flow == "link") { ContinueLink = true; return Page(); }
-        if (flow is "confirm-export" or "confirm-delete" or "confirm-email")
+        if (flow is "confirm-export" or "confirm-delete" or "confirm-email" or "confirm-passkeys" or "confirm-codes")
         {
-            ConfirmationPage = flow switch { "confirm-export" => "/Accounts/Export", "confirm-delete" => "/Accounts/Delete", _ => "/Accounts/Email" };
+            ConfirmationPage = flow switch { "confirm-export" => "/Accounts/Export", "confirm-delete" => "/Accounts/Delete", "confirm-passkeys" => "/Accounts/Passkeys", "confirm-codes" => "/Accounts/BackupCodes", _ => "/Accounts/Email" };
             return Page();
         }
         try
@@ -48,7 +48,8 @@ public sealed class GoogleResultModel(GoogleSignIn google, SignInManager<LocalUs
             await gate.WaitAsync(HttpContext.RequestAborted);
             try
             {
-                var result = await signIn.ExternalLoginSignInAsync(GoogleSignIn.Scheme, info.ProviderKey, isPersistent: false);
+                // Google authenticates with its own factors; the app's TOTP protects local password sign-in.
+                var result = await signIn.ExternalLoginSignInAsync(GoogleSignIn.Scheme, info.ProviderKey, isPersistent: false, bypassTwoFactor: true);
                 if (!result.Succeeded)
                 {
                     Message = "Chưa đăng nhập được. Nếu tài khoản đang tạm khóa, chờ 5 phút rồi thử lại.";

@@ -15,6 +15,12 @@ internal static class AccountServices
         services.AddScoped<AccountDeletion>();
         services.AddScoped<GoogleAccountConfirmation>();
         services.AddSingleton<GoogleConfirmationTickets>();
+        services.AddSingleton<PasskeyCeremonies>();
+        services.AddScoped<PasskeyAccounts>();
+        services.AddScoped<BackupCodes>();
+        services.AddScoped<AccountCredential>();
+        services.AddSingleton<AccountSecretProtection>();
+        services.AddSingleton<TwoFactorChallenges>();
         services.AddDbContext<LocalIdentityDb>((provider, options) =>
             options.UseSqlite(provider.GetRequiredService<LocalAccountStores>().IdentityConnection));
         services.AddIdentity<LocalUser, IdentityRole>(options =>
@@ -25,11 +31,14 @@ internal static class AccountServices
             options.Password.RequireUppercase = false;
             options.Password.RequireLowercase = false;
             options.Password.RequireNonAlphanumeric = false;
+            options.Stores.SchemaVersion = IdentitySchemaVersions.Version3;
             options.Lockout.MaxFailedAccessAttempts = 5;
             options.Lockout.DefaultLockoutTimeSpan = TimeSpan.FromMinutes(5);
             options.Tokens.ChangeEmailTokenProvider = RecoveryTokenProvider.ProviderName;
             options.Tokens.PasswordResetTokenProvider = RecoveryTokenProvider.ProviderName;
-        }).AddEntityFrameworkStores<LocalIdentityDb>().AddTokenProvider<RecoveryTokenProvider>(RecoveryTokenProvider.ProviderName);
+        }).AddEntityFrameworkStores<LocalIdentityDb>().AddUserStore<ProtectedLocalUserStore>()
+            .AddTokenProvider<RecoveryTokenProvider>(RecoveryTokenProvider.ProviderName)
+            .AddTokenProvider<ReplayResistantAuthenticator>(TokenOptions.DefaultAuthenticatorProvider);
         services.ConfigureApplicationCookie(options =>
         {
             options.Cookie.Name = "__Host-taxmanager.identity";
@@ -55,5 +64,6 @@ internal static class AccountServices
         services.AddAntiforgery(options => options.Cookie.SecurePolicy = CookieSecurePolicy.Always);
         services.AddGoogleSignIn(configuration);
         services.AddAccountEmail(configuration);
+        services.AddLocalPasskeys(configuration);
     }
 }

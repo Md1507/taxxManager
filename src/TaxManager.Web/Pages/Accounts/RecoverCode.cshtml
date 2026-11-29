@@ -1,0 +1,14 @@
+@page "/tai-khoan/khoi-phuc-bang-ma"
+@model TaxManager.Web.Pages.Accounts.RecoverCodeModel
+@{ ViewData["Title"] = "Dùng mã dự phòng"; ViewData["AccountErrorFallback"] = "RecoveryCode"; }
+<div class="page-heading"><div><h1>Dùng mã dự phòng</h1><p>Đặt mật khẩu mới, tắt Authenticator và kết thúc các phiên cũ. Bạn có thể thiết lập lại 2FA sau khi đăng nhập.</p></div></div>
+<form method="post" class="input-panel" data-password-fields data-password-registration>
+    <partial name="Shared/_AccountErrors" />
+    <label asp-for="Username">Tên đăng nhập</label><input asp-for="Username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" /><span class="error" id="error-Username" asp-validation-for="Username"></span>
+    <label asp-for="RecoveryCode">Mã dự phòng chưa dùng</label><input asp-for="RecoveryCode" autocomplete="off" spellcheck="false" autocapitalize="characters" maxlength="64" /><span class="error" id="error-RecoveryCode" asp-validation-for="RecoveryCode"></span>
+    <label asp-for="Password">Mật khẩu mới</label><div class="password-input"><input asp-for="Password" type="password" autocomplete="new-password" minlength="8" maxlength="128" required aria-describedby="password-condition" /><partial name="Shared/_PasswordToggle" model='@("Password")' /></div>
+    <p class="password-condition" id="password-condition" data-password-condition aria-live="polite" aria-atomic="true"><span data-condition-idle><partial name="Shared/_Icon" model='@("password-condition")' /></span><span data-condition-valid hidden><partial name="Shared/_Icon" model='@("check-circle")' /></span><span data-condition-invalid hidden><partial name="Shared/_Icon" model='@("warning")' /></span><span data-condition-message>8–128 ký tự, không chỉ gồm khoảng trắng.</span></p><span class="error" id="error-Password" asp-validation-for="Password"></span>
+    <label asp-for="ConfirmPassword">Nhập lại mật khẩu mới</label><div class="password-input"><input asp-for="ConfirmPassword" type="password" autocomplete="new-password" maxlength="128" required aria-describedby="password-match" /><partial name="Shared/_PasswordToggle" model='@("ConfirmPassword")' /></div>
+    <p class="password-condition" id="password-match" data-password-match aria-live="polite" aria-atomic="true"><span data-condition-idle><partial name="Shared/_Icon" model='@("password-condition")' /></span><span data-condition-valid hidden><partial name="Shared/_Icon" model='@("check-circle")' /></span><span data-condition-invalid hidden><partial name="Shared/_Icon" model='@("warning")' /></span><span data-condition-message>Nhập lại mật khẩu để xác nhận.</span></p><span class="error" id="error-ConfirmPassword" asp-validation-for="ConfirmPassword"></span>
+    <div class="actions"><button type="submit" class="primary">Lưu mật khẩu mới</button><a class="button" asp-page="/Accounts/Login">Trở lại đăng nhập</a></div>
+</form>

@@ -277,6 +277,26 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .account-entry-form>.actions>.primary{width:100%}
 .account-entry-switch{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--space-3);margin-top:var(--space-6)}
 .account-entry-switch p{margin:0}
+.account-provider-form{margin:0 0 var(--space-4)}
+.account-provider-form>button{width:100%}
+.account-alternative-signin{display:grid;gap:var(--space-3);margin-top:var(--space-6)}
+.account-alternative-signin>.account-provider-form{margin:0}
+.account-password-label{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-top:var(--space-4)}
+.account-password-label>label{margin:0}
+.account-help-button{border-color:transparent;padding:var(--space-1) var(--space-2);font-size:var(--font-sm);font-weight:var(--font-regular)}
+.account-password-heading{font-size:var(--font-sm);font-weight:var(--font-medium);color:var(--text-muted);margin:var(--space-6) 0 var(--space-4)}
+.account-recovery-options{display:grid;gap:var(--space-6)}
+.account-recovery-options h2{margin:0}
+.account-recovery-options p{margin:var(--space-2) 0 var(--space-3)}
+.google-mark{width:20px;height:20px;flex-shrink:0}
+.google-signin{background:#fff;color:#1f1f1f;border-color:#747775;font-family:Arial,sans-serif;font-size:14px;font-weight:500;padding-left:12px;padding-right:12px;gap:10px}
+.google-signin:hover{background:#f2f2f2}
+.credential-list{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-4)}
+.credential-list li{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+.credential-list li>div{min-width:0}
+.credential-list p{margin:var(--space-1) 0 0}
+.recovery-code-list{list-style:none;padding:0;display:grid;gap:var(--space-3);font-variant-numeric:tabular-nums}
+.recovery-code-list code{font-family:var(--font-family);font-size:var(--font-sm);overflow-wrap:anywhere;user-select:all}
 .account-export-summary{display:grid;gap:var(--space-4);margin:0}
 .account-export-summary>div{display:grid;grid-template-columns:var(--month-field-width) minmax(0,1fr);gap:var(--space-4)}
 .account-export-summary dt{color:var(--text-muted)}
@@ -342,3 +362,8 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 @media(max-width:48rem){[data-monthly-ready] .monthly-editor{padding:var(--space-4)}.monthly-range{gap:var(--space-3)}}
 @media(max-width:48rem){.reconciliation-table-scroll{display:none}.reconciliation-mobile{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);column-gap:var(--space-3);row-gap:var(--space-6);padding:var(--space-4);margin-block:var(--space-4);background:var(--surface);font-variant-numeric:tabular-nums}.reconciliation-mobile dt{font-weight:var(--font-medium)}.reconciliation-mobile dd{margin:0;text-align:right;overflow-wrap:anywhere}.reconciliation-mobile dd p{margin:var(--space-2) 0 0}}
 @media(max-width:48rem){.reconciliation-form>.form-grid{grid-template-columns:minmax(0,1fr)}.reconciliation-period{gap:var(--space-2)}}
+
+.otp-input { max-width: 15rem; font-size: 1.5rem; font-variant-numeric: tabular-nums; letter-spacing: .24em; }
+.authenticator-qr { display: block; width: 240px; max-width: 100%; height: auto; margin: 1.25rem 0; background: #fff; }
+.authenticator-manual { margin: 0 0 1.5rem; }
+.authenticator-manual code { display: block; overflow-wrap: anywhere; user-select: all; }

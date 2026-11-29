@@ -1,27 +1,38 @@
 @page "/tai-khoan/dang-nhap"
 @model TaxManager.Web.Pages.Accounts.LoginModel
 @inject TaxManager.Web.Accounts.GoogleSignIn Google
-@inject TaxManager.Web.Accounts.EmailRecoverySettings Recovery
-@{ ViewData["Title"] = "Đăng nhập"; }
-<div class="page-heading"><div><h1>Đăng nhập</h1><p>Mở kho dữ liệu thử của bạn.</p></div></div>
+@inject TaxManager.Web.Accounts.PasskeySettings Passkeys
+@{ ViewData["Title"] = "Đăng nhập"; ViewData["AccountEntry"] = true; }
+<div class="page-heading"><h1>Đăng nhập</h1></div>
 @if (Model.Created) { <p role="status">Đã tạo tài khoản thử. Đăng nhập để bắt đầu.</p> }
 @if (Model.Deleted) { <p role="status">Đã xóa tài khoản và dữ liệu trong phạm vi đã xác nhận.</p> }
 @if (Model.Reset) { <p role="status">Đã lưu mật khẩu mới và kết thúc các phiên cũ. Đăng nhập lại để tiếp tục.</p> }
 @if (Model.EmailConfirmed) { <p role="status">Đã xác minh email khôi phục. Đăng nhập lại để tiếp tục.</p> }
 @if (Model.EmailRemoved) { <p role="status">Đã gỡ email khôi phục và kết thúc các phiên cũ.</p> }
-<form method="post" class="input-panel account-entry-form" data-password-fields>
+<div class="input-panel account-signin-panel">
+<form method="post" class="account-entry-form" data-password-fields>
     <input type="hidden" asp-for="ReturnUrl" />
     <partial name="Shared/_AccountErrors" />
     <label asp-for="Username">Tên đăng nhập</label><input asp-for="Username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" />
     <span class="error" id="error-Username" asp-validation-for="Username"></span>
-    <label asp-for="Password">Mật khẩu</label>
+    <div class="account-password-label"><label asp-for="Password">Mật khẩu</label><a class="button account-help-button" asp-page="/Accounts/Recovery">Quên mật khẩu?</a></div>
     <div class="password-input"><input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" /><partial name="Shared/_PasswordToggle" model='@("Password")' /></div>
     <span class="error" id="error-Password" asp-validation-for="Password"></span>
     <div class="actions"><button type="submit" class="primary">Đăng nhập</button></div>
-    <p class="hint">Phiên đăng nhập kéo dài tối đa 30 phút.</p>
-    @if (Recovery.Enabled) { <div class="actions"><a class="button" asp-page="/Accounts/ForgotPassword">Quên mật khẩu</a></div> }
 </form>
+@if (Google.Enabled || Passkeys.Enabled) {
+<div class="account-alternative-signin" role="group" aria-label="Cách đăng nhập khác">
 @if (Google.Enabled) {
-<form method="post" asp-page="/Accounts/GoogleEntry" class="actions"><input type="hidden" name="returnUrl" value="@Model.ReturnUrl" /><button type="submit">Đăng nhập bằng Google</button></form>
+<form method="post" asp-page="/Accounts/GoogleEntry" class="account-provider-form"><input type="hidden" name="returnUrl" value="@Model.ReturnUrl" /><button type="submit" class="google-signin"><partial name="Shared/_GoogleMark" />Đăng nhập bằng Google</button></form>
 }
+@if (Passkeys.Enabled) {
+<form method="post" asp-page="/Accounts/PasskeyLogin" class="account-provider-form" data-passkey-form="get">
+    <input type="hidden" name="ReturnUrl" value="@Model.ReturnUrl" />
+    <button type="submit" data-passkey-start><partial name="Shared/_Icon" model='@("key")' />Đăng nhập bằng passkey</button>
+    <p data-passkey-feedback role="status" tabindex="-1" hidden></p>
+</form>
+}
+</div>
+}
+</div>
 <div class="account-entry-switch"><p>Chưa có tài khoản?</p><a class="button" asp-page="/Accounts/Register">Tạo tài khoản thử</a></div>

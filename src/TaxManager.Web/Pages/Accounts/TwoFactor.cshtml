@@ -1,0 +1,41 @@
+@page "/tai-khoan/xac-thuc-hai-buoc"
+@model TaxManager.Web.Pages.Accounts.TwoFactorModel
+@{ ViewData["Title"] = "Xác thực hai bước"; ViewData["AccountErrorFallback"] = Model.ShowSetup ? "Code" : "Password"; }
+<div class="page-heading"><h1>Xác thực hai bước</h1></div>
+<form method="post" class="input-panel" data-password-fields>
+    <partial name="Shared/_AccountErrors" />
+    @if (!Model.HasPassword) {
+        <p>Authenticator bảo vệ cách đăng nhập bằng mật khẩu riêng. Với Google, quản lý xác thực hai bước trong tài khoản Google của bạn.</p>
+        <div class="actions"><a class="button primary" asp-page="/Accounts/Index">Trở lại tài khoản</a></div>
+    } else if (Model.Enabled) {
+        <p class="account-confirmed"><partial name="Shared/_Icon" model='@("check-circle")' />Đã bật Authenticator</p>
+        <p>Để tắt, xác nhận mật khẩu và một mã mới trong ứng dụng.</p>
+        <label asp-for="Password">Mật khẩu hiện tại</label><div class="password-input"><input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" required /><partial name="Shared/_PasswordToggle" model='@("Password")' /></div><span class="error" id="error-Password" asp-validation-for="Password"></span>
+        <label asp-for="Code">Mã 6 số</label><input asp-for="Code" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="12" required /><span class="error" id="error-Code" asp-validation-for="Code"></span>
+        <div class="actions"><button type="submit" asp-page-handler="Disable" class="primary">Tắt xác thực hai bước</button><a class="button" asp-page="/Accounts/Index">Trở lại tài khoản</a></div>
+    } else if (Model.ShowSetup) {
+        <p>Quét mã QR bằng ứng dụng Authenticator, rồi nhập mã 6 số để kiểm tra.</p>
+        <img class="authenticator-qr" src="@Model.QrImage" width="240" height="240" alt="Mã QR thiết lập Authenticator cho tài khoản này" />
+        <details class="authenticator-manual"><summary>Không quét được mã QR?</summary><p>Thêm tài khoản thủ công: TaxManager · @User.Identity?.Name</p><code>@Model.Key</code></details>
+        <label asp-for="Code">Mã 6 số</label><input asp-for="Code" class="otp-input" inputmode="numeric" autocomplete="one-time-code" maxlength="12" autofocus required /><span class="error" id="error-Code" asp-validation-for="Code"></span>
+        <div class="actions"><button type="submit" asp-page-handler="Verify" class="primary">Kiểm tra mã</button><button type="submit" asp-page-handler="Cancel" formnovalidate>Hủy thiết lập</button></div>
+    } else if (Model.Verified) {
+        @if (Model.NewCodes is { } codes) {
+            <p>Lưu 10 mã dự phòng ở nơi riêng. Dùng khi mất Authenticator; mỗi mã dùng một lần và chỉ hiển thị ở đây.</p>
+            <p>Tên đăng nhập: <strong>@User.Identity?.Name</strong></p>
+            <ol class="recovery-code-list" aria-label="Mã dự phòng mới">@foreach (var code in codes) { <li><code>@code</code></li> }</ol>
+            <button type="button" data-copy-recovery>Sao chép mã</button><p class="hint" data-copy-status role="status" hidden></p>
+            <label class="choice-field"><input asp-for="ConfirmSaved" required />Tôi đã lưu mã dự phòng.</label><span class="error" id="error-ConfirmSaved" asp-validation-for="ConfirmSaved"></span>
+            <div class="actions"><button type="submit" asp-page-handler="Enable" class="primary">Bật xác thực hai bước</button><button type="submit" asp-page-handler="Cancel" formnovalidate>Hủy thiết lập</button></div>
+        } else {
+            <p>Mã dự phòng không thể hiển thị lại. Nếu đã lưu mã, xác nhận để bật; nếu chưa lưu, hủy và thiết lập lại.</p>
+            <label class="choice-field"><input asp-for="ConfirmSaved" required />Tôi đã lưu mã dự phòng.</label><span class="error" id="error-ConfirmSaved" asp-validation-for="ConfirmSaved"></span>
+            <div class="actions"><button type="submit" asp-page-handler="Enable" class="primary">Bật xác thực hai bước</button><button type="submit" asp-page-handler="Cancel" formnovalidate>Hủy thiết lập</button></div>
+        }
+    } else {
+        <p>Sau mật khẩu, dùng mã 6 số trong ứng dụng Authenticator để đăng nhập. Không cần email hoặc phí gửi mã.</p>
+        <label asp-for="Password">Mật khẩu hiện tại</label><div class="password-input"><input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" required /><partial name="Shared/_PasswordToggle" model='@("Password")' /></div><span class="error" id="error-Password" asp-validation-for="Password"></span>
+        @if (Model.ExistingCodes > 0) { <label class="choice-field"><input asp-for="ConfirmReplace" required />Thay bộ mã dự phòng cũ bằng bộ mới khi kiểm tra mã thành công.</label><span class="error" id="error-ConfirmReplace" asp-validation-for="ConfirmReplace"></span> }
+        <div class="actions"><button type="submit" asp-page-handler="Start" class="primary">Thiết lập Authenticator</button><a class="button" asp-page="/Accounts/Index">Trở lại tài khoản</a></div>
+    }
+</form>

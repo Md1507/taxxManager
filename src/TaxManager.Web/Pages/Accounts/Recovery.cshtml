@@ -1,0 +1,16 @@
+@page "/tai-khoan/khoi-phuc-tai-khoan"
+@model TaxManager.Web.Pages.Accounts.RecoveryModel
+@inject TaxManager.Web.Accounts.EmailRecoverySettings Email
+@inject TaxManager.Web.Accounts.GoogleSignIn Google
+@{ ViewData["Title"] = "Lấy lại tài khoản"; }
+<div class="page-heading"><div><h1>Lấy lại tài khoản</h1><p>Chọn cách bạn đã thiết lập cho tài khoản này.</p></div></div>
+<div class="input-panel account-recovery-options">
+@if (Email.Enabled) {
+    <div><h2>Qua email</h2><p>Nhận liên kết đặt mật khẩu mới qua email đã xác minh.</p><a class="button primary" asp-page="/Accounts/ForgotPassword"><partial name="Shared/_Icon" model='@("email")' />Gửi email khôi phục</a></div>
+}
+@if (Google.Enabled) {
+    <div><h2>Đã đăng nhập bằng Google?</h2><p>Dùng lại Google đã liên kết, không cần mật khẩu TaxManager.</p><form method="post" asp-page="/Accounts/GoogleEntry"><button type="submit" class="google-signin"><partial name="Shared/_GoogleMark" />Đăng nhập bằng Google</button></form></div>
+}
+    <div><h2>Mã dự phòng</h2><p>Dùng một mã bạn đã lưu trước đó để đặt mật khẩu mới.</p><a class="button @(Email.Enabled ? "" : "primary")" asp-page="/Accounts/RecoverCode"><partial name="Shared/_Icon" model='@("backup")' />Dùng mã dự phòng</a></div>
+    <a class="button" asp-page="/Accounts/Login">Trở lại đăng nhập</a>
+</div>

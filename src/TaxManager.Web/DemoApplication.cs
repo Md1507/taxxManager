@@ -49,7 +49,8 @@ public static class DemoApplication
         if (accounts.Enabled)
         {
             using var scope = app.Services.CreateScope();
-            scope.ServiceProvider.GetRequiredService<LocalIdentityDb>().Database.EnsureCreated();
+            LocalIdentitySchema.Initialize(scope.ServiceProvider.GetRequiredService<LocalIdentityDb>(),
+                scope.ServiceProvider.GetRequiredService<LocalAccountStores>().IdentityExisted);
         }
         app.Use(async (context, next) =>
         {

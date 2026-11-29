@@ -1,0 +1,33 @@
+@page "/tai-khoan/ma-du-phong"
+@model TaxManager.Web.Pages.Accounts.BackupCodesModel
+@{ ViewData["Title"] = "Mã dự phòng"; ViewData["AccountErrorFallback"] = Model.HasPassword ? "Password" : "google-confirm"; }
+<div class="page-heading"><div><h1>Mã dự phòng</h1><p>Lấy lại tài khoản khi mất cách đăng nhập thường dùng.</p></div></div>
+@if (Model.NewCodes is { } codes) {
+<div class="input-panel">
+    <p role="status">Lưu 10 mã này ở nơi riêng. Mỗi mã dùng một lần; rời trang sẽ không xem lại được.</p>
+    <p>Tên đăng nhập đi kèm mã: <strong>@User.Identity?.Name</strong></p>
+    <ol class="recovery-code-list" aria-label="Mã dự phòng mới">@foreach (var code in codes) { <li><code>@code</code></li> }</ol>
+    <div class="actions"><a class="button primary" asp-page="/Accounts/Index">Đã lưu, trở lại tài khoản</a><button type="button" data-copy-recovery>Sao chép mã</button></div>
+    <p class="hint" data-copy-status role="status" hidden></p>
+</div>
+} else {
+<form method="post" class="input-panel" data-password-fields>
+    <partial name="Shared/_AccountErrors" />
+    <p>@(Model.Count == 0 ? "Bạn chưa có mã dự phòng còn dùng được." : "Còn " + Model.Count + " mã chưa dùng.")</p>
+    @if (Model.HasPassword || Model.GoogleConfirmed) {
+        @if (Model.HasPassword) {
+            <label asp-for="Password">Mật khẩu hiện tại</label><div class="password-input"><input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" /><partial name="Shared/_PasswordToggle" model='@("Password")' /></div><span class="error" id="error-Password" asp-validation-for="Password"></span>
+        }
+        @if (Model.Count > 0) { <label class="choice-field"><input asp-for="ConfirmReplace" />Tôi hiểu các mã cũ sẽ không còn dùng được.</label><span class="error" id="error-ConfirmReplace" asp-validation-for="ConfirmReplace"></span> }
+        <p class="hint">Tạo bộ mã mới sẽ thay bộ cũ và kết thúc các phiên khác. Phiên này vẫn mở.</p>
+        <div class="actions"><button type="submit" class="primary">@(Model.Count > 0 ? "Tạo bộ mã mới" : "Tạo mã dự phòng")</button>
+        @if (Model.Count > 0) { <button type="submit" asp-page-handler="Revoke">Vô hiệu hóa mã còn lại</button> }
+        <a class="button" asp-page="/Accounts/Index">Trở lại tài khoản</a></div>
+    } else {
+        <p>Xác nhận bằng Google để tạo hoặc vô hiệu hóa mã dự phòng.</p><div class="actions">
+        @if (Model.GoogleEnabled) { <button id="google-confirm" class="primary" type="submit" asp-page-handler="Google" formnovalidate>Xác nhận bằng Google</button> }
+        else { <p id="google-confirm">Bật lại Google để xác nhận tài khoản.</p> }
+        <a class="button" asp-page="/Accounts/Index">Trở lại tài khoản</a></div>
+    }
+</form>
+}

@@ -9,6 +9,7 @@ public sealed class LocalAccountStores : IDisposable
     private readonly ConcurrentDictionary<string, Lazy<SyntheticDatabase>> stores = new();
     private readonly ConcurrentDictionary<string, SemaphoreSlim> accountGates = new();
     public string IdentityConnection { get; }
+    public bool IdentityExisted { get; }
 
     public LocalAccountStores(SyntheticDatabase original)
     {
@@ -16,6 +17,7 @@ public sealed class LocalAccountStores : IDisposable
         var existed = Directory.Exists(directory);
         Directory.CreateDirectory(directory);
         var path = Path.Combine(directory, "identity.db");
+        IdentityExisted = File.Exists(path);
         foreach (var item in new[] { original.RootPath, directory, path, path + "-wal", path + "-shm", path + "-journal" })
             if (Path.Exists(item) && (File.GetAttributes(item) & FileAttributes.ReparsePoint) != 0)
                 throw new InvalidOperationException("Registry synthetic không được chứa liên kết.");

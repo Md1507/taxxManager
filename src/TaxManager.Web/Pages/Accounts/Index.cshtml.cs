@@ -9,11 +9,16 @@ public sealed class IndexModel(SignInManager<LocalUser> signIn, LocalDataUse dat
     UserManager<LocalUser> users, EmailRecovery recovery) : PageModel
 {
     public DataUseAcceptance? Acceptance { get; private set; }
+    public bool TwoFactorEnabled { get; private set; }
+    public bool HasPassword { get; private set; }
     public RecoveryEmailState EmailState { get; private set; } = new(null, null);
     public async Task OnGetAsync()
     {
         Acceptance = await dataUse.ReadAsync(User);
         EmailState = await recovery.ReadAsync((await users.GetUserAsync(User))!);
+        var user = (await users.GetUserAsync(User))!;
+        TwoFactorEnabled = await users.GetTwoFactorEnabledAsync(user);
+        HasPassword = await users.HasPasswordAsync(user);
     }
     public async Task<IActionResult> OnPostLogoutAsync()
     {

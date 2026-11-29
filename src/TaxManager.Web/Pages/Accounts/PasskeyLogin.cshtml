@@ -1,0 +1,13 @@
+@page "/tai-khoan/dang-nhap-passkey"
+@model TaxManager.Web.Pages.Accounts.PasskeyLoginModel
+@{ ViewData["Title"] = "Đăng nhập bằng passkey"; ViewData["AccountErrorFallback"] = "passkey-start"; }
+<div class="page-heading"><div><h1>Đăng nhập bằng passkey</h1></div></div>
+<form method="post" class="input-panel" data-passkey-form="get">
+    <partial name="Shared/_AccountErrors" />
+    <input type="hidden" asp-for="ReturnUrl" />
+    @if (Model.Available) {
+        <p>Chọn passkey đã thêm vào tài khoản, rồi xác nhận trên thiết bị của bạn.</p>
+        <div class="actions"><button id="passkey-start" type="submit" class="primary" data-passkey-start><partial name="Shared/_Icon" model='@("key")' />Dùng passkey</button><a class="button" asp-page="/Accounts/Login">Trở lại đăng nhập</a></div>
+    } else { <p role="status">Mở @Model.Origin để dùng passkey đã đăng ký tại địa chỉ này.</p><div class="actions"><a class="button primary" asp-page="/Accounts/Login">Trở lại đăng nhập</a></div> }
+    <p data-passkey-feedback role="status" tabindex="-1" hidden></p>
+</form>

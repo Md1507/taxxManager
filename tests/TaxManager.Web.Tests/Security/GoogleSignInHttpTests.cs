@@ -107,8 +107,9 @@ public sealed class GoogleSignInHttpTests
             using var start = await Start(client, true);
             using var callback = await Callback(client, start);
             Assert.True(callback.Headers.CacheControl!.NoStore);
-            Assert.Contains("Tiếp tục xác nhận", Html(await client.GetStringAsync(callback.Headers.Location)));
+            Assert.Contains("data-account-continue", await client.GetStringAsync(callback.Headers.Location));
             var ready = await client.GetStringAsync(Manage);
+            Assert.Contains("data-google-link=\"ready\"", ready);
             Assert.DoesNotContain("type=\"password\"", ready);
             var token = Token(ready);
             Assert.Equal(HttpStatusCode.BadRequest, (await client.PostAsync(Manage + "?handler=Complete", Form(""))).StatusCode);
@@ -134,6 +135,25 @@ public sealed class GoogleSignInHttpTests
         using var afterScope = reopened.Services.CreateScope();
         var same = await afterScope.ServiceProvider.GetRequiredService<UserManager<LocalUser>>().FindByIdAsync(original.Id);
         Assert.Equal(original.StoreRoot, same!.StoreRoot);
+    }
+
+    [Fact]
+    public async Task Google_linked_account_uses_provider_authentication_when_local_totp_is_enabled()
+    {
+        await using var host = await Host();
+        var user = await Account(host, "alice");
+        using (var scope = host.Services.CreateScope())
+        {
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<LocalUser>>();
+            Assert.True((await users.AddLoginAsync((await users.FindByIdAsync(user.Id))!, new("Google", "google-subject-a", "Google"))).Succeeded);
+        }
+        await TwoFactorHttpTests.EnableDirect(host, user.Id);
+        using var client = host.AccountClient();
+        using var start = await Start(client, false);
+        using var callback = await Callback(client, start);
+        using var result = await client.GetAsync(callback.Headers.Location);
+        Assert.Equal("/ho-so", result.Headers.Location!.OriginalString);
+        Assert.Equal(HttpStatusCode.OK, (await client.GetAsync("/ho-so")).StatusCode);
     }
 
     [Fact]
@@ -316,7 +336,7 @@ public sealed class GoogleSignInHttpTests
             }
             var linked = Html(await client.GetStringAsync(Manage));
             Assert.DoesNotContain("type=\"password\"", linked);
-            Assert.Contains("cách đăng nhập duy nhất", linked);
+            Assert.Contains("chưa có mật khẩu riêng", linked);
             using var remove = await client.PostAsync(Manage + "?handler=Remove", Form(Token(await client.GetStringAsync("/tai-khoan")), ("Password", "forged password")));
             Assert.Single(await Logins(host, id));
         }
@@ -546,6 +566,53 @@ public sealed class GoogleSignInHttpTests
         public Task SendAsync(AccountEmail message, CancellationToken token) { Messages.Add(message); return Task.CompletedTask; }
     }
 
+    [Fact]
+    public async Task Google_only_can_manage_backup_codes_with_separate_single_use_proof()
+    {
+        await using var host = await Host(passkeys: true);
+        await Account(host, "alice", linked: true, passwordless: true);
+        using var client = host.AccountClient();
+        client.DefaultRequestHeaders.Host = "localhost:5088";
+        client.DefaultRequestHeaders.Add("Origin", PasskeyHttpTests.Origin);
+        await GoogleLogin(client);
+        const string codes = "/tai-khoan/ma-du-phong";
+        var startPage = await client.GetStringAsync(codes);
+        Assert.DoesNotContain("type=\"password\"", startPage);
+        await ConfirmGoogle(client, "/tai-khoan/xuat-du-lieu");
+        using var wrongPurpose = await client.PostAsync(codes, Form(Token(await client.GetStringAsync(codes))));
+        Assert.Contains("Xác nhận lại bằng Google", Html(await wrongPurpose.Content.ReadAsStringAsync()));
+        await ConfirmGoogle(client, codes);
+        using var generated = await client.PostAsync(codes, Form(Token(await client.GetStringAsync(codes))));
+        Assert.Equal(10, Regex.Matches(Html(await generated.Content.ReadAsStringAsync()), "<code>[A-F0-9-]+</code>").Count);
+        using var replay = await client.PostAsync(codes, Form(Token(await client.GetStringAsync(codes)), ("ConfirmReplace", "true")));
+        Assert.Contains("Xác nhận lại bằng Google", Html(await replay.Content.ReadAsStringAsync()));
+    }
+
+    [Fact]
+    public async Task Google_only_can_add_passkey_with_single_use_credential_proof()
+    {
+        await using var host = await Host(passkeys: true);
+        var alice = await Account(host, "alice", linked: true, passwordless: true);
+        using var client = host.AccountClient();
+        client.DefaultRequestHeaders.Host = "localhost:5088";
+        client.DefaultRequestHeaders.Add("Origin", PasskeyHttpTests.Origin);
+        await GoogleLogin(client);
+        const string passkey = "/tai-khoan/passkey";
+        await ConfirmGoogle(client, passkey);
+        var csrf = Token(await client.GetStringAsync(passkey));
+        using var options = await client.PostAsync(passkey + "?handler=Options", Form(csrf, ("Name", "Google-owned key")));
+        Assert.Equal(HttpStatusCode.OK, options.StatusCode);
+        using var authenticator = new PasskeyHttpTests.Authenticator();
+        using var complete = await client.PostAsync(passkey + "?handler=Complete", Form(csrf, ("Name", "Google-owned key"), ("CredentialJson", authenticator.Create(await options.Content.ReadAsStringAsync()))));
+        Assert.Equal(HttpStatusCode.OK, complete.StatusCode);
+        using var reusedProof = await client.PostAsync(passkey + "?handler=Options", Form(csrf, ("Name", "Another key")));
+        Assert.Equal(HttpStatusCode.BadRequest, reusedProof.StatusCode);
+        using var scope = host.Services.CreateScope();
+        var users = scope.ServiceProvider.GetRequiredService<UserManager<LocalUser>>();
+        Assert.Single(await users.GetPasskeysAsync((await users.FindByIdAsync(alice.Id))!));
+        Assert.False(await users.HasPasswordAsync((await users.FindByIdAsync(alice.Id))!));
+    }
+
     private static async Task ConfirmGoogle(HttpClient client, string page)
     {
         using var start = await client.PostAsync(page + "?handler=Google", Form(Token(await client.GetStringAsync(page))));
@@ -554,9 +621,10 @@ public sealed class GoogleSignInHttpTests
         Assert.Contains("Tiếp tục", Html(await client.GetStringAsync(callback.Headers.Location)));
     }
 
-    private static Task<DemoHost> Host(string? root = null, TimeProvider? clock = null, GoogleBackchannel? provider = null, RecoverySender? email = null) => DemoHost.StartAsync(accounts: true, syntheticRoot: root, clock: clock,
+    private static Task<DemoHost> Host(string? root = null, TimeProvider? clock = null, GoogleBackchannel? provider = null, RecoverySender? email = null, bool passkeys = false) => DemoHost.StartAsync(accounts: true, syntheticRoot: root, clock: clock,
         extraArgs: new[] { "--Authentication:Google:Enabled=true", "--Authentication:Google:ClientId=synthetic-client-id", "--Authentication:Google:ClientSecret=synthetic-client-secret" }
-            .Concat(email is null ? [] : new[] { "--EmailRecovery:Enabled=true", "--EmailRecovery:PublicOrigin=https://localhost:5088", "--EmailRecovery:Resend:ApiKey=synthetic", "--EmailRecovery:Resend:From=demo@example.invalid" }).ToArray(),
+            .Concat(email is null ? [] : new[] { "--EmailRecovery:Enabled=true", "--EmailRecovery:PublicOrigin=https://localhost:5088", "--EmailRecovery:Resend:ApiKey=synthetic", "--EmailRecovery:Resend:From=demo@example.invalid" })
+            .Concat(passkeys ? new[] { "--Authentication:Passkey:Enabled=true", "--Authentication:Passkey:Origin=https://localhost:5088" } : []).ToArray(),
         configure: services =>
         {
             services.Configure<GoogleOptions>("Google", options => options.Backchannel = new HttpClient(provider ?? new GoogleBackchannel()));

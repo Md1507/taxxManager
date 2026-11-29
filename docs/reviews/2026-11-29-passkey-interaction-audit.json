@@ -1,0 +1,30 @@
+{
+  "enter": {
+    "add": true,
+    "remove": false
+  },
+  "googleAutoPost": {
+    "autoPost": [
+      "ready"
+    ],
+    "errorRetries": false,
+    "autoRemoval": false
+  },
+  "unsupported": {
+    "requests": 0,
+    "feedback": "Trình duyệt này chưa hỗ trợ passkey. Cập nhật trình duyệt hoặc dùng mật khẩu, Google hay mã dự phòng.",
+    "focus": true
+  },
+  "cancel": {
+    "requests": [
+      {
+        "handler": "Options",
+        "hasPassword": false
+      }
+    ],
+    "feedback": "Bạn đã hủy hoặc thiết bị chưa xác nhận. Có thể thử lại hoặc dùng cách đăng nhập khác.",
+    "busy": false,
+    "enabled": true,
+    "focus": true
+  }
+}

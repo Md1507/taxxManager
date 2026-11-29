@@ -148,6 +148,8 @@ public sealed class LocalDataUseHttpTests
 
     [Theory]
     [InlineData("old-version|2026-01-01T00:00:00.0000000+00:00")]
+    [InlineData("local-demo-2026-11-29-v5|2026-01-01T00:00:00.0000000+00:00")]
+    [InlineData("local-demo-2026-11-29-v6|2026-01-01T00:00:00.0000000+00:00")]
     [InlineData("local-demo-2026-11-28-v2|invalid")]
     [InlineData("local-demo-2026-11-29-v3|invalid")]
     [InlineData("local-demo-2026-11-29-v3|2099-01-01T00:00:00.0000000+00:00")]
