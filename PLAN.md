@@ -12,6 +12,8 @@ Cập nhật UI ngày 28/11/2026: danh sách `/ho-so` đã tách khỏi editor `
 
 ## 0. Quy tắc làm việc (dành cho cả người và công cụ AI)
 
+Bổ sung kế hoạch 29/11: chặng [hoàn thiện sản phẩm RF00–RF12](docs/design/2026-11-29-product-reinforcement-plan.md) nối sau redesign/theme, tách tác vụ UX, nghiệp vụ và vận hành với phụ thuộc/cổng nghiệm thu riêng. Mỗi phần thay đổi service/schema cần đặc tả và kiểm thử riêng; không nằm trong phạm vi chỉ sửa UI. Hiện chưa triển khai chặng này; đạt luồng synthetic không tự đạt điều kiện dữ liệu thật/production.
+
 1. Mỗi lần chỉ triển khai **MỘT bước** theo phụ thuộc trong plan này. Có thể chuẩn bị yêu cầu, thiết kế, ví dụ và rà phụ thuộc cho bước sau song song; chưa triển khai trước khi điều kiện bắt đầu đạt.
 2. Không tự thêm tính năng ngoài phạm vi của bước hiện tại.
 3. Mọi bước kết thúc bằng: `dotnet test` xanh toàn bộ, rồi `git commit`.
@@ -97,7 +99,8 @@ Cá nhân cư trú/không cư trú; mã số thuế; người phụ thuộc (đ�
 | Runtime / ngôn ngữ | .NET 10 (LTS), C# |
 | Web | ASP.NET Core (Razor Pages hoặc MVC cho MVP) |
 | ORM | EF Core |
-| Database | SQLite khi phát triển; PostgreSQL nếu cần (cài trực tiếp hoặc Docker, tùy chọn) |
+| Database | SQLite cho local synthetic hiện có; mục tiêu triển khai là Neon PostgreSQL Free, chuyển ở RF11 cận cuối và đo sức chứa trước mở đăng ký rộng. |
+| Hosting mục tiêu | Vercel Container Runtime (beta), giữ .NET/Razor; kiểm gói Free và giới hạn thực tế tại RF11 trước RF12 nghiệm thu cuối. |
 | Test | xUnit |
 | Xác thực | ASP.NET Core Identity |
 | Mã hóa | Data Protection API hoặc AES-GCM, khóa để ngoài mã nguồn (user-secrets / biến môi trường) |
@@ -319,7 +322,9 @@ Quy ước phối hợp tài liệu, cập nhật 28/11/2026: roadmap giữ ti�
 #### Bước 4.2 – CI, sao lưu, deploy
 - GitHub Actions chạy `dotnet test` mỗi lần push.
 - Cơ chế sao lưu dữ liệu.
-- Deploy lên gói miễn phí (kiểm tra điều kiện và giới hạn RAM hiện hành của nhà cung cấp tại thời điểm deploy).
+- Hướng đã chọn 29/11: Vercel Container + Neon PostgreSQL Free. Đây là chặng cận cuối RF11, sau hoàn thiện sản phẩm/UX và trước RF12 thử nghiệm giới hạn, nghiệm thu cuối; thiết kế storage/khóa có thể chuẩn bị sớm.
+- Tách các tác vụ kiểm container, chuyển PostgreSQL/ownership, khóa bền và trạng thái nhiều instance, migration/backup/restore, đo sức chứa Free và CI/monitoring. Chi tiết ở mục 7 kế hoạch hoàn thiện sản phẩm; không chỉ thay connection string hoặc tháo guard demo.
+- 1 GB là quota khởi đầu, chưa phải cam kết đủ cho người dùng thật: đo snapshot/lịch sử/audit/index và tăng trưởng theo nhóm pilot, đặt cảnh báo 60%/75%/85%; không tự xóa lịch sử hoặc nâng gói trả phí.
 - **Không đưa dữ liệu thật lên cloud khi còn trong giai đoạn thử nghiệm.**
 
 #### Bước 4.3 – (Tùy chọn) Xuất XML tờ khai quyết toán

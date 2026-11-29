@@ -10,6 +10,8 @@ Bổ sung nghiên cứu anti AI slop ngày 28/11/2026 tại [mục 15](#15-nghi�
 
 ## 1. Mục tiêu và giả định về người dùng
 
+Bổ sung 29/11: kế hoạch redesign/theme hiện tại ở `docs/design/2026-11-29-ui-ux-redesign-plan.md`; khâu cuối là [hoàn thiện sản phẩm theo tác vụ và điều kiện vận hành](docs/design/2026-11-29-product-reinforcement-plan.md). Các RF là kế hoạch mới chưa triển khai, được nghiệm thu bằng tác vụ/nghiệp vụ/phục hồi dữ liệu; không thêm menu chỉ để giao diện đầy hơn và không lấy nghiệm thu UI thay điều kiện production. Trong chặng này, RF11 là bước cận cuối: giữ .NET/Razor, thử Vercel Container + Neon PostgreSQL Free, chuyển lưu trữ/quyền/khóa và đo sức chứa; RF12 là bước thử nghiệm giới hạn, nghiệm thu cuối. Dung lượng Free chưa được coi là đủ cho đăng ký rộng trước số đo thực tế.
+
 - Giúp cá nhân tự giữ số liệu lương, kiểm tra phép tính và chuẩn bị thông tin quyết toán.
 - Người dùng đầu tiên là người làm công ăn lương, chưa cần hiểu thuật ngữ thuế chuyên sâu.
 - Phạm vi hồ sơ đầu: cá nhân cư trú, một nơi trả lương, năm 2026, bảo hiểm nhập tay.

@@ -2,6 +2,8 @@
 
 Ngày: 29/11/2026. Trạng thái: **đề xuất để duyệt, chưa triển khai UI**.
 
+Bổ sung theo yêu cầu ngày 29/11: chặng hoàn thiện sản phẩm sau redesign ở mục 11; phạm vi gồm UX theo tác vụ, nghiệp vụ quản lý còn thiếu và điều kiện vận hành thực tế. Việc bổ sung plan chưa triển khai các module mới.
+
 Đề xuất chọn hướng **không gian làm việc với bảng thuế 12 tháng**: bảng tháng để rà soát, vùng sửa tháng ở gần bảng, kết quả năm gắn với độ đầy đủ của dữ liệu. Theme được tinh chỉnh theo hướng **nền trung tính pha xanh, xanh rêu làm điểm nhấn**. Giữ palette xanh, Inter và cách trình bày số; thay đổi cách dùng màu, mật độ, thứ bậc chữ và phản hồi tương tác cùng với bố cục. Phương án theme bổ sung ở mục 6.1–6.6 cũng đang chờ duyệt.
 
 ## 1. Phạm vi và quyết định thiết kế
@@ -39,6 +41,7 @@ Người dùng cần nhập lương theo giai đoạn, sửa ngoại lệ tháng
 - Ảnh tài khoản là bản render HTML với tài nguyên CSS/JS, không chứng minh luồng đăng nhập hoặc submit hoạt động trên trình duyệt. Trong lúc rà có thay đổi xóa tài khoản từ công việc khác; không sửa hoặc nghiệm thu các thay đổi đó. Nội dung quyền dữ liệu trong ảnh có thể chậm hơn mã đang sửa.
 - Có 17 Razor page trong bản baseline. Workspace bổ sung `/tai-khoan/xoa` đang phát triển thành page thứ 18; chỉ đưa vào phạm vi tương thích sau khi thay đổi đó ổn định.
 - `/khoi-phuc/xem-truoc` không có handle hợp lệ trả HTTP 410; công cụ bỏ qua ảnh. Đã đọc template cho cả trạng thái hợp lệ và hết hạn, chưa kiểm thị giác nhánh khôi phục hợp lệ.
+- Inventory và trạng thái tài khoản ở đây là snapshot của lượt audit ban đầu. Sau đó tài khoản đã có thêm Google, email recovery, passkey/mã dự phòng và TOTP theo roadmap; các trạng thái mới phải được đưa vào baseline/kiểm luồng ở RF00/RF09, không lấy ảnh cũ làm nghiệm thu hiện tại.
 
 Bằng chứng máy nằm trong `.hallmark/audit-2026-11-29.json`, `.hallmark/audit-2026-11-29/inventory.json`, ảnh trong `.hallmark/before/` và `.hallmark/audit-2026-11-29/screens/`. Đây là bản ghi cục bộ của lượt rà, không phải ảnh thiết kế mới.
 
@@ -269,7 +272,7 @@ Chỉ bắt đầu sau khi phương án này được duyệt. Thứ tự ưu ti
 | 3 — Đọc và đối chiếu kết quả | Dùng chung thứ bậc kỳ/revision/số/độ phủ/căn cứ; kết quả năm nền trung tính; nguồn theo nhãn–giá trị; metadata lịch sử bớt tranh ưu tiên. | `ForecastMonth.cshtml`, `ForecastAnnualHistory.cshtml`, `ForecastReport.cshtml`, `ForecastScenarios.cshtml`, `ForecastReconciliation.cshtml`, `_AnnualResult.cshtml`, `_ForecastBasis.cshtml`, các partial căn cứ hiện có, `site.css`. | Kết quả/snapshot/giá trị xuất không đổi; nguồn chưa xác minh luôn thấy; số khác kỳ/thiếu và stale vẫn đúng. |
 | 4 — Đồng bộ và nghiệm thu toàn UI | Áp dụng theme đã chốt, rà danh sách/tài khoản/backup/restore/xóa sau thay đổi chung; ảnh trước/sau và số đếm lại. | `ForecastProfiles.cshtml`, account/backup/restore/delete templates khi có lỗi cụ thể; `site.css` theo recipe đã chốt, `tokens.css` dùng chung. | Toàn bộ trạng thái trong mục 8 được kiểm hoặc ghi rõ còn thiếu; không thay logic dữ liệu/tài khoản trong tác vụ UI. |
 
-Không xóa route, không đổi PageModel/service/schema, không thêm tính năng tên hồ sơ, biểu đồ hoặc xác thực. Nếu thiết kế phát hiện cần khả năng mới, tách thành yêu cầu chức năng riêng. Các tên tệp template ở bảng trên đều nằm trong `src/TaxManager.Web/Pages/` trừ đường dẫn `wwwroot`.
+Các đợt redesign 0–4 không xóa route, không đổi PageModel/service/schema, không thêm tính năng tên hồ sơ, biểu đồ hoặc xác thực. Khả năng mới thuộc chặng hoàn thiện sản phẩm ở mục 11, được tách yêu cầu chức năng và kiểm thử riêng. Các tên tệp template ở bảng trên đều nằm trong `src/TaxManager.Web/Pages/` trừ đường dẫn `wwwroot`.
 
 Không sửa test chỉ để hợp với markup mới nếu hành vi vẫn phải giữ. Nếu test khóa cấu trúc cũ trong khi cấu trúc mới đã được duyệt, nêu rõ mâu thuẫn và giữ kiểm tra hành vi tương đương; không xóa kiểm tra Enter, draft, số tiền hoặc nguồn.
 
@@ -339,3 +342,22 @@ Lượt này **không có kết quả After, không có tuyên bố Floor pass v
 `UI_UX_PLAN.md` là kế hoạch nền. Các đoạn cũ nói route kịch bản/đối chiếu/sao lưu chưa có, hoặc đề xuất thêm route tổng quan/quyền dữ liệu, phải đọc cùng danh mục mã hiện tại ở mục 8; lượt redesign này không thực hiện các route đề xuất cũ. Roadmap và PLAN tiếp tục quyết định tiến độ nghiệp vụ.
 
 Sau khi duyệt, chốt theme bằng đợt 0, triển khai đợt 1 rồi đợt 2 để xem bố cục editor trên desktop/mobile trước khi lan sang các màn đọc kết quả. Các lỗi che nội dung hoặc giấu thông tin quyết định ở mục 4 phải được xử lý trước khi nghiệm thu mẫu. Mỗi đợt giao ảnh cùng trạng thái trước/sau, mục đã giữ/bỏ và kết quả kiểm chứng; phản hồi dựa trên màn chạy thật.
+
+## 11. Chặng cuối — hoàn thiện sản phẩm và khả năng vận hành
+
+UI hiện tại có nền dùng được nhưng chưa có bằng chứng tối ưu tác vụ cho người dùng. Sau đợt 4, bổ sung vòng quản lý cập nhật tháng → rà số/nguồn → xử lý chênh lệch → rà soát năm → giữ và mở lại hồ sơ, với các phần việc có thể nghiệm thu độc lập.
+
+Chi tiết: [kế hoạch hoàn thiện sản phẩm](2026-11-29-product-reinforcement-plan.md).
+
+| Nhóm | Các phần việc riêng | Kết quả cần thấy |
+|---|---|---|
+| Định hình sản phẩm | RF00; thiết kế ranh giới dữ liệu RF10A. | Phạm vi người dùng/năm/thu nhập, tác vụ, trạng thái và dữ liệu cần thu rõ. |
+| Quản lý hằng tháng | RF01 tổng quan công việc; RF02 nhận diện hồ sơ; RF03 cập nhật/khôi phục nhập; RF04A lưu đối chiếu; RF04B xử lý chênh lệch. | Người dùng biết còn việc gì, tới đúng chỗ, tiếp tục được qua nhiều lần sử dụng. |
+| Nguồn và vòng cuối năm | RF05A metadata chứng từ; RF05B kho file có điều kiện; RF06 hồ sơ từng người phụ thuộc theo nhu cầu; RF07 rà soát năm; RF08 căn cứ/snapshot/so lần tính. | Nguồn và số liệu truy được; tiến trình rà không bị hiểu là chứng nhận pháp lý; lịch sử còn nguyên. |
+| Chứng minh dùng được | RF09 thử tác vụ/a11y/thiết bị và sửa điểm nghẽn. | Có bằng chứng người dùng làm được các việc chính. |
+| Cận cuối — nền triển khai | RF11A giữ .NET/Razor, thử Vercel Container + Neon PostgreSQL Free, chuyển persistence/quyền/khóa; RF11B kiểm sức chứa Free, CI/backup/restore/monitoring; RF10B kiểm bản tích hợp. | Dữ liệu giữ được qua redeploy, cách ly tài khoản, phục hồi được và có số đo dung lượng trước khi mở đăng ký rộng. Chi tiết phần việc/ngưỡng quota ở mục 7 của kế hoạch hoàn thiện sản phẩm. |
+| Cuối — nghiệm thu phát hành | RF12 thử nghiệm giới hạn và nghiệm thu trên môi trường đích. | Chốt phạm vi người dùng, dữ liệu, giới hạn và trách nhiệm vận hành từ bằng chứng RF09–RF11. |
+
+Làm phần cốt lõi cho một nơi trả lương và kỳ được engine hỗ trợ trước. Các mục B như file chứng từ và hồ sơ từng người có thể giao sau khi xác nhận nhu cầu; không đưa menu rỗng lên để lấp sidebar. Việc chuẩn bị khảo sát, đặc tả và rủi ro có thể bắt đầu sớm; triển khai theo phụ thuộc và từng phần đã được chốt.
+
+G1–G3 của kế hoạch chi tiết xác nhận luồng/nghiệp vụ/UX trong synthetic; G4–G5 xác nhận vận hành và phạm vi phát hành. Hai mốc độc lập; không tháo guard Development/SyntheticDemo để đưa bản demo thành bản vận hành. Đây là kế hoạch bổ sung, chưa phải nghiệm thu tính năng hoặc quyết định deploy.

@@ -2,11 +2,26 @@ using Xunit;
 using Microsoft.Extensions.DependencyInjection;
 using System.Text.RegularExpressions;
 using System.Net;
+using AngleSharp.Dom;
+using AngleSharp.Html.Parser;
 
 namespace TaxManager.Web.Tests.Forecasting;
 
 public sealed class ForecastHttpTests
 {
+    private static IDocument Dom(string html) => new HtmlParser().ParseDocument(html);
+    private static IElement Row(IDocument dom, int month) => Assert.Single(
+        dom.QuerySelectorAll("table.forecast-preview tbody tr"),
+        row => row.QuerySelector("th")?.TextContent.Trim() == $"Tháng {month}");
+    private static IElement Entry(IDocument dom, string title) => Assert.Single(
+        dom.QuerySelectorAll(".forecast-sources .forecast-source-entry"),
+        entry => entry.QuerySelector("p")?.TextContent.Trim() == title);
+    private static string Metadata(IElement entry, string label)
+    {
+        var term = Assert.Single(entry.QuerySelectorAll("dt"), dt => dt.TextContent.Trim() == label);
+        Assert.Equal("DD", term.NextElementSibling?.TagName);
+        return term.NextElementSibling!.TextContent.Trim();
+    }
     private sealed class AdjustableClock : TimeProvider
     {
         public DateTimeOffset Now { get; set; }
@@ -39,7 +54,9 @@ public sealed class ForecastHttpTests
         using var third = await client.PostAsync("/Forecast?handler=Preview", new FormUrlEncodedContent(values));
         var thirdHtml = WebUtility.HtmlDecode(await third.Content.ReadAsStringAsync());
         Assert.Contains("02/01/2026 10:04 giờ Việt Nam", thirdHtml);
-        Assert.Matches("Bảo hiểm tháng 1: 0 đ[^<]*<span>[^<]*ghi chú mới[^<]*02/01/2026 11:05 giờ Việt Nam", thirdHtml);
+        var insurance = Entry(Dom(thirdHtml), "Bảo hiểm tháng 1: 0 đ");
+        Assert.Equal("ghi chú mới", Metadata(insurance, "Ghi chú"));
+        Assert.Equal("02/01/2026 11:05 giờ Việt Nam", Metadata(insurance, "Ngày nhập"));
     }
     [Fact]
     public async Task Removing_earlier_period_preserves_remaining_entry_time()
@@ -143,6 +160,9 @@ public sealed class ForecastHttpTests
         Assert.Contains("Bảo hiểm tháng 1: 0 đ", html);
         Assert.Contains("Bảo hiểm tháng 2: Chưa nhập", html);
         Assert.Contains("data-label=\"Lương\">Chưa nhập", html);
+        var dom = Dom(html);
+        Assert.Contains("30.000.000 đ", Row(dom, 1).QuerySelector("td[data-label='Lương']")!.TextContent);
+        Assert.Equal("Chưa nhập", Row(dom, 2).QuerySelector("td[data-label='Lương']")!.TextContent.Trim());
     }
     [Fact]
     public async Task Default_submit_previews_without_removing_a_period()
@@ -312,7 +332,7 @@ public sealed class ForecastHttpTests
         Assert.Contains("Người phụ thuộc tháng 2: Chưa nhập", html);
         Assert.Contains("Khấu trừ tháng 1: 0 đ", html);
         Assert.Contains("Khấu trừ tháng 2: Chưa nhập", html);
-        Assert.Contains("Nguồn: Phiếu lương", html);
+        Assert.Equal("Phiếu lương", Metadata(Entry(Dom(html), "Khấu trừ tháng 1: 0 đ"), "Nguồn"));
     }
 
     [Fact]
@@ -331,7 +351,7 @@ public sealed class ForecastHttpTests
         response.EnsureSuccessStatusCode();
         var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
         Assert.Contains("Bảo hiểm tháng 1: 0 đ", html);
-        Assert.Contains("Nguồn: Phiếu bảo hiểm", html);
+        Assert.Equal("Phiếu bảo hiểm", Metadata(Entry(Dom(html), "Bảo hiểm tháng 1: 0 đ"), "Nguồn"));
         Assert.Contains("Bảo hiểm tháng 2: Chưa nhập", html);
     }
 
@@ -392,8 +412,15 @@ public sealed class ForecastHttpTests
         var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
         Assert.Contains("20.000.000 đ", html);
         Assert.Contains("30.000.000 đ", html);
-        var salaryTable = html[html.IndexOf("<table class=\"forecast-preview\">", StringComparison.Ordinal)..html.IndexOf("</table>", StringComparison.Ordinal)];
-        Assert.DoesNotContain("Chưa nhập", string.Join("", Regex.Matches(salaryTable, "data-label=\"Lương\">([^<]+)").Select(m => m.Groups[1].Value)));
+        var dom = Dom(html);
+        Assert.Equal(12, dom.QuerySelectorAll("table.forecast-preview tbody tr").Length);
+        for (var month = 1; month <= 12; month++)
+        {
+            var salary = Row(dom, month).QuerySelector("td[data-label='Lương']");
+            Assert.NotNull(salary);
+            Assert.Contains(month <= 6 ? "20.000.000 đ" : "30.000.000 đ", salary.TextContent);
+            Assert.DoesNotContain("Chưa nhập", salary.TextContent);
+        }
     }
 
     [Fact]

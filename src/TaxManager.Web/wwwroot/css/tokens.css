@@ -11,6 +11,13 @@
   --error: #B02A37;
   --info: #365C85;
   --on-brand: var(--surface);
+  --action-primary-bg: var(--brand);
+  --action-primary-hover-bg: var(--text);
+  --action-secondary-text: var(--text);
+  --action-secondary-hover-bg: var(--bg);
+  --navigation-hover-bg: var(--bg);
+  --navigation-current-bg: var(--brand-tint);
+  --result-surface: var(--surface);
   --focus: var(--brand);
   --divider: #DDE5DE;
   --backdrop: var(--text);

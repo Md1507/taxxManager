@@ -77,6 +77,9 @@ else { <p>Chưa nhập khấu trừ tháng này nên chưa có chênh lệch. Th
 <section aria-labelledby="month-rules-heading"><h2 id="month-rules-heading">Căn cứ áp dụng</h2>
 <p>Luật @month.Registration!.RuleSet.Id, phiên bản @month.Registration.RuleSet.Version. Kỳ áp dụng @month.Registration.PeriodFrom.ToString("dd/MM/yyyy") – @month.Registration.PeriodTo.ToString("dd/MM/yyyy").</p>
 <p>Bộ quy tắc tham khảo; trạng thái nguồn độc lập với trạng thái thực tế/dự kiến/giả định của đầu vào.</p>
+@if (new[] { result.PersonalDeduction.Basis, result.DependentDeduction.Basis, result.TaxableIncome.Basis, result.Pit.TotalTax.Basis }.Any(b => b.Status.ToString() == "Unverified") || (month.Bonuses.Count > 0 && (month.Registration.RuleSet.CashBonusRules!.TaxableBasis.Status.ToString() == "Unverified" || month.Registration.RuleSet.CashBonusRules.TimingBasis.Status.ToString() == "Unverified"))) {
+<p class="notice">Có nguồn tham khảo chưa được xác minh (Unverified).</p>
+}
 <details><summary>Văn bản và trạng thái xác minh</summary>
 @{ var sourceBases = new List<LegalBasis> { result.PersonalDeduction.Basis, result.DependentDeduction.Basis, result.TaxableIncome.Basis, result.Pit.TotalTax.Basis }; }
 @foreach (var basis in new (string Label, LegalBasis Value)[] { ("Giảm trừ bản thân", result.PersonalDeduction.Basis), ("Giảm trừ người phụ thuộc", result.DependentDeduction.Basis), ("Thu nhập tính thuế", result.TaxableIncome.Basis), ("Biểu thuế tháng", result.Pit.TotalTax.Basis) }) {

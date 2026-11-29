@@ -140,7 +140,7 @@ else {
 @if (Model.AnnualResult is not null) { <partial name="Shared/_AnnualResult" model="Model.AnnualResult" /> }
 @if (Model.ProfileId is not null)
 {
-    <section class="forecast-history"><div class="page-heading"><div><h2>Kết quả năm đã lưu</h2><p>@(Model.AnnualHistory.Count == 0 ? "Chưa có kết quả tính năm. Tính thuế năm để lưu kết quả đầu tiên." : $"{Model.AnnualHistory.Count} kết quả tính, giữ riêng từng lần.")</p></div>
+    <section class="forecast-history"><div class="page-heading"><div><h2>Kết quả năm đã lưu</h2>@if (Model.AnnualHistory.Count == 0) { <p>Chưa có kết quả tính năm. Tính thuế năm để lưu kết quả đầu tiên.</p> }</div>
     </div>
     @if (Model.AnnualHistory.Count > 0) {
     <ul class="forecast-history-list">@foreach (var result in Model.AnnualHistory) { <li><a asp-page="/ForecastAnnualHistory" asp-route-id="@Model.ProfileId" asp-route-record="@result.HistoryId"><span>Kết quả ngày @TaxManager.Web.Pages.ForecastModel.LocalTime(result.CreatedAtUtc) giờ Việt Nam</span><span class="hint">Bản dữ liệu @result.InputRevision</span></a></li> }</ul>

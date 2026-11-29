@@ -16,6 +16,10 @@ Hướng giao diện chốt tại mục 4 và 10 UI plan: sidebar dọc 6 đến
 
 ## Phạm vi và nguyên tắc chung
 
+Bổ sung kế hoạch ngày 29/11 theo yêu cầu người dùng: sau các đợt redesign/theme, thực hiện chặng [hoàn thiện sản phẩm RF00–RF12](design/2026-11-29-product-reinforcement-plan.md), gồm tổng quan công việc, nhận diện hồ sơ, cập nhật an toàn, đối chiếu đã lưu, nguồn/chứng từ, rà soát năm, kiểm UX và điều kiện vận hành. Đây là phạm vi dự kiến, chưa triển khai hoặc nghiệm thu. File chứng từ/hồ sơ từng người có điều kiện nhu cầu và tác vụ riêng; không tự mở rộng engine, thu dữ liệu thật hoặc triển khai qua mạng. Các mốc hoàn thành lịch sử bên dưới được giữ nguyên.
+
+Thứ tự đã chốt thêm: **RF11 cận cuối → RF12 nghiệm thu cuối**. RF11 giữ .NET/Razor, kiểm triển khai Vercel Container + Neon PostgreSQL Free, chuyển schema/ownership/khóa/backup và đo sức chứa, compute, tải thực tế. Chỉ mở nhóm pilot theo số đo và giới hạn Free; cảnh báo dung lượng 60%/75%/85%, có đường nâng dung lượng/chuyển dịch vụ nhưng không tự phát sinh chi phí hoặc xóa lịch sử để giữ quota. RF12 dùng bản tích hợp đã qua RF09/RF10B/RF11 để chốt phạm vi phát hành. Chi tiết các phần việc và phép đo ở mục 7 kế hoạch RF.
+
 - Bản đầu dành cho cá nhân cư trú, một nơi trả lương, kỳ 2026, bảo hiểm nhập tay; dự án miễn phí, .NET, một người làm. Không đặt hạn hai tuần; hiện chưa có người dùng thử và chưa có bằng chứng xác nhận nhu cầu thị trường.
 - Mỗi giá trị phân biệt thực tế, dự kiến và giả định; trạng thái dữ liệu này độc lập với trạng thái xác minh căn cứ luật. Thiếu dữ liệu khác số 0. Khi đủ đầu vào có thể tính nghĩa vụ năm, nhưng thiếu khấu trừ thì không hiện số hoàn hoặc nộp thêm giả; không hứa khoản nộp thừa ước tính chắc chắn được hoàn.
 - Lưu số liệu cùng kỳ, loại chỉ tiêu, trạng thái, nguồn, ghi chú và thời điểm nhập; chưa lưu file gốc. Kết quả chỉ tham khảo, nêu phạm vi, độ đầy đủ và căn cứ/trạng thái luật được dùng; không tự nâng trạng thái xác minh hoặc dùng luật sai kỳ.
