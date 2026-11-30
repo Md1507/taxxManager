@@ -41,7 +41,6 @@
             <div><label asp-for="BonusAmount">Số tiền thưởng</label><input asp-for="BonusAmount" type="text" inputmode="decimal" placeholder="Ví dụ: 10.000.000" />
             <span class="error" id="error-BonusAmount" asp-validation-for="BonusAmount"></span></div>
         </div>
-        <partial name="Shared/_MoneyFormatHelp" />
         <noscript><p class="hint">Khi tắt JavaScript, nhập số không phân nhóm như 10000000,50.</p></noscript>
         <div class="actions"><button type="submit" class="primary">So sánh</button></div>
     </form>

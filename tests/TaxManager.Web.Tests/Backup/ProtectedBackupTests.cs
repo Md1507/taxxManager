@@ -5,11 +5,14 @@ using System.Text.Json;
 using System.Text.RegularExpressions;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.AspNetCore.DataProtection;
 using TaxManager.Core.Forecasting;
 using TaxManager.Data.Audit;
 using TaxManager.Data.Forecasting;
+using TaxManager.Data.Infrastructure;
 using TaxManager.Data.Protection;
 using TaxManager.Web.Backup;
 using TaxManager.Web.Demo;
@@ -22,6 +25,69 @@ public sealed class ProtectedBackupTests
 {
     private const string Password = "Synthetic backup mật khẩu 2026!";
     private static readonly DateTimeOffset Now = new(2026, 11, 28, 0, 0, 0, TimeSpan.Zero);
+
+    [Fact]
+    public async Task Import_upgrades_previous_schema_on_a_copy_and_preserves_data()
+    {
+        await using var host = await DemoHost.StartAsync();
+        var source = host.Services.GetRequiredService<SyntheticDatabase>();
+        var id = await Seed(source);
+        var backups = host.Services.GetRequiredService<BackupStore>();
+        var before = Dump(source);
+        using var original = BackupEnvelope.Open(await backups.ExportAsync(source, Password, Now, default), Password);
+        var root = Path.Combine(Path.GetTempPath(), "taxmanager-legacy-test-" + Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(Path.Combine(root, "data"));
+        try
+        {
+            var file = Path.Combine(root, "data", "synthetic.db");
+            var current = Path.Combine(root, "current.db");
+            await File.WriteAllBytesAsync(current, original.Database);
+            using var keys = FileKeyRing.Load(Path.Combine(source.RootPath, "synthetic-key.json"), Path.GetFullPath(Directory.GetCurrentDirectory()), Path.Combine(root, "data"));
+            var options = new DbContextOptionsBuilder<TaxManagerDbContext>().UseSqlite($"Data Source={file};Pooling=False").Options;
+            await using (var legacy = new TaxManagerDbContext(options, keys))
+            {
+                var target = legacy.Database.GetMigrations().SkipLast(1).Last();
+                await legacy.GetService<IMigrator>().MigrateAsync(target);
+            }
+            using (var db = new SqliteConnection($"Data Source={file};Pooling=False;Foreign Keys=False"))
+            {
+                await db.OpenAsync();
+                using var attach = db.CreateCommand();
+                attach.CommandText = "ATTACH DATABASE $path AS source";
+                attach.Parameters.AddWithValue("$path", current);
+                await attach.ExecuteNonQueryAsync();
+                using var tables = db.CreateCommand();
+                tables.CommandText = "SELECT name FROM main.sqlite_schema WHERE type='table' AND name NOT LIKE 'sqlite_%' AND name <> '__EFMigrationsHistory'";
+                var names = new List<string>();
+                using (var reader = await tables.ExecuteReaderAsync()) while (await reader.ReadAsync()) names.Add(reader.GetString(0));
+                foreach (var table in names)
+                {
+                    using var columns = db.CreateCommand();
+                    columns.CommandText = $"PRAGMA main.table_info(\"{table}\")";
+                    var namesOfColumns = new List<string>();
+                    using (var reader = await columns.ExecuteReaderAsync()) while (await reader.ReadAsync()) namesOfColumns.Add("\"" + reader.GetString(1) + "\"");
+                    var columnList = string.Join(",", namesOfColumns);
+                    using var copy = db.CreateCommand();
+                    copy.CommandText = $"INSERT INTO main.\"{table}\" ({columnList}) SELECT {columnList} FROM source.\"{table}\"";
+                    await copy.ExecuteNonQueryAsync();
+                }
+            }
+            var bytes = BackupEnvelope.Seal(await File.ReadAllBytesAsync(file), original.Keys, Password, Now);
+            using var restored = (await backups.ImportAsync(bytes, Password, default)).Store;
+            await using var check = restored.Open();
+            await using var originalContext = source.Open();
+            var expected = await new ForecastStore(originalContext).ReadAsync(id);
+            var actual = await new ForecastStore(check).ReadAsync(id);
+            Assert.NotNull(actual);
+            Assert.Equal(expected!.Payload, actual.Payload);
+            Assert.Equal(expected.Revision, actual.Revision);
+            Assert.Null(actual.DisplayName);
+            Assert.Equal(await originalContext.Set<ForecastSnapshot>().CountAsync(), await check.Set<ForecastSnapshot>().CountAsync());
+            Assert.Equal(await originalContext.Set<AuditEvent>().CountAsync(), await check.Set<AuditEvent>().CountAsync());
+            Assert.Equal(before, Dump(source));
+        }
+        finally { Directory.Delete(root, recursive: true); }
+    }
 
     [Fact]
     public async Task Whole_store_roundtrip_preserves_all_rows_keys_histories_rules_and_reopens_in_new_host()
@@ -112,8 +178,8 @@ public sealed class ProtectedBackupTests
             Assert.Equal(HttpStatusCode.Gone, wrongOwner.StatusCode);
         using (var confirm = await Post(browser, "/khoi-phuc/xem-truoc", preview)) confirm.EnsureSuccessStatusCode();
         Assert.Equal(original, Dump(source));
-        Assert.Contains("2 phiên bản", WebUtility.HtmlDecode(await browser.GetStringAsync("/ho-so")));
-        Assert.Contains("3 phiên bản", WebUtility.HtmlDecode(await other.GetStringAsync("/ho-so")));
+        Assert.Contains("2 lần lưu", WebUtility.HtmlDecode(await browser.GetStringAsync("/ho-so")));
+        Assert.Contains("3 lần lưu", WebUtility.HtmlDecode(await other.GetStringAsync("/ho-so")));
         using (var stale = await Post(browser, "/sao-luu", staleForm, ("password", Password), ("confirmation", Password)))
             Assert.Equal(HttpStatusCode.BadRequest, stale.StatusCode);
         using (var replay = await Post(browser, "/khoi-phuc/xem-truoc", preview)) Assert.Equal(HttpStatusCode.BadRequest, replay.StatusCode);
@@ -126,7 +192,7 @@ public sealed class ProtectedBackupTests
         }
         var returnForm = await browser.GetStringAsync("/sao-luu");
         using (var returned = await Post(browser, "/sao-luu?handler=Return", returnForm)) returned.EnsureSuccessStatusCode();
-        Assert.Contains("3 phiên bản", WebUtility.HtmlDecode(await browser.GetStringAsync("/ho-so")));
+        Assert.Contains("3 lần lưu", WebUtility.HtmlDecode(await browser.GetStringAsync("/ho-so")));
         Assert.Equal(original, Dump(source));
     }
 

@@ -1,5 +1,7 @@
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using System.Security.Cryptography;
 using TaxManager.Data.Audit;
 using TaxManager.Data.Forecasting;
@@ -17,6 +19,7 @@ public sealed record BackupSummary(DateTimeOffset CreatedAt, int Profiles, int V
 public sealed class BackupStore
 {
     private readonly Lazy<string[]> expectedSchema = new(CreateSchema);
+    private readonly Lazy<string[]> previousSchema = new(CreatePreviousSchema);
 
     internal static string Fingerprint(SyntheticDatabase store)
     {
@@ -78,7 +81,9 @@ public sealed class BackupStore
         using (var connection = Connection(root))
         {
             await connection.OpenAsync(token);
-            if (!ReadSchema(connection).SequenceEqual(expectedSchema.Value)) throw new InvalidDataException("Unsupported database schema.");
+            var schema = ReadSchema(connection);
+            if (!schema.SequenceEqual(expectedSchema.Value) && !schema.SequenceEqual(previousSchema.Value))
+                throw new InvalidDataException("Unsupported database schema.");
             using var check = connection.CreateCommand();
             check.CommandText = "PRAGMA integrity_check";
             if (!Equals(await check.ExecuteScalarAsync(token), "ok")) throw new InvalidDataException("Database integrity failed.");
@@ -89,8 +94,28 @@ public sealed class BackupStore
         using var keys = FileKeyRing.Load(KeyPath(root), Path.GetFullPath(Directory.GetCurrentDirectory()), Path.Combine(root, "data"));
         var options = new DbContextOptionsBuilder<TaxManagerDbContext>().UseSqlite(ConnectionString(root)).Options;
         await using var context = new TaxManagerDbContext(options, keys);
-        if (!(await context.Database.GetAppliedMigrationsAsync(token)).SequenceEqual(context.Database.GetMigrations()))
+        var applied = (await context.Database.GetAppliedMigrationsAsync(token)).ToArray();
+        var migrations = context.Database.GetMigrations().ToArray();
+        var previous = applied.SequenceEqual(migrations.SkipLast(1));
+        if (!previous && !applied.SequenceEqual(migrations))
             throw new InvalidDataException("Unsupported migration version.");
+        using (var schemaConnection = Connection(root))
+        {
+            await schemaConnection.OpenAsync(token);
+            if (!ReadSchema(schemaConnection).SequenceEqual(previous ? previousSchema.Value : expectedSchema.Value))
+                throw new InvalidDataException("Schema does not match migration version.");
+        }
+        if (previous)
+        {
+            // Authenticate before upgrading the isolated import/export copy, never the source.
+            if (await context.Set<DataProtectionMetadata>().AnyAsync(token)) context.ValidateProtection();
+            else await new ForecastStore(context).ListAsync(token);
+            await context.Database.MigrateAsync(token);
+            using var upgraded = Connection(root);
+            await upgraded.OpenAsync(token);
+            if (!ReadSchema(upgraded).SequenceEqual(expectedSchema.Value))
+                throw new InvalidDataException("Unsupported upgraded schema.");
+        }
         await using var transaction = await context.Database.BeginTransactionAsync(token);
         // Truly untouched stores may have no sentinel. Any initialized store must authenticate even an empty read.
         if (await context.Set<DataProtectionMetadata>().AnyAsync(token)) context.ValidateProtection();
@@ -155,6 +180,24 @@ public sealed class BackupStore
         using var template = new SyntheticDatabase(Directory.GetCurrentDirectory());
         try { using var connection = Connection(template.RootPath); connection.Open(); return ReadSchema(connection); }
         finally { template.Dispose(); DeleteRoot(template.RootPath); }
+    }
+
+    private static string[] CreatePreviousSchema()
+    {
+        using var template = new SyntheticDatabase(Directory.GetCurrentDirectory());
+        var root = CreateRoot();
+        try
+        {
+            using var keys = FileKeyRing.Load(KeyPath(template.RootPath), Path.GetFullPath(Directory.GetCurrentDirectory()), Path.Combine(root, "data"));
+            var options = new DbContextOptionsBuilder<TaxManagerDbContext>().UseSqlite(ConnectionString(root)).Options;
+            using var context = new TaxManagerDbContext(options, keys);
+            var target = context.Database.GetMigrations().SkipLast(1).Last();
+            context.GetService<IMigrator>().Migrate(target);
+            using var connection = Connection(root);
+            connection.Open();
+            return ReadSchema(connection);
+        }
+        finally { template.Dispose(); DeleteRoot(template.RootPath); DeleteRoot(root); }
     }
 
     private static string[] ReadSchema(SqliteConnection connection)

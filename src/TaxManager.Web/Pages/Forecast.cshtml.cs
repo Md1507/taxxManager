@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
+using Microsoft.AspNetCore.Mvc.Filters;
 using TaxManager.Core.Forecasting;
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 using System.Globalization;
@@ -37,6 +38,7 @@ public sealed class ForecastAmountBinder : IModelBinder
     }
 }
 
+[RequestFormLimits(ValueLengthLimit = 8 * 1024 * 1024)]
 public sealed class ForecastModel : PageModel
 {
     private readonly IDataProtector draftProtector;
@@ -128,6 +130,21 @@ public sealed class ForecastModel : PageModel
     public IReadOnlyList<ForecastBonus> BonusPreview { get; private set; } = [];
     public IReadOnlyList<ForecastDependentPeriod> DependentPeriodPreview { get; private set; } = [];
     public IReadOnlyList<int> ReplacedPeriodMonths { get; private set; } = [];
+
+    public override async Task OnPageHandlerExecutionAsync(PageHandlerExecutingContext context, PageHandlerExecutionDelegate next)
+    {
+        var executed = await next();
+        if (!HttpMethods.IsPost(Request.Method) || executed.Result is not PageResult || ProfileId is null) return;
+        try
+        {
+            await using var db = database.Open();
+            SavedProfileName = (await new ForecastStore(db).ReadAsync(ProfileId.Value))?.DisplayName;
+        }
+        catch (Exception ex) when (ex is DataProtectionException or DbUpdateException or Microsoft.Data.Sqlite.SqliteException)
+        {
+            ModelState.AddModelError(string.Empty, "Không thể mở hồ sơ: kiểm tra khóa bảo vệ và dữ liệu.");
+        }
+    }
 
     public async Task OnGetAsync(Guid? id, int? month)
     {

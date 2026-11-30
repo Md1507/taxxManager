@@ -52,6 +52,8 @@ public sealed class TaxManagerDbContext : DbContext
     public void ValidateProtection() => protection.Ensure();
     internal void InitializeProtectionForImport() => protection.Ensure(initialize: true);
     public AuditPayload ReadAudit(AuditEvent auditEvent) => protection.ReadAudit(auditEvent);
+    internal void ValidateProtectionMetadata(DataProtectionMetadata metadata) => protection.ValidateMetadata(metadata);
+    internal AuditPayload ReadValidatedAudit(AuditEvent auditEvent) => protection.ReadValidatedAudit(auditEvent);
     public override int SaveChanges(bool acceptAllChangesOnSuccess) =>
         coordinator.Save(false, acceptAllChangesOnSuccess, default).GetAwaiter().GetResult();
     public override Task<int> SaveChangesAsync(bool acceptAllChangesOnSuccess, CancellationToken cancellationToken = default) =>

@@ -55,3 +55,15 @@ _Avoid_: Kết quả quyết toán chính thức
 **Hồ sơ thuế cá nhân**:
 Tập số liệu người dùng lưu cho các kỳ thuế, kèm nguồn, trạng thái, ghi chú và thời điểm ghi nhận. Việc người dùng tự giữ hồ sơ không tự làm các nguồn trở nên độc lập hoặc được xác minh.
 _Avoid_: Hồ sơ đã được kiểm chứng độc lập
+
+**Giảm trừ gia cảnh**:
+Khoản được trừ vào thu nhập chịu thuế trước khi tính thuế, gồm giảm trừ cho bản thân và người phụ thuộc theo điều kiện, mức và kỳ áp dụng. Mức luật định không tự xác định quyền hưởng của từng cá nhân.
+_Avoid_: Miễn trừ gia cảnh
+
+**Thời gian đủ điều kiện giảm trừ người phụ thuộc**:
+Khoảng thời gian người phụ thuộc đáp ứng các điều kiện giảm trừ theo quy định áp dụng và hoàn cảnh được khai. Thời gian này được phân biệt với tình trạng đăng ký và thời gian nơi trả thu nhập đã áp dụng giảm trừ.
+_Avoid_: Tháng đăng ký (khi chỉ thời điểm bắt đầu đủ điều kiện)
+
+**Giảm trừ đã được nơi trả thu nhập áp dụng**:
+Khoản giảm trừ được nơi trả thu nhập sử dụng khi tính khấu trừ thuế cho kỳ trả thu nhập, theo thông tin được ghi nhận. Việc đã áp dụng không tự chứng minh đủ điều kiện pháp lý.
+_Avoid_: Giảm trừ đã được cơ quan thuế xác nhận

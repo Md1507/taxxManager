@@ -135,6 +135,9 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .forecast-source-entry dt{color:var(--text-muted)}
 .forecast-source-entry dd{margin:0;min-width:0;white-space:pre-wrap}
 .month-row-actions{display:flex;align-items:center;gap:var(--space-1)}
+.month-action-label{display:none}
+.month-view-action{order:1}
+.month-edit-action{order:0}
 .month-row-actions>a,.month-row-actions>button{display:inline-flex;align-items:center;justify-content:center;width:var(--target-touch);height:var(--target-touch);padding:0;color:var(--text);text-decoration:none;border-radius:var(--radius-control)}
 .month-row-actions>a:focus,.month-row-actions>button:focus{outline:var(--focus-width) solid var(--focus);outline-offset:var(--focus-offset)}
 .text-action{display:inline-flex;align-items:center;min-height:var(--target-touch);padding:var(--space-2) var(--space-1);font-weight:var(--font-medium);white-space:nowrap}
@@ -147,11 +150,20 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
   .monthly-preview .forecast-preview tbody{display:block}
   .monthly-preview .forecast-preview tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-4);padding-block:var(--space-2) var(--space-4);border-bottom:var(--border-width) solid var(--divider)}
   .monthly-preview .forecast-preview tbody tr:last-child{border-bottom:0}
-  .monthly-preview .forecast-preview tbody th{position:static;grid-column:1;align-self:center;padding:0;border:0}
+  .monthly-preview .forecast-preview tbody th{position:static;grid-column:1/-1;align-self:center;padding:0;border:0}
   .monthly-preview .forecast-preview tbody td{min-width:0;padding:var(--space-2) 0;border:0;text-align:left;white-space:normal;overflow-wrap:anywhere}
-  .monthly-preview .forecast-preview tbody td[data-label]::before{content:attr(data-label);display:block;color:var(--text-muted);font-size:var(--font-xs);line-height:var(--line-heading);margin-bottom:var(--space-1)}
+  .monthly-preview .forecast-preview tbody td[data-label]::before{content:attr(data-label);display:block;color:var(--month-label);font-size:var(--font-xs);font-weight:var(--font-regular);line-height:var(--line-heading);margin-bottom:var(--space-1)}
   .monthly-preview .forecast-preview tbody td .badge{margin-left:0}
-  .monthly-preview .forecast-preview tbody td:last-child{grid-column:2;grid-row:1;justify-self:end;padding:0}
+  .monthly-preview .forecast-preview tbody td:last-child{grid-column:1/-1;grid-row:auto;justify-self:stretch;padding:var(--space-2) 0 0}
+  .month-row-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4)}
+  .month-row-actions>a,.month-row-actions>button{position:relative;isolation:isolate;min-width:0;width:100%;min-height:var(--target-touch);height:auto;padding:var(--space-2) var(--space-3);border:0;box-shadow:none;font-size:var(--font-base);font-weight:var(--font-medium);border-radius:var(--radius-control);background:transparent}
+  .month-row-actions>a::before,.month-row-actions>button::before{content:"";position:absolute;inset:var(--space-1) 0;z-index:-1;pointer-events:none;border-radius:inherit;background:var(--month-action-bg)}
+  .month-row-actions .ui-icon{display:none}
+  .month-row-actions .month-action-label{display:inline}
+  .month-row-actions .month-view-action{order:0;color:var(--brand);--month-action-bg:var(--month-view-bg)}
+  .month-row-actions .month-edit-action{order:1;color:var(--text-muted);--month-action-bg:var(--month-edit-bg)}
+  .month-row-actions>a.month-view-action:is(:hover,:active){color:var(--brand);background:transparent;--month-action-bg:var(--month-view-pressed-bg)}
+  .month-row-actions>button.month-edit-action:is(:hover,:active){color:var(--text-muted);background:transparent;--month-action-bg:var(--month-edit-pressed-bg)}
 }
 .profiles-list{border:0;border-radius:0;max-height:none}
 .profile-rows{display:grid;gap:0}
@@ -399,3 +411,18 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .authenticator-manual { margin: 0 0 1.5rem; }
 .authenticator-manual code { display: block; overflow-wrap: anywhere; user-select: all; }
 .annual-coverage{margin-block:var(--space-6)}
+
+/* Compact monthly comparison; mobile retains the two-column month layout. */
+.monthly-preview .forecast-preview{table-layout:fixed;width:100%}
+.monthly-preview .month-column{width:11%}
+.monthly-preview .gross-column{width:21%}
+.monthly-preview .insurance-column{width:16%}
+.monthly-preview .dependent-column{width:18%}
+.monthly-preview .withheld-column{width:19%}
+.monthly-preview .actions-column{width:15%}
+.monthly-preview .forecast-preview tbody th{font-weight:var(--font-medium);color:var(--text)}
+.monthly-preview .forecast-preview tbody td.money{font-variant-numeric:tabular-nums;font-weight:var(--font-medium)}
+.monthly-preview .forecast-preview tbody td.money.forecast-zero{color:var(--text-muted);font-weight:var(--font-regular)}
+.monthly-preview .forecast-preview .badge{display:inline-flex;margin-left:var(--space-1)}
+.monthly-preview .forecast-preview tbody th,.monthly-preview .forecast-preview tbody td{padding-block:0}
+@media(max-width:48rem){.monthly-preview .forecast-preview tbody td{padding-block:var(--space-2)}}

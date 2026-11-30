@@ -15,6 +15,11 @@
   --action-primary-hover-bg: var(--text);
   --action-secondary-text: var(--text);
   --action-secondary-hover-bg: var(--brand-tint);
+  --month-label: #647268;
+  --month-view-bg: #F0FAF2;
+  --month-edit-bg: #E9EFEA;
+  --month-view-pressed-bg: #D8EFDE;
+  --month-edit-pressed-bg: #E2EAE3;
   --navigation-hover-bg: var(--bg);
   --navigation-current-bg: var(--brand-tint);
   --result-surface: var(--surface);

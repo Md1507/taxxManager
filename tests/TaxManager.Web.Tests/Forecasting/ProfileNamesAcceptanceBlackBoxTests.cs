@@ -515,7 +515,7 @@ public sealed class ProfileNamesAcceptanceBlackBoxTests
     {
         var values = new Dictionary<string, string>
         {
-            ["FromMonth"] = "1", ["ToMonth"] = "12", ["Gross"] = "30000000", ["Status"] = "Actual",
+            ["FromMonth"] = "1", ["ToMonth"] = "6", ["Gross"] = "30000000", ["Status"] = "Actual",
             ["Source"] = "Phiếu lương Đà Nẵng", ["Note"] = "Lương chính – đã xác nhận",
             ["Periods[0].FromMonth"] = "7", ["Periods[0].ToMonth"] = "12", ["Periods[0].Gross"] = "42000000",
             ["Periods[0].Status"] = "Planned", ["Periods[0].Source"] = "Thỏa thuận tăng lương",

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.EntityFrameworkCore;
 using TaxManager.Data.Forecasting;
+using TaxManager.Data.Audit;
 using TaxManager.Data.Protection;
 
 namespace TaxManager.Web.Pages;
@@ -36,7 +37,9 @@ public sealed class ForecastProfilesModel(TaxManager.Web.Backup.SelectedDatabase
             else
             {
                 var documents = await store.ListAsync();
-                Profiles = documents.Select(d => new ProfileRow(d.Id, d.Revision, ForecastModel.HasCompleteInputs(d), Label(d), d.NameUpdatedAtUtc)).ToArray();
+                var updated = documents.Count == 0 ? new Dictionary<Guid, DateTimeOffset>() : await store.ReadUpdatedDatesAsync();
+                Profiles = documents.Select(d => new ProfileRow(d.Id, d.Revision, ForecastModel.HasCompleteInputs(d), Label(d),
+                    updated.TryGetValue(d.Id, out var date) ? date : d.NameUpdatedAtUtc)).ToArray();
             }
         }
         catch (Exception ex) when (ex is DataProtectionException or JsonException or DbUpdateException or Microsoft.Data.Sqlite.SqliteException

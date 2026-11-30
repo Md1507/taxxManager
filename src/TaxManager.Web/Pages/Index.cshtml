@@ -16,13 +16,12 @@
 <noscript><p>Khi tắt JavaScript, nhập số không phân nhóm như 123456789,50.</p></noscript>
 <section class="input-panel monthly-common" data-monthly-bulk hidden aria-labelledby="monthly-common-heading">
     <h2 id="monthly-common-heading">Nhập chung cho nhiều tháng</h2>
-    <p class="hint" id="monthly-bulk-help">Ô bỏ trống giữ nguyên số của từng tháng; nhập 0 khi khoản đó bằng 0.</p>
+    <p class="hint" id="monthly-bulk-help">Ô trống giữ nguyên số của từng tháng. Nhập 0 để thay số hiện có bằng 0.</p>
     <div class="form-grid">
-        <div><label for="common-gross">Lương gross</label><div class="money-field"><input id="common-gross" inputmode="decimal" data-monthly-common="gross" placeholder="Ví dụ: 30.000.000" aria-describedby="monthly-bulk-help monthly-money-help" /><span class="money-unit" aria-hidden="true">đ</span></div></div>
-        <div><label for="common-insurance">Bảo hiểm nhập tay</label><div class="money-field"><input id="common-insurance" inputmode="decimal" data-monthly-common="insurance" placeholder="Ví dụ: 3.150.000" aria-describedby="monthly-bulk-help monthly-money-help" /><span class="money-unit" aria-hidden="true">đ</span></div></div>
-        <div><label for="common-withheld">Thuế đã khấu trừ</label><div class="money-field"><input id="common-withheld" inputmode="decimal" data-monthly-common="withheld" placeholder="Ví dụ: 635.000" aria-describedby="monthly-bulk-help monthly-money-help" /><span class="money-unit" aria-hidden="true">đ</span></div></div>
+        <div><label for="common-gross">Lương gross</label><div class="money-field"><input id="common-gross" inputmode="decimal" data-monthly-common="gross" placeholder="Ví dụ: 30.000.000" aria-describedby="monthly-bulk-help" /><span class="money-unit" aria-hidden="true">đ</span></div></div>
+        <div><label for="common-insurance">Bảo hiểm nhập tay</label><div class="money-field"><input id="common-insurance" inputmode="decimal" data-monthly-common="insurance" placeholder="Ví dụ: 3.150.000" aria-describedby="monthly-bulk-help" /><span class="money-unit" aria-hidden="true">đ</span></div></div>
+        <div><label for="common-withheld">Thuế đã khấu trừ</label><div class="money-field"><input id="common-withheld" inputmode="decimal" data-monthly-common="withheld" placeholder="Ví dụ: 635.000" aria-describedby="monthly-bulk-help" /><span class="money-unit" aria-hidden="true">đ</span></div></div>
     </div>
-    <p class="hint" id="monthly-money-help">Số tiền tự tách hàng nghìn như 123.456.789; phần lẻ dùng dấu phẩy, ví dụ 1.234.567,50.</p>
     <div class="monthly-range">
         <div><label for="common-from">Từ tháng</label><input id="common-from" inputmode="numeric" maxlength="2" value="1" data-monthly-from /></div>
         <div><label for="common-to">Đến tháng</label><input id="common-to" inputmode="numeric" maxlength="2" value="12" data-monthly-to /></div>
@@ -33,7 +32,7 @@
     <button type="button" data-monthly-undo hidden>Hoàn tác lần áp dụng</button>
 </section>
 <section class="monthly-editor" data-monthly-editor aria-label="Dữ liệu từng tháng">
-    <div data-monthly-navigation hidden><h2>Sửa từng tháng</h2><p class="hint">Chọn tháng để sửa riêng. Mỗi tháng cần nhập đủ 3 khoản, kể cả khoản bằng 0.</p>
+    <div data-monthly-navigation hidden><h2>Sửa từng tháng</h2><p class="hint">Nhập đủ lương, bảo hiểm và thuế đã khấu trừ cho mỗi tháng. Khoản không phát sinh nhập 0.</p>
         <div class="month-options" role="group" aria-label="Chọn tháng cần sửa">
             @for (var i = 0; i < 12; i++) { <button type="button" class="month-option" data-monthly-select="@i"><span>Tháng @(i + 1)</span><span class="month-state" data-monthly-state></span></button> }
         </div>
@@ -49,7 +48,7 @@
     </fieldset>
 }
 </section>
-<div class="form-actions"><span class="hint">Kiểm tra đủ số của 12 tháng trước khi tính.</span><div class="actions"><button class="primary" type="submit">Tính 12 tháng</button></div></div></form>
+<div class="form-actions"><div class="actions"><button class="primary" type="submit">Tính 12 tháng</button></div></div></form>
 <div class="monthly-reference"><partial name="Shared/_SalaryTerms" /></div>
 @if (Model.Results is not null) {
 <section><h2>Kết quả 12 tháng</h2><p class="notice" data-monthly-stale role="status" hidden>Dữ liệu đã thay đổi. Chọn Tính 12 tháng để cập nhật kết quả bên dưới.</p><p>Kết quả chỉ mang tính tham khảo; dữ liệu giả.</p>

@@ -2,7 +2,7 @@ using Microsoft.AspNetCore.Razor.TagHelpers;
 
 namespace TaxManager.Web.Accessibility;
 
-/// <summary>Keep the currency unit and format help attached to visible money fields.</summary>
+/// <summary>Keep the currency unit and example attached to visible money fields.</summary>
 [HtmlTargetElement("input", Attributes = "asp-for,inputmode")]
 public sealed class MoneyFieldTagHelper : TagHelper
 {
@@ -14,9 +14,6 @@ public sealed class MoneyFieldTagHelper : TagHelper
             output.Attributes["type"]?.Value?.ToString() == "hidden") return;
         var id = output.Attributes["id"]?.Value?.ToString();
         if (string.IsNullOrEmpty(id)) return;
-        const string hintId = "money-format-help";
-        var describedBy = output.Attributes["aria-describedby"]?.Value?.ToString();
-        output.Attributes.SetAttribute("aria-describedby", string.IsNullOrWhiteSpace(describedBy) ? hintId : describedBy + " " + hintId);
         if (!output.Attributes.ContainsName("placeholder"))
             output.Attributes.SetAttribute("placeholder", id.Contains("Insurance", StringComparison.Ordinal) ? "Ví dụ: 3.000.000" : "Ví dụ: 30.000.000");
         output.PreElement.AppendHtml("<div class=\"money-field\">");

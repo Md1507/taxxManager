@@ -7,6 +7,27 @@ namespace TaxManager.Data.Forecasting;
 
 public sealed class ForecastStore(TaxManagerDbContext context)
 {
+    public async Task<IReadOnlyDictionary<Guid, DateTimeOffset>> ReadUpdatedDatesAsync(CancellationToken token = default)
+    {
+        // Read the sentinel and audit rows together so authentication costs one query for the entire batch.
+        var rows = await (from metadata in context.Set<DataProtectionMetadata>().AsNoTracking()
+                          from audit in context.Set<AuditEvent>().AsNoTracking()
+                              .Where(e => e.Entity == nameof(ForecastDocument) && e.Action != "Delete").DefaultIfEmpty()
+                          select new { metadata, audit }).ToListAsync(token);
+        if (rows.Count == 0) throw new DataProtectionException("Database protection metadata is missing.");
+        context.ValidateProtectionMetadata(rows[0].metadata);
+        var dates = new Dictionary<Guid, DateTimeOffset>();
+        foreach (var row in rows)
+        {
+            var audit = row.audit;
+            if (audit is null) continue;
+            _ = context.ReadValidatedAudit(audit);
+            if (!dates.TryGetValue(audit.ProfileId, out var current) || audit.TimestampUtc > current)
+                dates[audit.ProfileId] = audit.TimestampUtc;
+        }
+        return dates;
+    }
+
     public async Task RenameAsync(Guid id, int nameVersion, string? name, CancellationToken token = default)
     {
         name = name?.Trim();

@@ -23,7 +23,6 @@
 
 
 <partial name="Shared/_SalaryTerms" />
-<partial name="Shared/_MoneyFormatHelp" />
 <label asp-for="Status">Trạng thái</label><select asp-for="Status"><option value="Planned">Dự kiến</option><option value="Actual">Thực tế</option><option value="Assumed">Giả định</option></select><details open="@(ViewData.ModelState["Note"]?.Errors.Count > 0 ? "open" : null)"><summary>Thông tin lương giai đoạn</summary>
 <label asp-for="Source">Nguồn</label><input asp-for="Source" />
 <label asp-for="Note">Ghi chú hoặc lý do giả định</label><input asp-for="Note" /><span class="error" asp-validation-for="Note"></span></details></fieldset>
@@ -38,7 +37,7 @@
 <button type="submit" asp-page-handler="RemovePeriod" name="index" value="@i" formnovalidate>Bỏ giai đoạn @(i + 1)</button></fieldset> }
 <button type="submit" asp-page-handler="AddPeriod" formnovalidate>Thêm giai đoạn thay đổi</button>
 <section class="input-panel" aria-labelledby="bonuses-heading"><h2 id="bonuses-heading">Thưởng từ nơi trả lương hiện tại</h2>
-<p>Nhập thưởng tiền thực tế hoặc dự kiến. Chọn đã gồm gross nếu khoản này đã nằm trong lương gross của tháng nhận.</p>
+<p>Chọn đã gồm gross nếu khoản thưởng đã nằm trong lương gross của tháng nhận.</p>
 @for (var i = 0; i < Model.Bonuses.Count; i++) {
 <fieldset><legend>Khoản thưởng @(i + 1)</legend>
 <label asp-for="Bonuses[i].Month">Tháng nhận thưởng</label><input asp-for="Bonuses[i].Month" type="number" min="1" max="12" />
@@ -50,7 +49,7 @@
 </fieldset> }
 <button type="submit" asp-page-handler="AddBonus" formnovalidate>Thêm khoản thưởng</button>
 </section>
-<section id="sua-thang" data-navigation-section="du-lieu" class="month-editor input-panel" aria-labelledby="month-editor-heading"><h2 id="month-editor-heading">Dữ liệu riêng theo tháng</h2><p>Chọn một tháng để chỉnh dữ liệu riêng. Gross để trống sẽ dùng lương theo giai đoạn.</p>
+<section id="sua-thang" data-navigation-section="du-lieu" class="month-editor input-panel" aria-labelledby="month-editor-heading"><h2 id="month-editor-heading">Dữ liệu riêng theo tháng</h2><p>Ô lương gross để trống sẽ dùng lương theo giai đoạn.</p>
 <div data-month-fallback class="month-fallback">
 <label asp-for="SelectedMonth">Chọn tháng</label><select asp-for="SelectedMonth"><option value="0">Chọn tháng</option>@for (var month = 1; month <= 12; month++) { <option value="@month">Tháng @month</option> }</select>
 <button type="submit" asp-page-handler="SelectMonth" asp-fragment="sua-thang" formnovalidate>Sửa tháng đã chọn</button>
@@ -70,7 +69,7 @@
 @for (var i = 0; i < 12; i++) {
 <input type="hidden" asp-for="Exceptions[i].Month" />
 @if (Model.SelectedMonth == i + 1) {
-<fieldset><legend>Chỉnh tháng @(i + 1)</legend><p class="hint">Sửa dữ liệu rồi chọn Lưu hồ sơ ở thanh thao tác cuối form để lưu tháng này cùng các thay đổi còn lại. Ô gross trống dùng lại giai đoạn lương.</p>
+<fieldset><legend>Chỉnh tháng @(i + 1)</legend>
 <label asp-for="Exceptions[i].Gross">Gross ngoại lệ (đồng)</label><input asp-for="Exceptions[i].Gross" type="text" inputmode="decimal" /><span class="error" asp-validation-for="Exceptions[i].Gross"></span>
 <label asp-for="Exceptions[i].Status">Trạng thái</label><select asp-for="Exceptions[i].Status"><option value="Planned">Dự kiến</option><option value="Actual">Thực tế</option><option value="Assumed">Giả định</option></select>
 <label asp-for="Exceptions[i].Insurance">Bảo hiểm bắt buộc (đồng)</label><input asp-for="Exceptions[i].Insurance" type="text" inputmode="decimal" /><span class="error" asp-validation-for="Exceptions[i].Insurance"></span>
@@ -105,7 +104,7 @@
 </fieldset>
 @if (Model.Preview is not null) { <partial name="Shared/_ForecastMonths" model="Model" /> }
 <section id="nguoi-phu-thuoc" class="input-panel" aria-labelledby="dependents-heading"><h2 id="dependents-heading">Người phụ thuộc theo giai đoạn</h2>
-<p>Nhập số người theo khoảng tháng. Dữ liệu riêng của từng tháng được giữ ưu tiên; thông tin này không xác nhận đăng ký.</p>
+<p>Dữ liệu riêng của từng tháng được giữ ưu tiên. Thông tin này không xác nhận đăng ký người phụ thuộc.</p>
 @for (var i = 0; i < Model.DependentPeriods.Count; i++) {
 <fieldset><legend>Giai đoạn người phụ thuộc @(i + 1)</legend>
 <label asp-for="DependentPeriods[i].FromMonth">Từ tháng</label><input asp-for="DependentPeriods[i].FromMonth" type="number" min="1" max="12" />

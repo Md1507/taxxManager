@@ -75,12 +75,12 @@ public sealed class ForecastProfilesHttpTests
         Assert.DoesNotContain("<form", list);
         Assert.Contains("Thiếu dữ liệu", text);
         Assert.Contains("Đủ dữ liệu", text);
-        Assert.Contains("1 phiên bản", text);
+        Assert.Contains("1 lần lưu", text);
         Assert.DoesNotContain("Dữ liệu cần bổ sung", text);
         foreach (var id in ids)
         {
             Assert.DoesNotContain(id, text);
-            var row = Regex.Match(list, $"<tr>(?:(?!</tr>)[\\s\\S])*{id}(?:(?!</tr>)[\\s\\S])*</tr>").Value;
+            var row = Regex.Match(list, $"<article class=\"profile-row\">(?:(?!</article>)[\\s\\S])*{id}(?:(?!</article>)[\\s\\S])*</article>").Value;
             Assert.Contains(id == ids[1] ? "Đủ dữ liệu" : "Thiếu dữ liệu", row);
         }
         Assert.Single(Regex.Matches(list, "class=\"button primary\""));

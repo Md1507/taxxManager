@@ -38,10 +38,16 @@ internal sealed class ProtectionSession(TaxManagerDbContext context, FileKeyRing
         }
         else
         {
-            databaseId = metadata.DatabaseId;
-            if (!keys.Unprotect(metadata.KeyCheck, SentinelContext()).AsSpan().SequenceEqual("TaxManager key check v1"u8))
-                throw new DataProtectionException("Database key check failed.");
+            ValidateMetadata(metadata);
         }
+    }
+
+    internal void ValidateMetadata(DataProtectionMetadata metadata)
+    {
+        if (keys is null) throw new DataProtectionException("An external durable key ring is required.");
+        databaseId = metadata.DatabaseId;
+        if (!keys.Unprotect(metadata.KeyCheck, SentinelContext()).AsSpan().SequenceEqual("TaxManager key check v1"u8))
+            throw new DataProtectionException("Database key check failed.");
     }
 
     private bool HasForecastData()
@@ -150,6 +156,11 @@ internal sealed class ProtectionSession(TaxManagerDbContext context, FileKeyRing
     internal AuditPayload ReadAudit(AuditEvent e)
     {
         Ensure();
+        return ReadValidatedAudit(e);
+    }
+
+    internal AuditPayload ReadValidatedAudit(AuditEvent e)
+    {
         try { return JsonSerializer.Deserialize<AuditPayload>(keys!.Unprotect(e.Payload, AuditContext(e))) ??
                      throw new DataProtectionException("Audit payload is missing."); }
         catch (JsonException) { throw new DataProtectionException("Audit payload is invalid."); }
