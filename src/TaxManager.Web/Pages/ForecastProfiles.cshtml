@@ -3,6 +3,18 @@
 @{
     ViewData["Title"] = "Hồ sơ thuế";
 }
+@if (Model.Renaming) {
+<div class="page-heading"><h1>Đổi tên hồ sơ</h1></div>
+<partial name="Shared/_Errors" />
+<form method="post" asp-page-handler="Rename" class="profile-rename">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="NameVersion" />
+    <label asp-for="ProfileName">Tên hồ sơ (tối đa 100 ký tự)</label>
+    <input asp-for="ProfileName" aria-describedby="profile-name-error" />
+    <span id="profile-name-error" class="error" asp-validation-for="ProfileName"></span>
+    <div class="profile-rename-actions"><button type="submit" class="primary">Lưu tên</button><a class="button" asp-page="/ForecastProfiles">Hủy</a></div>
+</form>
+} else {
 <div class="page-heading"><div><h1>Hồ sơ thuế</h1><p>Mở hồ sơ đã lưu hoặc tạo hồ sơ năm 2026.</p></div>
 <a class="button primary" asp-page="/Forecast"><partial name="Shared/_Icon" model='@("create")' />Tạo hồ sơ</a></div>
 <partial name="Shared/_Errors" />
@@ -10,16 +22,18 @@
 @if (Model.Profiles.Count == 0) {
 <section class="input-panel"><h2>Chưa có hồ sơ đã lưu</h2><p>Chọn Tạo hồ sơ để nhập mức lương đầu tiên cho năm 2026.</p></section>
 } else {
-<div class="table-scroll profiles-list" role="region" aria-label="Hồ sơ đã lưu" tabindex="0">
-<table class="profiles-table"><caption class="visually-hidden">Hồ sơ đã lưu</caption>
-<thead><tr><th scope="col">Hồ sơ</th><th scope="col">Năm</th><th scope="col">Trạng thái</th><th scope="col">Phiên bản</th></tr></thead>
-<tbody>
+<div class="profile-rows" aria-label="Hồ sơ đã lưu">
 @foreach (var profile in Model.Profiles) {
-<tr><th scope="row"><a asp-page="/Forecast" asp-route-id="@profile.Id">Hồ sơ năm 2026</a></th><td>2026</td>
-<td><span class="profile-status @(profile.IsComplete ? "complete" : "incomplete")">@(profile.IsComplete ? "Đủ dữ liệu" : "Thiếu dữ liệu")</span></td>
-<td>@profile.Revision phiên bản</td></tr>
+<article class="profile-row">
+    <div class="profile-row-main"><a class="profile-open" asp-page="/Forecast" asp-route-id="@profile.Id">@profile.Name</a>
+        <div class="profile-row-meta"><span>Năm 2026</span><span>Cập nhật: @(profile.UpdatedAt is { } date ? TaxManager.Web.Pages.ForecastModel.LocalTime(date) : "Chưa có thông tin")</span><span>@profile.Revision lần lưu</span></div>
+        <span class="profile-status @(profile.IsComplete ? "complete" : "incomplete")">@(profile.IsComplete ? "Đủ dữ liệu" : "Thiếu dữ liệu")</span>
+    </div>
+    <a class="profile-rename-button" asp-page="/ForecastProfiles" asp-route-rename="@profile.Id" aria-label="Đổi tên @profile.Name" title="Đổi tên @profile.Name"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" /></svg></a>
+</article>
 }
-</tbody></table></div>
+</div>
 <p class="hint">“Đủ dữ liệu” nghĩa là đã nhập gross, bảo hiểm, người phụ thuộc và khấu trừ cho cả 12 tháng.</p>
+}
 }
 }

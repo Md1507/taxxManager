@@ -14,7 +14,7 @@
   --action-primary-bg: var(--brand);
   --action-primary-hover-bg: var(--text);
   --action-secondary-text: var(--text);
-  --action-secondary-hover-bg: var(--bg);
+  --action-secondary-hover-bg: var(--brand-tint);
   --navigation-hover-bg: var(--bg);
   --navigation-current-bg: var(--brand-tint);
   --result-surface: var(--surface);

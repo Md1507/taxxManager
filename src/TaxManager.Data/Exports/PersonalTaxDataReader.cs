@@ -10,7 +10,7 @@ public sealed record ExportProfile(Guid Id, string? DisplayName);
 public sealed record ExportIncome(Guid ProfileId, int Year, int Month, decimal GrossIncome, decimal InsuranceAmount, decimal ActualWithheldTax);
 public sealed record ExportDependent(Guid ProfileId, Guid Id, string? DisplayName);
 public sealed record ExportEligibility(Guid ProfileId, Guid DependentId, DateOnly EligibleFromMonth, DateOnly EligibleToMonth);
-public sealed record ExportForecast(Guid Id, int Revision, string? Payload);
+public sealed record ExportForecast(Guid Id, int Revision, string? Payload, string? DisplayName, DateTimeOffset? NameUpdatedAtUtc);
 public sealed record ExportForecastVersion(Guid Id, Guid DocumentId, int Revision, int SchemaVersion, string? Payload);
 public sealed record ExportAudit(Guid Id, Guid OperationId, int Ordinal, Guid ProfileId, string Entity,
     string EntityKey, string Action, DateTimeOffset TimestampUtc, AuditPayload Content);
@@ -37,7 +37,7 @@ public sealed class PersonalTaxDataReader(TaxManagerDbContext context)
             (await Rows(context.Dependents, token)).Select(d => new ExportDependent(d.ProfileId, d.Id, d.DisplayName)).ToArray(),
             (await Rows(context.DependentEligibilityPeriods, token)).Select(p => new ExportEligibility(p.ProfileId,
                 p.DependentId, p.EligibleFromMonth, p.EligibleToMonth)).ToArray(),
-            forecasts.Select(f => new ExportForecast(f.Id, f.Revision, f.Payload)).ToArray(),
+            forecasts.Select(f => new ExportForecast(f.Id, f.Revision, f.Payload, f.DisplayName, f.NameUpdatedAtUtc)).ToArray(),
             (await Rows(context.Set<ForecastSnapshot>(), token)).Select(s => new ExportForecastVersion(s.Id,
                 s.DocumentId, s.Revision, s.SchemaVersion, s.Payload)).ToArray(),
             (await Rows(context.CalculationHistory, token)).Select(r => r.Snapshot).ToArray(),

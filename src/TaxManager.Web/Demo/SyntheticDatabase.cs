@@ -59,14 +59,15 @@ public sealed class SyntheticDatabase : IDisposable
         }
         else
         {
-            new TaxManager.Data.Forecasting.ForecastStore(context).ListAsync().GetAwaiter().GetResult();
             // Authenticate the existing store before any additive schema upgrade.
+            if (context.Set<DataProtectionMetadata>().AsNoTracking().Any())
+                context.ValidateProtection();
+            else
+                new TaxManager.Data.Forecasting.ForecastStore(context).ListAsync().GetAwaiter().GetResult();
             var needsAnnualUpgrade = !context.Database.GetAppliedMigrations().Any(m => m.EndsWith("_AddAnnualForecastResults", StringComparison.Ordinal));
+            context.Database.Migrate();
             if (needsAnnualUpgrade)
-            {
-                context.Database.Migrate();
                 new AnnualForecastRuleCatalog(context).SeedReferencesAsync().GetAwaiter().GetResult();
-            }
         }
         Console.WriteLine($"Kho demo synthetic: {RootPath}");
     }

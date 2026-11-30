@@ -328,7 +328,7 @@
     let submitting = false;
     form.addEventListener('input', () => {
         edited = true;
-        if (state) state.textContent = 'Chưa lưu thay đổi. Xem trước không lưu hồ sơ.';
+        if (state) state.textContent = 'Có thay đổi chưa lưu';
         const stale = document.querySelector('[data-stale-result]');
         if (stale) stale.hidden = false;
     });

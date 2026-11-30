@@ -7,6 +7,22 @@ namespace TaxManager.Data.Forecasting;
 
 public sealed class ForecastStore(TaxManagerDbContext context)
 {
+    public async Task RenameAsync(Guid id, int nameVersion, string? name, CancellationToken token = default)
+    {
+        name = name?.Trim();
+        if (name is { Length: > 0 } && System.Globalization.StringInfo.ParseCombiningCharacters(name).Length > 100)
+            throw new ArgumentException("Tên hồ sơ tối đa 100 ký tự.", nameof(name));
+        context.ValidateProtection();
+        var document = await context.Set<ForecastDocument>().SingleOrDefaultAsync(x => x.Id == id, token);
+        if (document is null || document.NameVersion != nameVersion)
+            throw new InvalidOperationException("Hồ sơ đã thay đổi hoặc đã bị xóa; hãy mở lại trước khi đổi tên.");
+        document.DisplayName = string.IsNullOrEmpty(name) ? null : name;
+        document.NameVersion = checked(nameVersion + 1);
+        document.NameUpdatedAtUtc = context.Clock.GetUtcNow();
+        try { await context.SaveChangesAsync(token); }
+        catch (DbUpdateConcurrencyException ex)
+        { throw new InvalidOperationException("Hồ sơ đã thay đổi; hãy mở lại trước khi đổi tên.", ex); }
+    }
     public async Task<IReadOnlyList<ForecastDocument>> ListAsync(CancellationToken token = default)
     {
         // An untouched database has no sentinel until its first protected write.
@@ -25,9 +41,21 @@ public sealed class ForecastStore(TaxManagerDbContext context)
         return await context.Set<ForecastDocument>().AsNoTracking().OrderBy(x => x.Id).ToListAsync(token);
     }
     public async Task<Guid> CreateAsync(string payload, CancellationToken token = default)
+        => await CreateNamedAsync(payload, null, token);
+
+    public async Task<Guid> CreateNamedAsync(string payload, string? name, CancellationToken token = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(payload);
+        name = name?.Trim();
+        if (name is { Length: > 0 } && System.Globalization.StringInfo.ParseCombiningCharacters(name).Length > 100)
+            throw new ArgumentException("Tên hồ sơ tối đa 100 ký tự.", nameof(name));
         var document = new ForecastDocument { Payload = payload };
+        if (!string.IsNullOrEmpty(name))
+        {
+            document.DisplayName = name;
+            document.NameVersion = 1;
+            document.NameUpdatedAtUtc = context.Clock.GetUtcNow();
+        }
         context.Set<ForecastDocument>().Add(document);
         context.Set<ForecastSnapshot>().Add(new ForecastSnapshot { DocumentId = document.Id, Revision = 1, Payload = payload });
         await context.SaveChangesAsync(token);

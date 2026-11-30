@@ -52,6 +52,8 @@ public sealed class ForecastModel : PageModel
     [BindProperty] public string? DraftToken { get; set; }
     [BindProperty] public Guid? ProfileId { get; set; }
     [BindProperty] public int Revision { get; set; }
+    [BindProperty] public string? ProfileName { get; set; }
+    public string? SavedProfileName { get; private set; }
     public AnnualCalculationSnapshot? AnnualResult { get; private set; }
     public ForecastCompleteness? Completeness { get; private set; }
     public IReadOnlyList<AnnualCalculationSnapshot> AnnualHistory { get; private set; } = [];
@@ -146,6 +148,7 @@ public sealed class ForecastModel : PageModel
             DependentPeriods = draft.DependentPeriods is { Count: > 0 } ? draft.DependentPeriods : [new()];
             DraftToken = draftProtector.Protect(draft.Stamps);
             ProfileId = document.Id; Revision = document.Revision;
+            ProfileName = SavedProfileName = document.DisplayName;
             SavedInputConfirmed = true;
             AnnualHistory = await new AnnualForecastService(context).HistoryAsync(document.Id);
             EnsureExceptionSlots();
@@ -159,6 +162,8 @@ public sealed class ForecastModel : PageModel
     public async Task<IActionResult> OnPostSaveAsync()
     {
         OnPostPreview();
+        if (ProfileName is { } name && StringInfo.ParseCombiningCharacters(name.Trim()).Length > 100)
+            ModelState.AddModelError(nameof(ProfileName), "Tên hồ sơ tối đa 100 ký tự.");
         if (!ModelState.IsValid || Preview is null) return Page();
         try
         {
@@ -166,7 +171,7 @@ public sealed class ForecastModel : PageModel
             var payload = JsonSerializer.Serialize(new SavedDraft(FromMonth, ToMonth, Gross, Status, Source, Note, Periods, Exceptions, stamps, Bonuses, DependentPeriods));
             await using var context = database.Open();
             var store = new ForecastStore(context);
-            var id = ProfileId ?? await store.CreateAsync(payload);
+            var id = ProfileId ?? await store.CreateNamedAsync(payload, ProfileName);
             if (ProfileId is not null) await store.UpdateAsync(id, Revision, payload);
             return RedirectToPage("/Forecast", new { id, month = SelectedMonth > 0 ? (int?)SelectedMonth : null });
         }

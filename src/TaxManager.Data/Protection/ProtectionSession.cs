@@ -75,7 +75,9 @@ internal sealed class ProtectionSession(TaxManagerDbContext context, FileKeyRing
         switch (entity)
         {
             case AnnualCalculationRecord a: a.Content.Bind(b => Decode(b, "Payload"), () => context.MarkSensitiveDirty(a, "PayloadEncrypted")); break;
-            case ForecastDocument f: f.Content.Bind(b => Decode(b, "Payload"), () => context.MarkSensitiveDirty(f, "PayloadEncrypted")); break;
+            case ForecastDocument f:
+                f.Content.Bind(b => Decode(b, "Payload"), () => context.MarkSensitiveDirty(f, "PayloadEncrypted"));
+                f.Name.Bind(b => Decode(b, "DisplayName"), () => context.MarkSensitiveDirty(f, "DisplayNameEncrypted")); break;
             case ForecastSnapshot f: f.Content.Bind(b => Decode(b, "Payload"), () => context.MarkSensitiveDirty(f, "PayloadEncrypted")); break;
             case CalculationRecord h:
                 h.Bind(() =>
@@ -99,7 +101,7 @@ internal sealed class ProtectionSession(TaxManagerDbContext context, FileKeyRing
         switch (entity)
         {
             case AnnualCalculationRecord a: a.Content.Invalidate(); break;
-            case ForecastDocument f: f.Content.Invalidate(); break;
+            case ForecastDocument f: f.Content.Invalidate(); f.Name.Invalidate(); break;
             case ForecastSnapshot f: f.Content.Invalidate(); break;
             case UserProfile p: p.Name.Invalidate(); break;
             case Dependent d: d.Name.Invalidate(); break;
@@ -121,7 +123,8 @@ internal sealed class ProtectionSession(TaxManagerDbContext context, FileKeyRing
             case AnnualCalculationRecord a:
                 var annualPayload = a.Payload; Write("Payload", annualPayload); a.Payload = annualPayload; break;
             case ForecastDocument f:
-                var payload = f.Payload; Write("Payload", payload); f.Payload = payload; break;
+                var payload = f.Payload; var name = f.DisplayName; Write("Payload", payload); f.Payload = payload;
+                Write("DisplayName", name); f.DisplayName = name; break;
             case ForecastSnapshot f:
                 var snapshotPayload = f.Payload; Write("Payload", snapshotPayload); f.Payload = snapshotPayload; break;
             case CalculationRecord h:
@@ -182,7 +185,7 @@ internal sealed class ProtectionSession(TaxManagerDbContext context, FileKeyRing
         {
             AnnualCalculationRecord a => JsonSerializer.SerializeToElement(a.Snapshot),
             CalculationRecord h => CalculationSnapshotCodec.AuditSnapshot(h.Snapshot),
-            ForecastDocument f => JsonSerializer.SerializeToElement(new { f.Payload, f.Revision }),
+            ForecastDocument f => JsonSerializer.SerializeToElement(new { f.Payload, f.Revision, f.DisplayName, f.NameVersion, f.NameUpdatedAtUtc }),
             ForecastSnapshot f => JsonSerializer.SerializeToElement(new { f.Payload, f.Revision, f.SchemaVersion }),
             UserProfile p => JsonSerializer.SerializeToElement(new { p.DisplayName }),
             Dependent d => JsonSerializer.SerializeToElement(new { d.DisplayName }),

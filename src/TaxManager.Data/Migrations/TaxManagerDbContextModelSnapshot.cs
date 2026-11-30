@@ -174,6 +174,16 @@ namespace TaxManager.Data.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("TEXT");
 
+                    b.Property<byte[]>("DisplayNameEncrypted")
+                        .HasColumnType("BLOB");
+
+                    b.Property<DateTimeOffset?>("NameUpdatedAtUtc")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("NameVersion")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER");
+
                     b.Property<byte[]>("PayloadEncrypted")
                         .IsRequired()
                         .HasColumnType("BLOB");

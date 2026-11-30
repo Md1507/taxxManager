@@ -50,7 +50,7 @@ input[type=hidden]{display:none}
 input:not([inputmode=decimal]):not([type=number]){text-align:left}
 textarea{resize:vertical}
 button,.button{display:inline-flex;align-items:center;justify-content:center;padding:var(--space-2) var(--space-4);background:var(--surface);color:var(--action-secondary-text);font-weight:var(--font-medium);cursor:pointer;text-decoration:none;gap:var(--space-2)}
-button:hover,.button:hover{background:var(--action-secondary-hover-bg)}
+button:not(:disabled):not(.primary):hover,.button:not(.primary):hover{background:var(--action-secondary-hover-bg);border-color:var(--brand);color:var(--brand)}
 button:active,.button:active{outline:var(--border-width) solid var(--brand);outline-offset:0}
 .primary{background:var(--action-primary-bg);color:var(--on-brand);border-color:var(--action-primary-bg);font-weight:var(--font-semibold)}
 .primary:hover{background:var(--action-primary-hover-bg);border-color:var(--action-primary-hover-bg)}
@@ -154,6 +154,17 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
   .monthly-preview .forecast-preview tbody td:last-child{grid-column:2;grid-row:1;justify-self:end;padding:0}
 }
 .profiles-list{border:0;border-radius:0;max-height:none}
+.profile-rows{display:grid;gap:0}
+.profile-row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);padding:var(--space-4) 0;border-bottom:var(--border-width) solid var(--divider)}
+.profile-row-main{min-width:0;overflow-wrap:anywhere}
+.profile-open{font-weight:var(--font-medium);text-decoration:none}
+.profile-open:hover{text-decoration:none;color:var(--brand)}
+.profile-row-meta{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin:var(--space-2) 0;color:var(--text-muted)}
+.profile-rename-button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--target-touch);height:var(--target-touch);color:var(--action-secondary-text);border-radius:var(--radius-control);text-decoration:none}
+.profile-rename-button:hover{background:var(--action-secondary-hover-bg);color:var(--brand)}
+.profile-rename-button:focus-visible,.profile-open:focus-visible{outline:var(--focus-width) solid var(--focus);outline-offset:var(--focus-offset)}
+.profile-rename{max-width:36rem;display:grid;gap:var(--space-2)}
+.profile-rename-actions{display:flex;gap:var(--space-2);margin-top:var(--space-3)}
 .profiles-table{min-width:var(--profiles-table-min)}
 .profiles-table th,.profiles-table td{vertical-align:middle;padding:var(--space-4);white-space:nowrap}
 .profiles-table th:first-child{width:40%;white-space:normal;min-width:var(--sidebar-width)}
@@ -387,3 +398,4 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .authenticator-qr { display: block; width: 240px; max-width: 100%; height: auto; margin: 1.25rem 0; background: #fff; }
 .authenticator-manual { margin: 0 0 1.5rem; }
 .authenticator-manual code { display: block; overflow-wrap: anywhere; user-select: all; }
+.annual-coverage{margin-block:var(--space-6)}

@@ -33,10 +33,14 @@ public sealed class AnnualStageThreeUpgradeBlackBoxTests
         string before;
         await using (var old = database.Open())
         {
-            await old.GetService<IMigrator>().MigrateAsync(previous);
+            // The current EF model requires the latest columns when creating the fixture.
+            // Downgrade the populated fixture to the exact stage-2 schema before upgrading it.
+            await old.Database.MigrateAsync();
             id = await new ForecastStore(old).CreateAsync(payload);
             await new ForecastStore(old).UpdateAsync(id, 1, payload);
             before = await Evidence(old);
+            old.ChangeTracker.Clear();
+            await old.GetService<IMigrator>().MigrateAsync(previous);
             Assert.Equal(6, (await old.Database.GetAppliedMigrationsAsync()).Count());
         }
 
@@ -107,7 +111,9 @@ public sealed class AnnualStageThreeUpgradeBlackBoxTests
         foreach (var table in new[] { "ForecastDocuments", "ForecastSnapshots" })
         {
             await using var command = context.Database.GetDbConnection().CreateCommand();
-            command.CommandText = "SELECT * FROM \"" + table + "\"";
+            command.CommandText = table == "ForecastDocuments"
+                ? "SELECT Id, Revision, PayloadEncrypted FROM ForecastDocuments"
+                : "SELECT * FROM ForecastSnapshots";
             await using var reader = await command.ExecuteReaderAsync();
             var rows = new List<string>();
             while (await reader.ReadAsync())

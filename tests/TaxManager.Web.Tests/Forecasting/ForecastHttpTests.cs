@@ -473,7 +473,7 @@ public sealed class ForecastHttpTests
         await using var host = await DemoHost.StartAsync();
         using var client = new HttpClient { BaseAddress = host.Address };
         var html = await client.GetStringAsync("/Forecast");
-        Assert.Contains("Hồ sơ thuế năm 2026", html);
+        Assert.Contains("Thu nhập và thuế", html);
         Assert.Contains("Từ tháng", html);
         Assert.Contains("Đến tháng", html);
         Assert.Contains("Xem trước", html);
