@@ -127,3 +127,17 @@ Build từ test hẹp mới, mở lại cùng kho synthetic và hồ sơ `0125d7
 ```
 
 Đề xuất giữ các assertion ngày cũ/mới ở đầu test thời gian, và các assertion tháng 1/2 thiếu khác 0 ở hai test còn lại. Đây là phạm vi cần quyền sửa test và project test; chưa được phép theo constraint lượt này. Cổng full còn đỏ, không xác nhận lại tiêu chí hoàn thành từ lần chạy này. [k:01M8F49W9Q99372V01ZZBZV6NK]
+
+## Lượt áp dụng diff test đã duyệt
+
+Người dùng đã cho phép mở rộng scope hai tệp test và áp dụng diff ở trên, kể cả AngleSharp 1.2.0. Các assertion mới chọn hàng tháng và cặp nhãn–giá trị trong DOM, giữ các kiểm tra thời gian, nguồn, ghi chú, thiếu khác 0 và thêm kiểm tra lương theo 12 tháng. Không sửa ThemeSampleBlackBoxTests.
+
+Restore ban đầu trong sandbox thất bại NU1301 do kết nối NuGet bị từ chối; restore lại ngoài sandbox thành công. NuGet báo **NU1902: AngleSharp 1.2.0 có lỗ hổng mức trung bình** [GHSA-pgww-w46g-26qg](https://github.com/advisories/GHSA-pgww-w46g-26qg); đây là dependency test được người dùng chỉ định. Có NU1900 cho Web/Data do không lấy được dữ liệu kiểm tra lỗ hổng, không coi đây là kiểm tra bảo mật thành công.
+
+Chạy lại cùng filter năm ForecastHttpTests, ThemeSampleBlackBoxTests và Default_submit_previews_without_removing_a_period, dùng `--no-restore --disable-build-servers -m:1 -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/Project/taxxManager/.dotnet/ui-redesign-verification -p:BaseOutputPath=D:/Project/taxxManager/.dotnet/forecast-diagnosis/bin/`: **19/19 đạt**. Có hai cảnh báo xUnit2031 đã tồn tại. Không chạy full theo chỉ dẫn; orchestrator chạy cổng sau khi worker dừng. Không chụp lại ảnh hoặc kiểm lại UI đã qua.
+
+## Cập nhật dependency kiểm DOM
+
+Đổi dependency test AngleSharp từ 1.2.0 sang **1.11.0** theo quyết định bảo mật mới; giữ nguyên các assertion DOM đã duyệt và test mục tiêu đóng băng. Restore bằng SDK local 10.0.404, cache `.dotnet/nuget-packages`, cùng `UseArtifactsOutput`, `ArtifactsPath` và `BaseOutputPath` ở trên thành công sau khi chạy ngoài sandbox; lần trong sandbox không tải được package vì kết nối NuGet bị từ chối. Restore vẫn cảnh báo NU1900 cho Web/Data do không lấy được dữ liệu audit; không xem đó là kiểm tra bảo mật thành công.
+
+Chạy `dotnet test tests/TaxManager.Web.Tests/TaxManager.Web.Tests.csproj --no-restore --disable-build-servers -m:1 -p:UseArtifactsOutput=true -p:ArtifactsPath=D:/Project/taxxManager/.dotnet/ui-redesign-verification -p:BaseOutputPath=D:/Project/taxxManager/.dotnet/forecast-diagnosis/bin/ --filter 'FullyQualifiedName~ForecastHttpTests|FullyQualifiedName~ThemeSampleBlackBoxTests|FullyQualifiedName~Default_submit_previews_without_removing_a_period' --verbosity minimal`: **40/40 đạt**, gồm toàn bộ ForecastHttpTests, test mục tiêu và Enter Preview. Build có hai cảnh báo xUnit2031 sẵn có và NU1900 nêu trên. Không chạy full, không kiểm lại ảnh; cổng đầy đủ do orchestrator thực hiện và AC-3 phiếu cha vẫn chưa được kết luận.
