@@ -7,6 +7,37 @@ namespace TaxManager.Web.Tests.Forecasting;
 public sealed class ForecastProfilesHttpTests
 {
     [Fact]
+    public async Task Rename_in_editor_preserves_unsaved_input_and_saved_revision()
+    {
+        await using var host = await DemoHost.StartAsync();
+        using var client = new HttpClient(new HttpClientHandler { UseCookies = true }) { BaseAddress = host.Address };
+        var initial = await client.GetStringAsync("/Forecast");
+        string Field(string html, string name) => WebUtility.HtmlDecode(Regex.Match(html, $"name=\"{name}\"[^>]*value=\"([^\"]*)\"").Groups[1].Value);
+        using var saved = await client.PostAsync("/Forecast?handler=Save", new FormUrlEncodedContent(new Dictionary<string, string> {
+            ["__RequestVerificationToken"] = Field(initial, "__RequestVerificationToken"),
+            ["FromMonth"] = "1", ["ToMonth"] = "12", ["Gross"] = "12345678", ["ProfileName"] = "Tên ban đầu"
+        }));
+        saved.EnsureSuccessStatusCode();
+        var editor = await saved.Content.ReadAsStringAsync();
+        var id = Field(editor, "ProfileId");
+        Assert.NotEmpty(id);
+        Assert.Matches("<details[^>]*>\\s*<summary>Đổi tên</summary>", editor);
+        using var renamed = await client.PostAsync("/Forecast?handler=Rename", new FormUrlEncodedContent(new Dictionary<string, string> {
+            ["__RequestVerificationToken"] = Field(editor, "__RequestVerificationToken"), ["ProfileId"] = id,
+            ["Revision"] = Field(editor, "Revision"), ["NameVersion"] = Field(editor, "NameVersion"),
+            ["ProfileName"] = "Tên mới", ["FromMonth"] = "1", ["ToMonth"] = "12", ["Gross"] = "99999999"
+        }));
+        var response = WebUtility.HtmlDecode(await renamed.Content.ReadAsStringAsync());
+        Assert.True(renamed.IsSuccessStatusCode, response);
+        Assert.Contains("Tên mới", response);
+        Assert.Contains("99999999", response);
+        var reopened = WebUtility.HtmlDecode(await client.GetStringAsync("/Forecast?id=" + id));
+        Assert.Contains("Tên mới", reopened);
+        Assert.Contains("12345678", reopened);
+        Assert.DoesNotContain("99999999", reopened);
+        Assert.Contains("Bản lưu 1", reopened);
+    }
+    [Fact]
     public async Task Section_navigation_stays_in_the_posted_preview_document()
     {
         await using var host = await DemoHost.StartAsync();
@@ -72,7 +103,8 @@ public sealed class ForecastProfilesHttpTests
         }
         var list = WebUtility.HtmlDecode(await client.GetStringAsync("/ho-so"));
         var text = Regex.Replace(list, "<[^>]+>", " ");
-        Assert.DoesNotContain("<form", list);
+        Assert.Contains("Đổi tên", text);
+        Assert.Contains("Lưu tên", text);
         Assert.Contains("Thiếu dữ liệu", text);
         Assert.Contains("Đủ dữ liệu", text);
         Assert.Contains("1 lần lưu", text);

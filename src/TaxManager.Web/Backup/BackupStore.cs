@@ -2,6 +2,7 @@ using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
+using Microsoft.EntityFrameworkCore.Storage;
 using System.Security.Cryptography;
 using TaxManager.Data.Audit;
 using TaxManager.Data.Forecasting;
@@ -19,7 +20,8 @@ public sealed record BackupSummary(DateTimeOffset CreatedAt, int Profiles, int V
 public sealed class BackupStore
 {
     private readonly Lazy<string[]> expectedSchema = new(CreateSchema);
-    private readonly Lazy<string[]> previousSchema = new(CreatePreviousSchema);
+    private readonly Lazy<string[]> previousSchema = new(() => CreatePreviousSchema(1));
+    private readonly Lazy<string[]> olderSchema = new(() => CreatePreviousSchema(2));
 
     internal static string Fingerprint(SyntheticDatabase store)
     {
@@ -82,7 +84,7 @@ public sealed class BackupStore
         {
             await connection.OpenAsync(token);
             var schema = ReadSchema(connection);
-            if (!schema.SequenceEqual(expectedSchema.Value) && !schema.SequenceEqual(previousSchema.Value))
+            if (!schema.SequenceEqual(expectedSchema.Value) && !schema.SequenceEqual(previousSchema.Value) && !schema.SequenceEqual(olderSchema.Value))
                 throw new InvalidDataException("Unsupported database schema.");
             using var check = connection.CreateCommand();
             check.CommandText = "PRAGMA integrity_check";
@@ -96,16 +98,17 @@ public sealed class BackupStore
         await using var context = new TaxManagerDbContext(options, keys);
         var applied = (await context.Database.GetAppliedMigrationsAsync(token)).ToArray();
         var migrations = context.Database.GetMigrations().ToArray();
-        var previous = applied.SequenceEqual(migrations.SkipLast(1));
-        if (!previous && !applied.SequenceEqual(migrations))
+        var versionsBack = Enumerable.Range(0, 3).FirstOrDefault(n => applied.SequenceEqual(migrations.SkipLast(n)), -1);
+        if (versionsBack < 0)
             throw new InvalidDataException("Unsupported migration version.");
         using (var schemaConnection = Connection(root))
         {
             await schemaConnection.OpenAsync(token);
-            if (!ReadSchema(schemaConnection).SequenceEqual(previous ? previousSchema.Value : expectedSchema.Value))
+            var expected = versionsBack switch { 0 => expectedSchema.Value, 1 => previousSchema.Value, _ => olderSchema.Value };
+            if (!ReadSchema(schemaConnection).SequenceEqual(expected))
                 throw new InvalidDataException("Schema does not match migration version.");
         }
-        if (previous)
+        if (versionsBack > 0)
         {
             // Authenticate before upgrading the isolated import/export copy, never the source.
             if (await context.Set<DataProtectionMetadata>().AnyAsync(token)) context.ValidateProtection();
@@ -120,6 +123,13 @@ public sealed class BackupStore
         // Truly untouched stores may have no sentinel. Any initialized store must authenticate even an empty read.
         if (await context.Set<DataProtectionMetadata>().AnyAsync(token)) context.ValidateProtection();
         var documents = await new ForecastStore(context).ListAsync(token);
+        using (var numberCheck = context.Database.GetDbConnection().CreateCommand())
+        {
+            numberCheck.Transaction = context.Database.CurrentTransaction!.GetDbTransaction();
+            numberCheck.CommandText = "SELECT COUNT(*) FROM ForecastDocuments d LEFT JOIN ForecastProfileNumbers n ON n.DocumentId = d.Id AND n.Number = d.DefaultNumber WHERE n.Number IS NULL OR d.DefaultNumber <= 0";
+            if (Convert.ToInt64(await numberCheck.ExecuteScalarAsync(token)) != 0)
+                throw new InvalidDataException("Invalid forecast profile numbers.");
+        }
         foreach (var document in documents) ValidateDraft(document.Payload);
         var snapshots = await context.Set<ForecastSnapshot>().AsNoTracking().ToArrayAsync(token);
         foreach (var snapshot in snapshots)
@@ -182,7 +192,7 @@ public sealed class BackupStore
         finally { template.Dispose(); DeleteRoot(template.RootPath); }
     }
 
-    private static string[] CreatePreviousSchema()
+    private static string[] CreatePreviousSchema(int versionsBack)
     {
         using var template = new SyntheticDatabase(Directory.GetCurrentDirectory());
         var root = CreateRoot();
@@ -191,7 +201,7 @@ public sealed class BackupStore
             using var keys = FileKeyRing.Load(KeyPath(template.RootPath), Path.GetFullPath(Directory.GetCurrentDirectory()), Path.Combine(root, "data"));
             var options = new DbContextOptionsBuilder<TaxManagerDbContext>().UseSqlite(ConnectionString(root)).Options;
             using var context = new TaxManagerDbContext(options, keys);
-            var target = context.Database.GetMigrations().SkipLast(1).Last();
+            var target = context.Database.GetMigrations().SkipLast(versionsBack).Last();
             context.GetService<IMigrator>().Migrate(target);
             using var connection = Connection(root);
             connection.Open();

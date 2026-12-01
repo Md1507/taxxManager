@@ -15,7 +15,7 @@
     <partial name="Shared/_AccountErrors" />
     <label asp-for="Username">Tên đăng nhập</label><input asp-for="Username" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="64" />
     <span class="error" id="error-Username" asp-validation-for="Username"></span>
-    <div class="account-password-label"><label asp-for="Password">Mật khẩu</label><a class="button account-help-button" asp-page="/Accounts/Recovery">Quên mật khẩu?</a></div>
+    <div class="account-password-label"><label asp-for="Password">Mật khẩu</label><a class="account-help-link" asp-page="/Accounts/Recovery">Quên mật khẩu?</a></div>
     <div class="password-input"><input asp-for="Password" type="password" autocomplete="current-password" maxlength="128" /><partial name="Shared/_PasswordToggle" model='@("Password")' /></div>
     <span class="error" id="error-Password" asp-validation-for="Password"></span>
     <div class="actions"><button type="submit" class="primary">Đăng nhập</button></div>

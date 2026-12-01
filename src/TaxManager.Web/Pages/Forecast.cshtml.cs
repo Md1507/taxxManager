@@ -55,7 +55,10 @@ public sealed class ForecastModel : PageModel
     [BindProperty] public Guid? ProfileId { get; set; }
     [BindProperty] public int Revision { get; set; }
     [BindProperty] public string? ProfileName { get; set; }
+    [BindProperty] public int NameVersion { get; set; }
+    public bool Renaming { get; private set; }
     public string? SavedProfileName { get; private set; }
+    public string? SavedProfileLabel { get; private set; }
     public AnnualCalculationSnapshot? AnnualResult { get; private set; }
     public ForecastCompleteness? Completeness { get; private set; }
     public IReadOnlyList<AnnualCalculationSnapshot> AnnualHistory { get; private set; } = [];
@@ -138,7 +141,10 @@ public sealed class ForecastModel : PageModel
         try
         {
             await using var db = database.Open();
-            SavedProfileName = (await new ForecastStore(db).ReadAsync(ProfileId.Value))?.DisplayName;
+            var document = await new ForecastStore(db).ReadAsync(ProfileId.Value);
+            SavedProfileName = document?.DisplayName;
+            SavedProfileLabel = document is null ? null : document.DisplayName ?? $"Hồ sơ thuế {document.DefaultNumber}";
+            if (Request.Query["handler"] == "CancelRename") { ProfileName = document?.DisplayName; ModelState.Remove(nameof(ProfileName)); }
         }
         catch (Exception ex) when (ex is DataProtectionException or DbUpdateException or Microsoft.Data.Sqlite.SqliteException)
         {
@@ -166,6 +172,8 @@ public sealed class ForecastModel : PageModel
             DraftToken = draftProtector.Protect(draft.Stamps);
             ProfileId = document.Id; Revision = document.Revision;
             ProfileName = SavedProfileName = document.DisplayName;
+            SavedProfileLabel = document.DisplayName ?? $"Hồ sơ thuế {document.DefaultNumber}";
+            NameVersion = document.NameVersion;
             SavedInputConfirmed = true;
             AnnualHistory = await new AnnualForecastService(context).HistoryAsync(document.Id);
             EnsureExceptionSlots();
@@ -174,6 +182,31 @@ public sealed class ForecastModel : PageModel
         }
         catch (Exception ex) when (ex is DataProtectionException or JsonException or DbUpdateException)
         { ModelState.AddModelError(string.Empty, "Không thể mở hồ sơ: kiểm tra khóa bảo vệ và dữ liệu."); }
+    }
+
+    public IActionResult OnPostCancelRename() { EnsureExceptionSlots(); return Page(); }
+
+    public async Task<IActionResult> OnPostRenameAsync()
+    {
+        EnsureExceptionSlots();
+        Renaming = true;
+        if (ProfileId is null) return BadRequest();
+        if (ProfileName is { } name && StringInfo.ParseCombiningCharacters(name.Trim()).Length > 100)
+            ModelState.AddModelError(nameof(ProfileName), "Tên hồ sơ tối đa 100 ký tự.");
+        if (ModelState[nameof(ProfileName)]?.Errors.Count > 0) return Page();
+        try
+        {
+            await using var context = database.Open();
+            await new ForecastStore(context).RenameAsync(ProfileId.Value, NameVersion, ProfileName);
+            NameVersion = checked(NameVersion + 1);
+            ProfileName = ProfileName?.Trim();
+            ModelState.Remove(nameof(NameVersion));
+            ModelState.Remove(nameof(ProfileName));
+            Renaming = false;
+        }
+        catch (Exception ex) when (ex is DataProtectionException or DbUpdateException or InvalidOperationException or Microsoft.Data.Sqlite.SqliteException)
+        { ModelState.AddModelError(string.Empty, "Không thể đổi tên. Hồ sơ có thể đã thay đổi hoặc đã bị xóa. Hãy mở lại và kiểm tra."); }
+        return Page();
     }
 
     public async Task<IActionResult> OnPostSaveAsync()

@@ -14,6 +14,7 @@ Tài liệu này tổng hợp lựa chọn và yêu cầu UI để dùng khi thi
 
 ## Tương tác, chữ và trạng thái
 
+- Căn đều hai lề các đoạn văn, note và lời giải thích trên toàn giao diện; không áp dụng cho input, nút, nhãn, tiêu đề hoặc giá trị bảng. Kiểm cách ngắt dòng ở mobile.
 - Nút phụ đang bật dùng nền xanh nhạt, viền xanh và chữ đủ tương phản khi hover, có focus-visible rõ. Nút disabled không đổi kiểu khi hover, còn primary giữ nền xanh đặc.
 - Viết note và lời giải thích bằng câu đầy đủ, tự nhiên, thuật ngữ rõ và hướng dẫn cụ thể. Hạn chế dấu chấm phẩy, tách câu ngắn và dùng nhãn–giá trị cho metadata thay chuỗi câu nối.
 - Mẫu giải thích gross/net: “Lương gross là tổng thu nhập trước khi trừ bảo hiểm, thuế thu nhập cá nhân và các khoản khấu trừ khác. Lương net là số tiền thực tế người lao động nhận được sau khi đã trừ các khoản này, vì vậy có thể khác với mức lương ghi trên hợp đồng.”
@@ -41,7 +42,7 @@ Tài liệu này tổng hợp lựa chọn và yêu cầu UI để dùng khi thi
 ## Forecast và danh sách hồ sơ
 
 - Dùng tiêu đề **Thu nhập và thuế**, trình bày năm 2026 là kỳ riêng; mô tả “Dành cho cá nhân cư trú có thu nhập từ một nơi trả lương”. Trạng thái ngắn, riêng: “Bản lưu N” hoặc “Có thay đổi chưa lưu”; không lặp lời nhắc preview không lưu trong heading.
-- Người dùng muốn tự đặt tên hồ sơ và đổi tên bằng icon bút; hiển thị ngày cập nhật thật và số lần lưu dữ liệu thay cho “Phiên bản”. Tên hiện tại là metadata: đổi tên có audit, không tăng revision dữ liệu. Tên fallback phải ổn định, không lộ UUID thô và không trùng nhau.
+- Tên hồ sơ có thể đặt tùy ý, mặc định “Hồ sơ thuế N” với số cố định. Danh sách dùng chữ “Đổi tên” rõ nghĩa, nhấn tên để mở. Editor đặt thao tác đổi tên tại đầu trang, chỉ mở ô khi người dùng yêu cầu và giữ draft. Hiển thị ngày cập nhật thật và số lần lưu thay “Phiên bản”. Đổi tên có audit riêng, không tăng revision dữ liệu.
 - Nhóm yêu cầu đặt tên/đổi tên hồ sơ **đang triển khai, chưa được nghiệm thu**; đây là mục tiêu, không phải khẳng định khả năng hiện tại.
 
 ## Lịch sử và kết quả năm
@@ -52,6 +53,7 @@ Tài liệu này tổng hợp lựa chọn và yêu cầu UI để dùng khi thi
 
 ## Tài khoản và xác thực
 
+- “Quên mật khẩu?” là liên kết văn bản gạch chân cạnh nhãn mật khẩu, không dùng nền hay viền nút và giữ focus bàn phím rõ.
 - Màn đăng nhập ưu tiên input và hành động; không thêm note thường trực nếu nhãn đã đủ rõ, chỉ hiện lỗi khi phát sinh. Đặt Google và passkey dưới form mật khẩu theo bố cục đã chọn.
 - Kiểm tra mật khẩu trực tiếp khi nhập, tối thiểu 8 ký tự trong phạm vi đã chốt. Người dùng chọn Authenticator mã 6 số và Google trước; đây là lựa chọn về trải nghiệm, không khẳng định tính năng đã hoàn thành hoặc được QA.
 - Giữ thông tin và luồng Google, passkey, TOTP, khôi phục và các tính năng tài khoản đúng phạm vi hiện có; thay UI không tự đổi hành vi Auth, cảnh báo hoặc quyền dữ liệu.

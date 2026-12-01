@@ -174,6 +174,9 @@ namespace TaxManager.Data.Migrations
                     b.Property<Guid>("Id")
                         .HasColumnType("TEXT");
 
+                    b.Property<long>("DefaultNumber")
+                        .HasColumnType("INTEGER");
+
                     b.Property<byte[]>("DisplayNameEncrypted")
                         .HasColumnType("BLOB");
 

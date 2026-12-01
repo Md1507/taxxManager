@@ -1,12 +1,70 @@
 using TaxManager.Data.Forecasting;
 using TaxManager.Data.Tests.Fixtures;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Migrations;
 using Xunit;
 
 namespace TaxManager.Data.Tests.Forecasting;
 
 public sealed class ProfileNamesPersistenceTests
 {
+    [Fact]
+    public async Task Default_numbers_survive_reopen_and_are_not_reused_after_deletion()
+    {
+        using var db = new SqliteFileDatabase();
+        Guid first, second;
+        await using (var context = db.Open())
+        {
+            await context.Database.MigrateAsync();
+            var store = new ForecastStore(context);
+            first = await store.CreateAsync("{}");
+            second = await store.CreateAsync("{}");
+        }
+        await using (var context = db.Open())
+        {
+            var store = new ForecastStore(context);
+            Assert.Equal(1, (await store.ReadAsync(first))!.DefaultNumber);
+            Assert.Equal(2, (await store.ReadAsync(second))!.DefaultNumber);
+            await store.DeleteAsync(first, 1);
+        }
+        await using (var context = db.Open())
+        {
+            var store = new ForecastStore(context);
+            var third = await store.CreateAsync("{}");
+            Assert.Equal(2, (await store.ReadAsync(second))!.DefaultNumber);
+            Assert.Equal(3, (await store.ReadAsync(third))!.DefaultNumber);
+        }
+    }
+
+    [Fact]
+    public async Task Upgrade_assigns_distinct_numbers_to_existing_profiles_and_preserves_them()
+    {
+        using var db = new SqliteFileDatabase();
+        Guid first, second;
+        await using (var context = db.Open())
+        {
+            await context.Database.MigrateAsync();
+            var store = new ForecastStore(context);
+            first = await store.CreateAsync("{}");
+            second = await store.CreateNamedAsync("{}", "Tên riêng");
+            await context.GetService<IMigrator>().MigrateAsync("20261130122410_AddForecastNames");
+        }
+        await using (var context = db.Open())
+        {
+            context.ValidateProtection();
+            await context.Database.MigrateAsync();
+            var store = new ForecastStore(context);
+            var one = await store.ReadAsync(first);
+            var two = await store.ReadAsync(second);
+            Assert.True(one!.DefaultNumber > 0);
+            Assert.NotEqual(one.DefaultNumber, two!.DefaultNumber);
+            Assert.Equal("Tên riêng", two.DisplayName);
+            var number = one.DefaultNumber;
+            await context.Database.MigrateAsync();
+            Assert.Equal(number, (await store.ReadAsync(first))!.DefaultNumber);
+        }
+    }
     [Fact]
     public async Task Clearing_a_name_stays_cleared_after_reopening()
     {

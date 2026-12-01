@@ -26,8 +26,10 @@ public sealed class ProtectedBackupTests
     private const string Password = "Synthetic backup mật khẩu 2026!";
     private static readonly DateTimeOffset Now = new(2026, 11, 28, 0, 0, 0, TimeSpan.Zero);
 
-    [Fact]
-    public async Task Import_upgrades_previous_schema_on_a_copy_and_preserves_data()
+    [Theory]
+    [InlineData(1)]
+    [InlineData(2)]
+    public async Task Import_upgrades_previous_schema_on_a_copy_and_preserves_data(int versionsBack)
     {
         await using var host = await DemoHost.StartAsync();
         var source = host.Services.GetRequiredService<SyntheticDatabase>();
@@ -46,7 +48,7 @@ public sealed class ProtectedBackupTests
             var options = new DbContextOptionsBuilder<TaxManagerDbContext>().UseSqlite($"Data Source={file};Pooling=False").Options;
             await using (var legacy = new TaxManagerDbContext(options, keys))
             {
-                var target = legacy.Database.GetMigrations().SkipLast(1).Last();
+                var target = legacy.Database.GetMigrations().SkipLast(versionsBack).Last();
                 await legacy.GetService<IMigrator>().MigrateAsync(target);
             }
             using (var db = new SqliteConnection($"Data Source={file};Pooling=False;Foreign Keys=False"))
@@ -82,6 +84,7 @@ public sealed class ProtectedBackupTests
             Assert.Equal(expected!.Payload, actual.Payload);
             Assert.Equal(expected.Revision, actual.Revision);
             Assert.Null(actual.DisplayName);
+            Assert.True(actual.DefaultNumber > 0);
             Assert.Equal(await originalContext.Set<ForecastSnapshot>().CountAsync(), await check.Set<ForecastSnapshot>().CountAsync());
             Assert.Equal(await originalContext.Set<AuditEvent>().CountAsync(), await check.Set<AuditEvent>().CountAsync());
             Assert.Equal(before, Dump(source));

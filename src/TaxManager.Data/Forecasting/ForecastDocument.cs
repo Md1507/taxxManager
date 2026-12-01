@@ -11,6 +11,7 @@ public sealed class ForecastDocument
     internal readonly ProtectedValue<string> Name = new(null);
     public Guid Id { get; set; } = Guid.NewGuid();
     public int Revision { get; set; } = 1;
+    public long DefaultNumber { get; private set; }
     public int NameVersion { get; set; }
     public DateTimeOffset? NameUpdatedAtUtc { get; set; }
     [NotMapped] public string? DisplayName { get => Name.Initialized ? Name.Value : null; set => Name.Value = value; }

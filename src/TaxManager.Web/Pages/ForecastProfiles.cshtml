@@ -3,7 +3,7 @@
 @{
     ViewData["Title"] = "Hồ sơ thuế";
 }
-@if (Model.Renaming) {
+@if (Model.Renaming && !Model.RenameInline) {
 <div class="page-heading"><h1>Đổi tên hồ sơ</h1></div>
 <partial name="Shared/_Errors" />
 <form method="post" asp-page-handler="Rename" class="profile-rename">
@@ -18,7 +18,7 @@
 <div class="page-heading"><div><h1>Hồ sơ thuế</h1><p>Mở hồ sơ đã lưu hoặc tạo hồ sơ năm 2026.</p></div>
 <a class="button primary" asp-page="/Forecast"><partial name="Shared/_Icon" model='@("create")' />Tạo hồ sơ</a></div>
 <partial name="Shared/_Errors" />
-@if (ViewData.ModelState.IsValid) {
+@if (ViewData.ModelState.IsValid || Model.RenameInline) {
 @if (Model.Profiles.Count == 0) {
 <section class="input-panel"><h2>Chưa có hồ sơ đã lưu</h2><p>Chọn Tạo hồ sơ để nhập mức lương đầu tiên cho năm 2026.</p></section>
 } else {
@@ -27,9 +27,20 @@
 <article class="profile-row">
     <div class="profile-row-main"><a class="profile-open" asp-page="/Forecast" asp-route-id="@profile.Id">@profile.Name</a>
         <div class="profile-row-meta"><span>Năm 2026</span><span>Cập nhật: @(profile.UpdatedAt is { } date ? TaxManager.Web.Pages.ForecastModel.LocalTime(date) : "Chưa có thông tin")</span><span>@profile.Revision lần lưu</span></div>
-        <span class="profile-status @(profile.IsComplete ? "complete" : "incomplete")">@(profile.IsComplete ? "Đủ dữ liệu" : "Thiếu dữ liệu")</span>
     </div>
-    <a class="profile-rename-button" asp-page="/ForecastProfiles" asp-route-rename="@profile.Id" aria-label="Đổi tên @profile.Name" title="Đổi tên @profile.Name"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4Z" /></svg></a>
+    <div class="profile-row-actions">
+    <span class="profile-status @(profile.IsComplete ? "complete" : "incomplete")">@(profile.IsComplete ? "Đủ dữ liệu" : "Thiếu dữ liệu")</span>
+    <details class="profile-row-rename" open="@(Model.RenameInline && Model.Id == profile.Id ? "open" : null)"><summary aria-label="Đổi tên @profile.Name" title="Đổi tên @profile.Name">Đổi tên</summary>
+        <form method="post" asp-page-handler="Rename" class="profile-rename">
+            <input type="hidden" name="Id" value="@profile.Id" />
+            <input type="hidden" name="NameVersion" value="@(Model.RenameInline && Model.Id == profile.Id ? Model.NameVersion : profile.NameVersion)" />
+            <label for="name-@profile.Id">Tên hồ sơ (tối đa 100 ký tự)</label>
+            <input id="name-@profile.Id" name="ProfileName" value="@(Model.RenameInline && Model.Id == profile.Id ? Model.ProfileName : profile.CustomName)" aria-describedby="name-error-@profile.Id" />
+            @if (Model.RenameInline && Model.Id == profile.Id) { <span id="name-error-@profile.Id" class="error" asp-validation-for="ProfileName"></span> }
+            <div class="profile-rename-actions"><button type="submit" class="primary">Lưu tên</button><a class="button" asp-page="/ForecastProfiles">Hủy</a></div>
+        </form>
+    </details>
+    </div>
 </article>
 }
 </div>

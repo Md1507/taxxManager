@@ -6,6 +6,8 @@
 [hidden]{display:none!important}
 html{scroll-padding-top:var(--navigation-offset,var(--scroll-offset));scroll-padding-bottom:var(--actionbar-clearance);color-scheme:light}
 body{margin:var(--space-0);background:var(--bg);color:var(--text);font:var(--font-regular) var(--font-base)/var(--line-body) var(--font-family)}
+main p:not(.save-state){text-align:justify}
+main td p,main th p{text-align:inherit}
 a{color:var(--brand);text-underline-offset:var(--space-1);overflow-wrap:anywhere}
 :focus-visible{outline:var(--focus-width) solid var(--focus);outline-offset:var(--focus-offset)}
 h1,h2,h3,legend{font-weight:var(--font-semibold);line-height:var(--line-heading);text-wrap:balance}
@@ -167,11 +169,18 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 }
 .profiles-list{border:0;border-radius:0;max-height:none}
 .profile-rows{display:grid;gap:0}
-.profile-row{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);padding:var(--space-4) 0;border-bottom:var(--border-width) solid var(--divider)}
+.profile-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:var(--space-3) var(--space-6);padding:var(--space-4) 0;border-bottom:var(--border-width) solid var(--divider)}
 .profile-row-main{min-width:0;overflow-wrap:anywhere}
 .profile-open{font-weight:var(--font-medium);text-decoration:none}
 .profile-open:hover{text-decoration:none;color:var(--brand)}
-.profile-row-meta{display:flex;flex-wrap:wrap;gap:var(--space-2) var(--space-4);margin:var(--space-2) 0;color:var(--text-muted)}
+.profile-row-meta{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin-top:var(--space-1);color:var(--text-muted);font-size:var(--font-sm)}
+.profile-row-actions{display:flex;align-items:baseline;justify-content:flex-end;gap:var(--space-4);min-width:0}
+.profile-row-rename{min-width:0}
+.profile-row-rename>summary{color:var(--brand);white-space:nowrap;padding-inline:var(--space-2);border-radius:var(--radius-control)}
+.profile-row-rename>summary:hover{color:var(--brand);background:var(--action-secondary-hover-bg)}
+.profile-row-rename>summary:focus-visible{outline:var(--focus-width) solid var(--focus);outline-offset:var(--focus-offset)}
+.profile-row-rename[open] .profile-rename{width:min(28rem,45vw)}
+@media(max-width:48rem){.profile-row{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}.profile-row-actions{justify-content:space-between;align-items:baseline;flex-wrap:wrap}.profile-row-rename[open]{flex-basis:100%}.profile-row-rename[open] .profile-rename{width:100%}}
 .profile-rename-button{display:inline-flex;align-items:center;justify-content:center;flex:none;width:var(--target-touch);height:var(--target-touch);color:var(--action-secondary-text);border-radius:var(--radius-control);text-decoration:none}
 .profile-rename-button:hover{background:var(--action-secondary-hover-bg);color:var(--brand)}
 .profile-rename-button:focus-visible,.profile-open:focus-visible{outline:var(--focus-width) solid var(--focus);outline-offset:var(--focus-offset)}
@@ -188,7 +197,7 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .basis{border:0;padding:var(--space-0);margin:var(--space-0)}
 .monthly-bases{margin-block:var(--space-6)}
 .basis{margin-block:var(--space-4)}
-.basis p{margin-block:var(--space-2);font-size:var(--font-sm);max-width:var(--prose-max);white-space:normal;text-align:left}
+.basis p{margin-block:var(--space-2);font-size:var(--font-sm);max-width:var(--prose-max);white-space:normal;text-align:justify}
 .annual-summary{background:var(--result-surface);color:var(--text);padding:var(--space-6);border-radius:var(--radius-region)}
 .annual-summary h2{font-size:var(--font-lg)}
 .annual-summary .annual-amount{font-size:var(--font-title);font-weight:var(--font-semibold);font-variant-numeric:tabular-nums;margin-top:var(--space-2)}
@@ -326,7 +335,7 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .account-alternative-signin>.account-provider-form{margin:0}
 .account-password-label{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);margin-top:var(--space-4)}
 .account-password-label>label{margin:0}
-.account-help-button{border-color:transparent;padding:var(--space-1) var(--space-2);font-size:var(--font-sm);font-weight:var(--font-regular)}
+.account-help-link{color:var(--action-secondary-text);font-size:var(--font-sm);font-weight:var(--font-regular);text-decoration:underline}
 .account-password-heading{font-size:var(--font-sm);font-weight:var(--font-medium);color:var(--text-muted);margin:var(--space-6) 0 var(--space-4)}
 .account-recovery-options{display:grid;gap:var(--space-6)}
 .account-recovery-options h2{margin:0}

@@ -80,6 +80,9 @@ public sealed class ForecastStore(TaxManagerDbContext context)
         context.Set<ForecastDocument>().Add(document);
         context.Set<ForecastSnapshot>().Add(new ForecastSnapshot { DocumentId = document.Id, Revision = 1, Payload = payload });
         await context.SaveChangesAsync(token);
+        // SQLite assigns the permanent number in an AFTER INSERT trigger.
+        // Refresh tracked values before another operation uses this context.
+        await context.Entry(document).ReloadAsync(token);
         return document.Id;
     }
 
