@@ -3,12 +3,32 @@ using TaxManager.Data.Tests.Fixtures;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Migrations;
+using TaxManager.Data.Protection;
 using Xunit;
 
 namespace TaxManager.Data.Tests.Forecasting;
 
 public sealed class ProfileNamesPersistenceTests
 {
+    [Fact]
+    public async Task Missing_name_ciphertext_is_not_silently_replaced_when_saving_input()
+    {
+        using var db = new SqliteFileDatabase();
+        Guid id;
+        await using (var setup = db.Open())
+        {
+            await setup.Database.MigrateAsync();
+            id = await new ForecastStore(setup).CreateNamedAsync("{}", "Tên đã mã hóa");
+            await setup.Database.ExecuteSqlInterpolatedAsync($"UPDATE ForecastDocuments SET DisplayNameEncrypted = NULL WHERE Id = {id}");
+        }
+        await using (var reader = db.Open())
+        {
+            await Assert.ThrowsAsync<DataProtectionException>(() => new ForecastStore(reader).ReadAsync(id));
+        }
+        await using (var writer = db.Open())
+            await Assert.ThrowsAsync<DataProtectionException>(() => new ForecastStore(writer).UpdateAsync(id, 1, "{\"changed\":true}"));
+    }
+
     [Fact]
     public async Task Default_numbers_survive_reopen_and_are_not_reused_after_deletion()
     {

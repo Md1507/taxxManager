@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text.Json;
 using System.Text.RegularExpressions;
+using AngleSharp.Html.Parser;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 using TaxManager.Data.Forecasting;
@@ -11,6 +12,39 @@ namespace TaxManager.Web.Tests.Forecasting;
 
 public sealed class ForecastMonthHttpTests
 {
+    [Fact]
+    public async Task Month_draft_submit_keeps_current_input_and_saved_link_opens_separately()
+    {
+        await using var host = await DemoHost.StartAsync();
+        using var client = Client(host);
+        var page = await Save(client);
+        var fields = Fields(page);
+        var id = Guid.Parse(fields["ProfileId"]);
+        var dom = await new HtmlParser().ParseDocumentAsync(page);
+        var savedLink = dom.QuerySelector($"a[href='/ho-so/{id}/thang/6?revision=1']");
+        Assert.NotNull(savedLink);
+        Assert.Equal("_blank", savedLink.GetAttribute("target"));
+        Assert.Contains("bản lưu", savedLink.TextContent, StringComparison.OrdinalIgnoreCase);
+        var button = dom.QuerySelector("button[name='previewMonth'][value='6']");
+        Assert.NotNull(button);
+        Assert.Contains("handler=PreviewMonth", WebUtility.HtmlDecode(button.GetAttribute("formaction")!));
+        fields["Gross"] = "45000000";
+        fields["previewMonth"] = "6";
+        using var response = await client.PostAsync("/Forecast?handler=PreviewMonth", new FormUrlEncodedContent(fields));
+        response.EnsureSuccessStatusCode();
+        var html = WebUtility.HtmlDecode(await response.Content.ReadAsStringAsync());
+        var preview = await new HtmlParser().ParseDocumentAsync(html);
+        Assert.True(preview.QuerySelector("details.forecast-sources")!.HasAttribute("open"));
+        Assert.NotNull(preview.QuerySelector("#chi-tiet-thang-6"));
+        Assert.DoesNotContain($"/ho-so/{id}/thang/6?revision=1", html);
+        Assert.Contains("45.000.000", html);
+        await using var context = host.Services.GetRequiredService<SyntheticDatabase>().Open();
+        var document = await new ForecastStore(context).ReadAsync(id);
+        Assert.Equal(1, document!.Revision);
+        using var saved = JsonDocument.Parse(document.Payload!);
+        Assert.Equal(30000000, saved.RootElement.GetProperty("Gross").GetDecimal());
+    }
+
     [Fact]
     public async Task Saved_profile_links_to_its_month_and_edit_save_reopens_the_right_month_without_changing_provenance()
     {

@@ -14,7 +14,7 @@ public sealed class ForecastDocument
     public long DefaultNumber { get; private set; }
     public int NameVersion { get; set; }
     public DateTimeOffset? NameUpdatedAtUtc { get; set; }
-    [NotMapped] public string? DisplayName { get => Name.Initialized ? Name.Value : null; set => Name.Value = value; }
+    [NotMapped] public string? DisplayName { get => NameVersion == 0 && !Name.Initialized ? null : Name.Value; set => Name.Value = value; }
     public byte[]? DisplayNameEncrypted { get => Name.Cipher.Length == 0 ? null : Name.Cipher; internal set => Name.Cipher = value ?? []; }
     [NotMapped] public string? Payload { get => Content.Value; set => Content.Value = value; }
     public byte[] PayloadEncrypted { get => Content.Cipher; internal set => Content.Cipher = value; }

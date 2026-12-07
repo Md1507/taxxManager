@@ -63,6 +63,7 @@ public sealed class ForecastModel : PageModel
     public ForecastCompleteness? Completeness { get; private set; }
     public IReadOnlyList<AnnualCalculationSnapshot> AnnualHistory { get; private set; } = [];
     public bool SavedInputConfirmed { get; private set; }
+    public int? PreviewDetailMonth { get; private set; }
     private sealed record SavedDraft(int FromMonth, int ToMonth, decimal? Gross, ForecastStatus Status,
         string? Source, string? Note, List<PeriodInput> Periods, List<ExceptionInput> Exceptions, string Stamps,
         List<BonusInput>? Bonuses = null, List<DependentPeriodInput>? DependentPeriods = null);
@@ -387,6 +388,13 @@ public sealed class ForecastModel : PageModel
     }
 
     public IActionResult OnPostPreview() => BuildPreview(requireSeparatePeriods: true);
+
+    public IActionResult OnPostPreviewMonth(int previewMonth)
+    {
+        if (previewMonth is < 1 or > 12) return BadRequest();
+        PreviewDetailMonth = previewMonth;
+        return BuildPreview(requireSeparatePeriods: true);
+    }
 
     private IActionResult BuildPreview(bool requireSeparatePeriods)
     {

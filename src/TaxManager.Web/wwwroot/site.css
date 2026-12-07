@@ -141,6 +141,7 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .month-view-action{order:1}
 .month-edit-action{order:0}
 .month-row-actions>a,.month-row-actions>button{display:inline-flex;align-items:center;justify-content:center;width:var(--target-touch);height:var(--target-touch);padding:0;color:var(--text);text-decoration:none;border-radius:var(--radius-control)}
+.month-row-actions>.month-saved-action{order:2;width:auto;min-width:var(--target-touch);padding-inline:var(--space-2);white-space:nowrap;font-size:var(--font-sm)}
 .month-row-actions>a:focus,.month-row-actions>button:focus{outline:var(--focus-width) solid var(--focus);outline-offset:var(--focus-offset)}
 .text-action{display:inline-flex;align-items:center;min-height:var(--target-touch);padding:var(--space-2) var(--space-1);font-weight:var(--font-medium);white-space:nowrap}
 .text-action{border:0;background:transparent}
@@ -164,7 +165,8 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
   .month-row-actions .month-action-label{display:inline}
   .month-row-actions .month-view-action{order:0;color:var(--brand);--month-action-bg:var(--month-view-bg)}
   .month-row-actions .month-edit-action{order:1;color:var(--text-muted);--month-action-bg:var(--month-edit-bg)}
-  .month-row-actions>a.month-view-action:is(:hover,:active){color:var(--brand);background:transparent;--month-action-bg:var(--month-view-pressed-bg)}
+  .month-row-actions>.month-saved-action{order:2;grid-column:1/-1;width:100%;--month-action-bg:var(--month-edit-bg)}
+  .month-row-actions>.month-view-action:is(:hover,:active){color:var(--brand);background:transparent;--month-action-bg:var(--month-view-pressed-bg)}
   .month-row-actions>button.month-edit-action:is(:hover,:active){color:var(--text-muted);background:transparent;--month-action-bg:var(--month-edit-pressed-bg)}
 }
 .profiles-list{border:0;border-radius:0;max-height:none}
@@ -429,11 +431,11 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 /* Compact monthly comparison; mobile retains the two-column month layout. */
 .monthly-preview .forecast-preview{table-layout:fixed;width:100%}
 .monthly-preview .month-column{width:11%}
-.monthly-preview .gross-column{width:21%}
-.monthly-preview .insurance-column{width:16%}
-.monthly-preview .dependent-column{width:18%}
-.monthly-preview .withheld-column{width:19%}
-.monthly-preview .actions-column{width:15%}
+.monthly-preview .gross-column{width:19%}
+.monthly-preview .insurance-column{width:15%}
+.monthly-preview .dependent-column{width:16%}
+.monthly-preview .withheld-column{width:15%}
+.monthly-preview .actions-column{width:24%}
 .monthly-preview .forecast-preview tbody th{font-weight:var(--font-medium);color:var(--text)}
 .monthly-preview .forecast-preview tbody td.money{font-variant-numeric:tabular-nums;font-weight:var(--font-medium)}
 .monthly-preview .forecast-preview tbody td.money.forecast-zero{color:var(--text-muted);font-weight:var(--font-regular)}

@@ -37,6 +37,8 @@ Tài liệu này tổng hợp lựa chọn và yêu cầu UI để dùng khi thi
 - Form JavaScript định dạng phải gửi `AmountFormat=vi-VN` và chuyển cả input tiền tháng đang ẩn. Giữ cách hiểu giao thức cũ khi không có marker; không diễn giải lại dữ liệu cũ theo định dạng mới. Giữ chuỗi người dùng nhập và lỗi khi dữ liệu không hợp lệ.
 - Trường tháng đủ gọn; giải thích gross/net ngắn ở nhóm lương. Dùng bulk apply/undo và editor để giảm nhập tay, đồng thời giữ chức năng tài khoản và dữ liệu hiện có.
 - Mobile trình bày mỗi tháng thành hai cột, mỗi chỉ tiêu có nhãn, số và trạng thái ngay tại chỗ; không buộc vuốt ngang rồi nhớ tên cột. Desktop vẫn cần bảng so sánh dễ đọc.
+- Bảng xem trước 12 tháng dùng hàng gọn, giấu nhãn Thực tế lặp về thị giác nhưng giữ trạng thái cho trợ năng; Dự kiến và Giả định vẫn hiện chữ. Số 0 rõ nhưng dịu hơn số phát sinh, khác với Chưa nhập. Trên mobile, đặt Xem chi tiết và Sửa cuối mỗi tháng; Xem mở dữ liệu của bản xem trước, không lưu ngầm.
+- Bỏ câu hướng dẫn định dạng tiền lặp; giữ quy tắc nhập tiền và phân biệt ô trống với số 0. Giải thích gross và net thành hai đoạn riêng.
 - Trình bày nguồn, ghi chú và ngày nhập theo cặp nhãn–giá trị (`dl`), không ghép thành câu bằng dấu chấm phẩy. Nguồn vắng ghi “Chưa bổ sung”; ghi chú vắng thì bỏ hàng. Không lặp cùng cảnh báo 12 lần; vẫn giữ cảnh báo nguồn chưa xác minh ở nơi cần quyết định.
 
 ## Forecast và danh sách hồ sơ

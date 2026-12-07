@@ -9,10 +9,20 @@ public sealed class ForecastStore(TaxManagerDbContext context)
 {
     public async Task<IReadOnlyDictionary<Guid, DateTimeOffset>> ReadUpdatedDatesAsync(CancellationToken token = default)
     {
-        // Read the sentinel and audit rows together so authentication costs one query for the entire batch.
+        // Rank only audit metadata in SQLite. Fetch and authenticate the selected payload
+        // for each profile, rather than decrypting every historical draft on every list.
+        var latest = context.Set<AuditEvent>().FromSqlRaw("""
+            SELECT a.* FROM AuditEvents AS a
+            INNER JOIN (
+                SELECT events.Id, ROW_NUMBER() OVER (
+                    PARTITION BY events.ProfileId ORDER BY events.TimestampUtc DESC, events.Id DESC) AS position
+                FROM AuditEvents AS events
+                INNER JOIN ForecastDocuments AS documents ON documents.Id = events.ProfileId
+                WHERE events.Entity = 'ForecastDocument' AND events.Action <> 'Delete'
+            ) AS ranked ON ranked.Id = a.Id AND ranked.position = 1
+            """).AsNoTracking();
         var rows = await (from metadata in context.Set<DataProtectionMetadata>().AsNoTracking()
-                          from audit in context.Set<AuditEvent>().AsNoTracking()
-                              .Where(e => e.Entity == nameof(ForecastDocument) && e.Action != "Delete").DefaultIfEmpty()
+                          from audit in latest.DefaultIfEmpty()
                           select new { metadata, audit }).ToListAsync(token);
         if (rows.Count == 0) throw new DataProtectionException("Database protection metadata is missing.");
         context.ValidateProtectionMetadata(rows[0].metadata);

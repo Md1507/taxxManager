@@ -1,0 +1,47 @@
+QA 2026-12-01, final compact profile list
+Host: https://localhost:5088
+Build SHA-256: D2C1C6C6D29631ABBB37E62C867DABE2D6D204751BB01BA0A51440B2EEC48624
+Synthetic account: qa-names-layout-20261201
+Profile: 00a11f7e-a62a-4563-af4c-cf8c82f2f3a5
+Chrome PID 18292, incognito window 4588320
+
+Setup assistance: user opened the incognito window, disabled JavaScript in
+DevTools, reloaded, opened Rename and set real Chrome zoom to 200%.
+Agent independently read the toolbar and performed the rename using UIA.
+No eval, CSS zoom or HTTP substitute was used for the rename interaction.
+
+orca computer get-app-state --app chrome --window-id 4588320 --no-screenshot --json
+Selected UIA lines before rename:
+18 button JavaScript đã bị chặn trên trang này.
+20 button Thu phóng: 200%
+226 edit Tên hồ sơ (tối đa 100 ký tự) Tên sau đổi – danh sách gọn
+227 button Lưu tên
+
+orca computer set-value --app chrome --window-id 4588320 --element-index 226 --value "Hồ sơ kiểm chứng không JavaScript – bản cuối" --no-screenshot --json
+Verification: state=verified, property=value
+expected=actualPreview=Hồ sơ kiểm chứng không JavaScript – bản cuối
+
+orca computer click --app chrome --window-id 4588320 --element-index 227 --no-screenshot --json
+Selected UIA lines after POST:
+18 button JavaScript đã bị chặn trên trang này.
+20 button Thu phóng: 200%
+198 document Hồ sơ thuế | TaxManager https://localhost:5088/ho-so
+217 link Hồ sơ kiểm chứng không JavaScript – bản cuối
+219 text Cập nhật: 01/12/2026 22:30
+220 text 1 lần lưu
+
+Agent clicked the profile link and independently read the fresh editor GET:
+212 document Thu nhập và thuế | TaxManager https://localhost:5088/Forecast?id=00a11f7e-a62a-4563-af4c-cf8c82f2f3a5
+231 heading Thu nhập và thuế — Hồ sơ kiểm chứng không JavaScript – bản cuối
+234 text Bản lưu 1
+249 edit Lương gross mỗi tháng (đồng) 30000000
+
+Visual inspection at real Chrome 200%:
+Native editor heading wraps with the full saved name. List name, metadata,
+status and Rename remain within the content area. Native screenshots remain
+in TEMP because their browser chrome contains unrelated bookmark labels.
+Repository app-only images: compact-list-{320,390,1440}.png and
+compact-rename-{320,390,1440}.png from the same final build.
+
+The UIA excerpts above omit browser bookmarks and unrelated DevTools text.
+Element indexes are historical action evidence, not stable replay selectors.

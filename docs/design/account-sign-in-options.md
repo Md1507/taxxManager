@@ -1,6 +1,6 @@
 # Đăng nhập bổ sung và khôi phục tài khoản local
 
-29/11/2026. Người dùng chọn Google trước; yêu cầu cả email khôi phục và một cách không phụ thuộc email. Hướng tiếp theo là passkey cùng mã dự phòng; chưa triển khai TOTP hoặc SMS. Các đợt độc lập, giữ giới hạn local synthetic, không mở quyền phục vụ qua mạng.
+01/12/2026. Google, passkey, mã dự phòng và Authenticator TOTP đã có trong bản local synthetic; chưa có SMS. Google thực và quét QR trên thiết bị thực chưa được nghiệm thu. Các đợt độc lập, không mở quyền phục vụ qua mạng.
 
 ## Đợt hiện tại: liên kết và đăng nhập Google
 
@@ -19,10 +19,20 @@ Thông báo dữ liệu thử chuyển v4, giữ claim cũ và yêu cầu xác n
 
 ### Cấu hình chạy thử Google thực tế
 
-1. Tạo OAuth client loại Web application trong Google Cloud của bạn. Đăng ký redirect URI chính xác, ví dụ `https://localhost:5088/signin-google` nếu mở app qua localhost. Nếu mở bằng `127.0.0.1`, đăng ký thêm đúng URI với host đó; không đổi host giữa chừng. Dùng trình duyệt ngoài được Google hỗ trợ và chứng chỉ development hợp lệ; không dùng webview nhúng để đăng nhập Google.
-2. Giữ ClientId/ClientSecret ngoài repository. Có thể chạy `dotnet user-secrets init --project src/TaxManager.Web` rồi dùng Secret Manager local để đặt ba khóa `Authentication:Google:Enabled`, `Authentication:Google:ClientId`, `Authentication:Google:ClientSecret`. Lệnh init tạo UserSecretsId trong project; đó là mã kho local, không phải secret. Cấu hình môi trường tương ứng dùng dấu `__` giữa các cấp. Không gửi secret qua hội thoại, không thêm vào appsettings hoặc log.
-3. Khởi động bản HTTPS local với `SyntheticDemo=true`, `SyntheticAccounts=true` và root synthetic muốn giữ. Khi tắt Google, không có nút Google; bật mà thiếu cấu hình thì startup từ chối. Google thật chưa được nghiệm thu trong đợt này vì không có OAuth client của chủ dự án.
-4. Chọn Google ngay tại trang đăng nhập. Lần đầu chỉ xác nhận phạm vi dùng dữ liệu thử, không tạo mật khẩu riêng; lần sau đăng nhập thẳng vào kho cũ. Muốn gắn Google vào tài khoản local sẵn có: đăng nhập local, vào Tài khoản → Quản lý Google → Liên kết Google → chọn Google → tự hoàn tất, không hỏi lại mật khẩu. Gỡ Google khỏi tài khoản có mật khẩu cần xác nhận mật khẩu và thu hồi phiên cũ. Tài khoản Google-only xác nhận xuất/xóa bằng chính Google, không bị buộc nhập mật khẩu chưa từng tạo.
+1. Trong Google Cloud Console, chọn hoặc tạo project của bạn, cấu hình OAuth consent screen (đối tượng, thông tin ứng dụng và test users nếu ứng dụng còn ở chế độ Testing). Tại Clients/Credentials tạo OAuth client loại **Web application**, thêm Authorized redirect URI chính xác `https://localhost:5088/signin-google`, rồi lấy Client ID và Client secret. Google có thể thay đổi tên các mục; dùng tài khoản được phép thử. Không tạo project hay bật dịch vụ có phí thay người dùng.
+2. Dùng **PowerShell 7** (`pwsh`) trên máy của bạn; Windows PowerShell 5.1 không chạy launcher này. Xác định đường dẫn tuyệt đối tới DLL Web đã build hoặc bản sao đầy đủ output, và root synthetic cũ đã được app in khi tạo (thư mục `taxmanager-web-demo-…` ngay dưới TEMP). Giữ nguyên cả root, `synthetic-key.json`, thư mục accounts và các kho con. Nếu không biết root cũ, tìm lại từ phiên đã chạy; đừng tạo kho thay thế. Cần .NET runtime tương ứng, chứng chỉ HTTPS development được trình duyệt tin cậy và cổng 5088 trống.
+3. Chạy launcher bằng đường dẫn tuyệt đối của nó từ bất kỳ thư mục nào; thay ba đường dẫn ví dụ bằng đường dẫn **không chứa khóa** của máy bạn:
+
+   ```powershell
+   & 'C:\duong-dan\taxxManager\scripts\dev\configure-google-signin.ps1' `
+     -SyntheticStore 'C:\Users\ban\AppData\Local\Temp\taxmanager-web-demo-...' `
+     -WebDll 'C:\duong-dan\output\TaxManager.Web.dll' `
+     -Dotnet 'D:\Project\taxxManager\.dotnet\dotnet.exe'
+   ```
+
+   Nhập ClientId và ClientSecret tại hai prompt ẩn, không dán chúng vào lệnh, chat, repository hay log. Launcher chỉ đặt chúng trong môi trường tiến trình host, không lưu cấu hình; phải nhập lại mỗi lần chạy. Các tiến trình con có thể đọc môi trường đó, nên chỉ dùng máy và phiên tin cậy. Host chạy với thư mục làm việc của launcher để không coi TEMP chứa khóa là thư mục repository; vị trí của phiên gọi được khôi phục khi kết thúc. Launcher không tự mở trình duyệt và ẩn output host để tránh lộ lỗi có chứa cấu hình; khi lỗi, kiểm tra đường dẫn, runtime, chứng chỉ và cổng, giữ nguyên kho/khóa. Dừng bằng Ctrl+C. Đây là cấu hình qua biến môi trường, không cần `user-secrets init` hay sửa project; DLL trong output copy nhận cùng môi trường.
+4. Mở `https://localhost:5088` bằng trình duyệt ngoài được Google hỗ trợ, không dùng webview nhúng. Nếu dùng host khác, URI callback phải đăng ký chính xác host đó và không đổi host giữa chừng. Khi Google tắt không có nút; bật nhưng thiếu khóa thì startup từ chối. Có đủ chuỗi cấu hình không chứng minh Google đã chấp nhận OAuth client.
+5. Chọn Google ngay tại trang đăng nhập. Lần đầu chỉ xác nhận phạm vi dùng dữ liệu thử, không tạo mật khẩu riêng; lần sau đăng nhập thẳng vào kho cũ. Muốn gắn Google vào tài khoản local sẵn có: đăng nhập local, vào Tài khoản → Quản lý Google → Liên kết Google → chọn Google → tự hoàn tất, không hỏi lại mật khẩu. Gỡ Google khỏi tài khoản có mật khẩu cần xác nhận mật khẩu và thu hồi phiên cũ. Tài khoản Google-only xác nhận xuất/xóa bằng chính Google, không bị buộc nhập mật khẩu chưa từng tạo.
 
 Redirect URI phải khớp scheme/host/port/path theo [quy tắc Google](https://developers.google.com/identity/protocols/oauth2/web-server#uri-validation); cấu hình local không thay điều kiện vận hành qua mạng.
 
