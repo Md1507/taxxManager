@@ -15,7 +15,7 @@
     <div class="profile-rename-actions"><button type="submit" class="primary">Lưu tên</button><a class="button" asp-page="/ForecastProfiles">Hủy</a></div>
 </form>
 } else {
-<div class="page-heading"><div><h1>Hồ sơ thuế</h1><p>Mở hồ sơ đã lưu hoặc tạo hồ sơ năm 2026.</p></div>
+<div class="page-heading"><h1>Hồ sơ thuế</h1>
 <a class="button primary" asp-page="/Forecast"><partial name="Shared/_Icon" model='@("create")' />Tạo hồ sơ</a></div>
 <partial name="Shared/_Errors" />
 @if (ViewData.ModelState.IsValid || Model.RenameInline) {
@@ -28,9 +28,8 @@
     <div class="profile-row-main"><a class="profile-open" asp-page="/Forecast" asp-route-id="@profile.Id">@profile.Name</a>
         <div class="profile-row-meta"><span>Năm 2026</span><span>Cập nhật: @(profile.UpdatedAt is { } date ? TaxManager.Web.Pages.ForecastModel.LocalTime(date) : "Chưa có thông tin")</span><span>@profile.Revision lần lưu</span></div>
     </div>
-    <div class="profile-row-actions">
     <span class="profile-status @(profile.IsComplete ? "complete" : "incomplete")">@(profile.IsComplete ? "Đủ dữ liệu" : "Thiếu dữ liệu")</span>
-    <details class="profile-row-rename" open="@(Model.RenameInline && Model.Id == profile.Id ? "open" : null)"><summary aria-label="Đổi tên @profile.Name" title="Đổi tên @profile.Name">Đổi tên</summary>
+    <details class="profile-row-rename" open="@(Model.RenameInline && Model.Id == profile.Id ? "open" : null)"><summary aria-label="Đổi tên @profile.Name" title="Đổi tên @profile.Name">Đổi tên <svg class="profile-disclosure-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m5 6 3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></summary>
         <form method="post" asp-page-handler="Rename" class="profile-rename">
             <input type="hidden" name="Id" value="@profile.Id" />
             <input type="hidden" name="NameVersion" value="@(Model.RenameInline && Model.Id == profile.Id ? Model.NameVersion : profile.NameVersion)" />
@@ -40,7 +39,6 @@
             <div class="profile-rename-actions"><button type="submit" class="primary">Lưu tên</button><a class="button" asp-page="/ForecastProfiles">Hủy</a></div>
         </form>
     </details>
-    </div>
 </article>
 }
 </div>

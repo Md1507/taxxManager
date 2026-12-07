@@ -43,6 +43,7 @@ Tài liệu này tổng hợp lựa chọn và yêu cầu UI để dùng khi thi
 
 - Dùng tiêu đề **Thu nhập và thuế**, trình bày năm 2026 là kỳ riêng; mô tả “Dành cho cá nhân cư trú có thu nhập từ một nơi trả lương”. Trạng thái ngắn, riêng: “Bản lưu N” hoặc “Có thay đổi chưa lưu”; không lặp lời nhắc preview không lưu trong heading.
 - Tên hồ sơ có thể đặt tùy ý, mặc định “Hồ sơ thuế N” với số cố định. Danh sách dùng chữ “Đổi tên” rõ nghĩa, nhấn tên để mở. Editor đặt thao tác đổi tên tại đầu trang, chỉ mở ô khi người dùng yêu cầu và giữ draft. Hiển thị ngày cập nhật thật và số lần lưu thay “Phiên bản”. Đổi tên có audit riêng, không tăng revision dữ liệu.
+- Danh sách hồ sơ dùng hàng gọn: metadata sát tên, trạng thái và chữ Đổi tên thẳng hàng bên phải trên desktop. Mobile giữ trạng thái và thao tác gần nhau. Form đổi tên mở ngay dưới hồ sơ, chỉ có một chỉ báo mở/đóng và không tách thao tác thành khối nút lớn.
 - Nhóm yêu cầu đặt tên/đổi tên hồ sơ **đang triển khai, chưa được nghiệm thu**; đây là mục tiêu, không phải khẳng định khả năng hiện tại.
 
 ## Lịch sử và kết quả năm
