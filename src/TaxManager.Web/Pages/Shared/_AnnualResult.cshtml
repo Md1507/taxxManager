@@ -16,21 +16,21 @@
 <p data-stale-result hidden role="status">Đầu vào đã thay đổi. Kết quả dưới đây giữ bản dữ liệu cũ; lưu hồ sơ rồi tính lại để xem kết quả mới.</p>
 <div class="annual-summary"><h2 id="annual-heading">Nghĩa vụ thuế năm @Model.Year ước tính</h2>
 <p class="annual-amount">@Amount(result.Obligation) đ</p></div>
-<p>Kết quả tham khảo, dữ liệu giả; tính lúc @ForecastModel.LocalTime(Model.CreatedAtUtc) giờ Việt Nam từ bản dữ liệu @Model.InputRevision.</p>
+<p class="annual-context">Kết quả tham khảo, dữ liệu giả; tính lúc @ForecastModel.LocalTime(Model.CreatedAtUtc) giờ Việt Nam từ bản dữ liệu @Model.InputRevision.</p>
 @if (bases.Any(b => b.Status.ToString() == "Unverified")) { <p class="notice">Có nguồn tham khảo chưa được xác minh (Unverified).</p> }
-<p>Chỉ hỗ trợ lương và thưởng tiền chịu thuế tại một nơi trả, bảo hiểm nhập tay và giảm trừ người phụ thuộc theo tháng. Chưa hỗ trợ khoản miễn thuế, từ thiện, hưu trí tự nguyện hoặc thu nhập từ nơi trả khác trong hồ sơ này.</p>
+<p class="annual-limits">Chỉ hỗ trợ lương và thưởng tiền chịu thuế tại một nơi trả, bảo hiểm nhập tay và giảm trừ người phụ thuộc theo tháng. Chưa hỗ trợ khoản miễn thuế, từ thiện, hưu trí tự nguyện hoặc thu nhập từ nơi trả khác trong hồ sơ này.</p>
 <div class="annual-difference">
 @if (result.Difference is { } difference)
 {
     <p class="notice">@(difference >= 0 ? "Nộp thêm ước tính" : "Nộp thừa ước tính"): @(difference >= 0 ? "+" : "−")@Amount(Math.Abs(difference)) đ.</p>
-    <p>Khoản nộp thừa ước tính không phải cam kết được hoàn; còn phụ thuộc điều kiện và hồ sơ quyết toán.</p>
+    <p class="annual-explanation">Khoản nộp thừa ước tính không phải cam kết được hoàn; còn phụ thuộc điều kiện và hồ sơ quyết toán.</p>
 }
 else
 {
     <p>Chưa đủ khấu trừ cả năm để tính chênh lệch. Thiếu khấu trừ tháng @string.Join(", ", Model.Input.Months.Where(m => m.Withheld is null).Select(m => m.Month)). Nghĩa vụ năm vẫn tính được.</p>
 }
 </div>
-<div class="annual-coverage"><h3>Độ phủ nghĩa vụ</h3><p>Đủ dữ liệu thực tế cho nghĩa vụ: @result.ActualObligationMonths/12 tháng. Một tháng chỉ là thực tế khi gross, bảo hiểm, người phụ thuộc và mọi khoản thưởng của tháng đều là thực tế.</p>
+<div class="annual-coverage"><h3>Độ phủ nghĩa vụ</h3><p class="annual-explanation">Đủ dữ liệu thực tế cho nghĩa vụ: @result.ActualObligationMonths/12 tháng. Một tháng chỉ là thực tế khi gross, bảo hiểm, người phụ thuộc và mọi khoản thưởng của tháng đều là thực tế.</p>
 <div class="coverage" aria-label="Trạng thái đầu vào nghĩa vụ">
 @foreach (var state in Enum.GetValues<ForecastStatus>()) {
     var count = Model.Input.Months.Count(m => {
@@ -44,7 +44,7 @@ else
 </div>
 </div>
 <div class="annual-coverage"><h3>Độ phủ khấu trừ</h3>
-<p>Độ phủ khấu trừ: @result.WithholdingMonths/12 tháng đã nhập; @result.ActualWithholdingMonths/12 tháng có khấu trừ thực tế. Khấu trừ được theo dõi riêng với nghĩa vụ.</p>
+<p class="annual-explanation">Độ phủ khấu trừ: @result.WithholdingMonths/12 tháng đã nhập; @result.ActualWithholdingMonths/12 tháng có khấu trừ thực tế. Khấu trừ được theo dõi riêng với nghĩa vụ.</p>
 <div class="coverage" aria-label="Trạng thái khấu trừ">
 @foreach (var state in Enum.GetValues<ForecastStatus>()) {
     <span><partial name="_ForecastStatus" model="state" /> @Model.Input.Months.Count(m => m.Withheld is not null && m.Withheld.Status == state)/12 tháng</span>

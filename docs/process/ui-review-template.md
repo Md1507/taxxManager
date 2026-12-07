@@ -20,6 +20,7 @@ Trở ngại lớn nhất và người dùng bị ảnh hưởng: <...>.
 Phân cấp/mật độ/copy/affordance: <quan sát cụ thể>.
 Recipe text: <kết quả, thông tin quyết định, metadata, trạng thái, chi tiết, giải thích>.
 Dòng rút/gộp/chuyển vị trí: <trước → sau; thông tin được giữ và nơi tìm lại>.
+Danh sách/link/metadata: <trường giúp chọn lần tính; cách phân biệt hành động; metadata kỹ thuật và nơi tra lại>.
 10 nhóm heuristic: <đã rà; nhóm không áp dụng và lý do>.
 Góc nhìn người mới, bàn phím/mobile phù hợp: <thao tác và kết quả>.
 

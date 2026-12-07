@@ -98,6 +98,13 @@ dài chen giữa kết quả với số liệu. Mẫu thay thế phải cho th�
 cảnh báo. Báo cáo ghi rõ dòng nào đã rút/gộp, thông tin chuyển tới đâu, ảnh trước/
 sau và recipe dùng lại; không lấy việc ít chữ hơn làm bằng chứng tự đủ về UX.
 
+Với danh sách lịch sử, đọc mục “Lịch sử và kết quả năm” trong
+`docs/design/ui-feedback.md`: kiểm recipe hyperlink theo vai trò, cách dùng dấu
+phân cách và ích lợi của từng trường. Báo cáo phải nêu thông tin nào giúp chọn/
+so sánh lần tính, metadata kỹ thuật được chuyển tới đâu và cách tra lại; giữ
+nguồn, cảnh báo và giới hạn tại điểm quyết định. Không coi việc bỏ mọi underline
+hoặc xóa mọi dấu `/` là đạt yêu cầu.
+
 ## 3. Kiểm kỹ thuật và thao tác thật
 
 Implementer thực hiện; reviewer đối chiếu và kiểm lại phần có rủi ro hoặc thiếu.

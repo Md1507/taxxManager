@@ -428,7 +428,21 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .authenticator-manual code { display: block; overflow-wrap: anywhere; user-select: all; }
 .annual-coverage{margin-block:var(--space-6)}
 .annual-history, #annual-result{min-width:0}
+.annual-history-actions{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-3);margin-block:var(--space-4)}
+.annual-history-list .button{text-decoration:none}
+.annual-history-actions .button{text-decoration:none}
+.annual-history-list{max-height:none;overflow-x:auto;overflow-y:visible}
+.annual-history-list table{table-layout:fixed}
+.annual-history-list th,.annual-history-list td{overflow-wrap:anywhere}
+.annual-history-amount{font-variant-numeric:tabular-nums;font-weight:var(--font-medium)}
+.annual-history-detail-row td{padding-top:0}
+.annual-history-details{max-width:var(--prose-max);margin-block:var(--space-2) var(--space-4)}
+.annual-history-details .annual-meta{min-width:0}
 #annual-result{margin-block:var(--space-8);overflow-wrap:anywhere}
+.annual-history p:not(.save-state),#annual-result p{text-align:left;max-width:var(--prose-max)}
+#annual-result .badge{border:0;padding:0;font-weight:var(--font-regular)}
+.annual-context,.annual-explanation{color:var(--text-muted);font-size:var(--font-sm)}
+.annual-limits{max-width:var(--prose-max)}
 #annual-result .annual-summary{padding:0;background:transparent}
 .annual-difference{margin-block:var(--space-6)}
 .annual-inputs,.annual-bases{margin-block:var(--space-6)}
@@ -446,7 +460,8 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
   .annual-history-list{overflow:visible;max-height:none}
   .annual-history-list table,.annual-history-list tbody,.annual-history-list tr,.annual-history-list th,.annual-history-list td{display:block}
   .annual-history-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-  .annual-history-list tr{padding-block:var(--space-4);border-bottom:1px solid var(--divider)}
+  .annual-history-list tr{padding-block:var(--space-4) 0;border:0}
+  .annual-history-list tr.annual-history-detail-row{padding-block:0 var(--space-4);border-bottom:1px solid var(--divider)}
   .annual-history-list th,.annual-history-list td{border:0;padding:var(--space-1) 0;overflow-wrap:anywhere}
   .annual-history-list td[data-label]::before{content:attr(data-label) ": ";color:var(--text-muted)}
 }
