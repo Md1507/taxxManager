@@ -7,7 +7,6 @@
     var rules = Model.Rules.Select(r => AnnualRuleGraphCodec.Decode(r.Graph)).ToArray();
     var annual = rules[0].AnnualSalaryRules!;
     string Amount(decimal value) => ForecastModel.FormatAmount(value);
-    string Status(ForecastStatus value) => value switch { ForecastStatus.Actual => "Thực tế", ForecastStatus.Planned => "Dự kiến", _ => "Giả định" };
     var bases = rules.SelectMany(r => new[] { r.TaxBasis, r.PersonalDeductionBasis, r.DependentDeductionBasis,
         r.TaxableIncomeBasis, r.RoundingPolicy!.Basis, r.AnnualSalaryRules!.TaxRules.TaxBasis,
         r.AnnualSalaryRules.PeriodBasis, r.AnnualSalaryRules.TransitionBasis, r.AnnualSalaryRules.SettlementBasis,
@@ -72,27 +71,57 @@ else
 <div class="table-scroll" role="region" aria-label="Bậc thuế năm" tabindex="0"><table class="forecast-preview"><caption>Các bậc tính năm @Model.Year</caption><thead><tr><th scope="col">Bậc</th><th scope="col" class="money">Thu nhập trong bậc</th><th scope="col" class="money">Thuế suất</th><th scope="col" class="money">Thuế</th></tr></thead><tbody>
 @for (var i = 0; i < result.Portions.Length; i++) { var portion = result.Portions[i]; <tr><th scope="row">Bậc @(i + 1)</th><td class="money" data-label="Thu nhập trong bậc">@Amount(portion.TaxableAmount) đ</td><td class="money" data-label="Thuế suất">@((portion.Rate * 100).ToString("0.##", System.Globalization.CultureInfo.GetCultureInfo("vi-VN")))%</td><td class="money" data-label="Thuế">@Amount(portion.Tax) đ</td></tr> }
 </tbody></table></div></details>
-<details><summary>Dữ liệu và trạng thái từng tháng đã dùng</summary>
+<details class="annual-inputs"><summary>Dữ liệu và trạng thái từng tháng đã dùng</summary>
+<p>Thông tin người phụ thuộc do người dùng nhập, không xác nhận đăng ký.</p>
 @foreach (var month in Model.Input.Months)
 {
-    <section><h3>Tháng @month.Month</h3>
-    <p>Gross: @Amount(month.Gross!.Value) đ; @Status(month.Gross.Status); nguồn: @month.Gross.Source; ghi chú: @month.Gross.Note; ngày nhập: @ForecastModel.LocalTime(month.Gross.EnteredAt) giờ Việt Nam.</p>
-    <p>Bảo hiểm: @Amount(month.Insurance!.Value) đ; @Status(month.Insurance.Status); nguồn: @month.Insurance.Source; ghi chú: @month.Insurance.Note; ngày nhập: @ForecastModel.LocalTime(month.Insurance.EnteredAt) giờ Việt Nam.</p>
-    <p>Người phụ thuộc: @month.Dependents!.Value; @Status(month.Dependents.Status); nguồn: @month.Dependents.Source; ghi chú: @month.Dependents.Note; ngày nhập: @ForecastModel.LocalTime(month.Dependents.EnteredAt) giờ Việt Nam. Đây là thông tin người dùng nhập, không xác nhận đăng ký.</p>
-    @if (month.Withheld is { } withheld) { <p>Khấu trừ: @Amount(withheld.Value) đ; @Status(withheld.Status); nguồn: @withheld.Source; ghi chú: @withheld.Note; ngày nhập: @ForecastModel.LocalTime(withheld.EnteredAt) giờ Việt Nam.</p> }
-    else { <p>Khấu trừ: chưa nhập.</p> }
+    var items = new[] {
+        (Label: "Gross", Value: Amount(month.Gross!.Value) + " đ", Status: month.Gross.Status, Source: month.Gross.Source, Note: month.Gross.Note, EnteredAt: month.Gross.EnteredAt),
+        (Label: "Bảo hiểm", Value: Amount(month.Insurance!.Value) + " đ", Status: month.Insurance.Status, Source: month.Insurance.Source, Note: month.Insurance.Note, EnteredAt: month.Insurance.EnteredAt),
+        (Label: "Người phụ thuộc", Value: month.Dependents!.Value.ToString(), Status: month.Dependents.Status, Source: month.Dependents.Source, Note: month.Dependents.Note, EnteredAt: month.Dependents.EnteredAt)
+    };
+    <section class="annual-month"><h3>Tháng @month.Month</h3>
+    @foreach (var item in items) {
+        <div class="annual-input-row"><div class="annual-input-heading"><strong>@item.Label</strong><span class="annual-value">@item.Value</span><partial name="_ForecastStatus" model="item.Status" /></div>
+        <dl class="annual-meta"><dt>Nguồn</dt><dd>@(string.IsNullOrWhiteSpace(item.Source) ? "Chưa bổ sung" : item.Source)</dd>@if (!string.IsNullOrWhiteSpace(item.Note)) { <dt>Ghi chú</dt><dd>@item.Note</dd> }<dt>Ngày nhập</dt><dd>@ForecastModel.LocalTime(item.EnteredAt) giờ Việt Nam</dd></dl></div>
+    }
+    @if (month.Withheld is { } withheld) {
+        <div class="annual-input-row"><div class="annual-input-heading"><strong>Khấu trừ</strong> <span class="annual-value">@Amount(withheld.Value) đ</span> <partial name="_ForecastStatus" model="withheld.Status" /></div>
+        <dl class="annual-meta"><dt>Nguồn</dt><dd>@(string.IsNullOrWhiteSpace(withheld.Source) ? "Chưa bổ sung" : withheld.Source)</dd>@if (!string.IsNullOrWhiteSpace(withheld.Note)) { <dt>Ghi chú</dt><dd>@withheld.Note</dd> }<dt>Ngày nhập</dt><dd>@ForecastModel.LocalTime(withheld.EnteredAt) giờ Việt Nam</dd></dl></div>
+    } else { <div class="annual-input-heading"><strong>Khấu trừ</strong><span>Chưa nhập</span></div> }
     </section>
 }
-@foreach (var bonus in Model.Input.Bonuses) { <p>Thưởng tháng @bonus.Month: @Amount(bonus.Amount.Value) đ; @Status(bonus.Amount.Status), @(bonus.IncludedInGross ? "đã gồm gross" : "cộng thêm vào gross"); nguồn: @bonus.Amount.Source; ghi chú: @bonus.Amount.Note; ngày nhập: @ForecastModel.LocalTime(bonus.Amount.EnteredAt) giờ Việt Nam.</p> }
+@foreach (var bonus in Model.Input.Bonuses) {
+    <section class="annual-month"><h3>Thưởng tháng @bonus.Month</h3><div class="annual-input-heading"><strong>@(bonus.IncludedInGross ? "Đã gồm trong gross" : "Cộng thêm vào gross")</strong><span class="annual-value">@Amount(bonus.Amount.Value) đ</span><partial name="_ForecastStatus" model="bonus.Amount.Status" /></div>
+    <dl class="annual-meta"><dt>Nguồn</dt><dd>@(string.IsNullOrWhiteSpace(bonus.Amount.Source) ? "Chưa bổ sung" : bonus.Amount.Source)</dd>@if (!string.IsNullOrWhiteSpace(bonus.Amount.Note)) { <dt>Ghi chú</dt><dd>@bonus.Amount.Note</dd> }<dt>Ngày nhập</dt><dd>@ForecastModel.LocalTime(bonus.Amount.EnteredAt) giờ Việt Nam</dd></dl></section>
+}
 </details>
-<details><summary>Căn cứ và trạng thái nguồn</summary>
-<p>Trạng thái pháp lý của nguồn độc lập với trạng thái thực tế/dự kiến/giả định của dữ liệu. Các nguồn tham khảo hiện chưa được xác minh (Unverified).</p>
-@foreach (var registration in Model.Rules) { <p>Kỳ áp dụng: @registration.PeriodFrom.ToString("dd/MM/yyyy") – @registration.PeriodTo.ToString("dd/MM/yyyy"); luật @AnnualRuleGraphCodec.Decode(registration.Graph).Id, phiên bản @AnnualRuleGraphCodec.Decode(registration.Graph).Version.</p> }
+<details class="annual-bases"><summary>Căn cứ và trạng thái nguồn</summary>
+<p>Trạng thái pháp lý của nguồn độc lập với trạng thái thực tế/dự kiến/giả định của dữ liệu.</p>
+@foreach (var registration in Model.Rules) {
+    var rule = AnnualRuleGraphCodec.Decode(registration.Graph);
+    <dl class="annual-meta annual-rule"><dt>Kỳ áp dụng</dt><dd>@registration.PeriodFrom.ToString("dd/MM/yyyy") – @registration.PeriodTo.ToString("dd/MM/yyyy")</dd><dt>Mã luật</dt><dd>@rule.Id</dd><dt>Phiên bản luật</dt><dd>@rule.Version</dd></dl>
+}
+<ul class="annual-basis-list">
 @foreach (var basis in bases)
 {
-    <p>Trạng thái: @basis.Status; văn bản @basis.DocumentNumber, điều @basis.Article, khoản @basis.Clause, điểm @basis.Point; kỳ @basis.Period; mã @basis.Id, phiên bản @basis.Version. @basis.Summary
-    </p>
+    var sourceUrl = TaxManager.Web.LegalCitations.BasisView.SafeSourceUrl(basis);
+    <li class="annual-basis"><h3>@(string.IsNullOrWhiteSpace(basis.DocumentNumber) ? "Nguồn tham khảo" : basis.DocumentNumber)</h3>
+    @if (!string.IsNullOrWhiteSpace(basis.Summary)) { <p>@basis.Summary</p> }
+    <dl class="annual-meta"><dt>Trạng thái</dt><dd>@basis.Status</dd>
+    @if (!string.IsNullOrWhiteSpace(basis.Period)) { <dt>Kỳ</dt><dd>@basis.Period</dd> }
+    @if (!string.IsNullOrWhiteSpace(basis.Article)) { <dt>Điều</dt><dd>@basis.Article</dd> }
+    @if (!string.IsNullOrWhiteSpace(basis.Clause)) { <dt>Khoản</dt><dd>@basis.Clause</dd> }
+    @if (!string.IsNullOrWhiteSpace(basis.Point)) { <dt>Điểm</dt><dd>@basis.Point</dd> }
+    @if (!string.IsNullOrWhiteSpace(basis.DocumentNumber)) { <dt>Văn bản</dt><dd>@basis.DocumentNumber</dd> }
+    @if (!string.IsNullOrWhiteSpace(basis.Id)) { <dt>Mã</dt><dd>@basis.Id</dd> }
+    @if (!string.IsNullOrWhiteSpace(basis.Version)) { <dt>Phiên bản</dt><dd>@basis.Version</dd> }
+    @if (basis.EffectiveFrom is { } from) { <dt>Hiệu lực từ</dt><dd>@from.ToString("dd/MM/yyyy")</dd> }
+    @if (basis.EffectiveTo is { } to) { <dt>Hiệu lực đến</dt><dd>@to.ToString("dd/MM/yyyy")</dd> }
+    @if (basis.VerifiedOn is { } verified) { <dt>Ngày xác minh</dt><dd>@verified.ToString("dd/MM/yyyy")</dd> }
+    @if (!string.IsNullOrWhiteSpace(basis.SourceUrl)) { <dt>Địa chỉ nguồn</dt><dd>@if (sourceUrl is not null) { <a href="@sourceUrl" rel="noopener noreferrer">@basis.SourceUrl</a> } else { @basis.SourceUrl }</dd> }
+    </dl></li>
 }
-<partial name="Shared/_LegalSources" model="bases" />
+</ul>
 </details>
 </section>

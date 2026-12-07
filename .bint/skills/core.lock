@@ -42,11 +42,13 @@ skills:
       agents: 3c04778da9573757
   b-do:
     sha256: 5f950906f2e5c6c9
+    overlay: f2b8e13b28303cf5
+    composed: 8d417d18bbf564a8
     published:
       - .agents/skills/b-do/SKILL.md
       - .claude/skills/b-do/SKILL.md
     variants:
-      agents: 244ed64526215982
+      agents: b1856327463bce5c
   b-do-fast:
     sha256: 1e71e9174161ecc8
     published:
@@ -56,11 +58,13 @@ skills:
       agents: e1c5bb497fb3e8c4
   b-feat:
     sha256: 7d703429f103831a
+    overlay: c97bc6f8be94dba3
+    composed: 7d62f618b26d6076
     published:
       - .agents/skills/b-feat/SKILL.md
       - .claude/skills/b-feat/SKILL.md
     variants:
-      agents: a5afa40fc17a9198
+      agents: ed1fa18af0aa156d
   b-fix:
     sha256: ed8c3c17db4a6b79
     published:
@@ -105,11 +109,13 @@ skills:
       agents: 524d4f5637862ff7
   b-review:
     sha256: e86579665479a695
+    overlay: 81a3230bf01a31de
+    composed: 845ac28de348a58c
     published:
       - .agents/skills/b-review/SKILL.md
       - .claude/skills/b-review/SKILL.md
     variants:
-      agents: bc6d32847c5120fd
+      agents: 2f7e03e0b3b25701
   b-ui:
     sha256: e8d8c96618579a5f
     published:

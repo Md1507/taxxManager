@@ -427,6 +427,29 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .authenticator-manual { margin: 0 0 1.5rem; }
 .authenticator-manual code { display: block; overflow-wrap: anywhere; user-select: all; }
 .annual-coverage{margin-block:var(--space-6)}
+.annual-history, #annual-result{min-width:0}
+#annual-result{margin-block:var(--space-8);overflow-wrap:anywhere}
+#annual-result .annual-summary{padding:0;background:transparent}
+.annual-difference{margin-block:var(--space-6)}
+.annual-inputs,.annual-bases{margin-block:var(--space-6)}
+.annual-basis-list{list-style:none;margin:0;padding:0}
+.annual-month,.annual-basis,.annual-rule{padding-block:var(--space-4);border-bottom:1px solid var(--divider)}
+.annual-input-row{padding-block:var(--space-3)}
+.annual-input-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:var(--space-3);align-items:baseline}
+.annual-value{font-variant-numeric:tabular-nums;text-align:right}
+.annual-meta{display:grid;grid-template-columns:minmax(6rem,auto) minmax(0,1fr);gap:var(--space-1) var(--space-4);font-size:var(--font-sm);margin-block:var(--space-2);overflow-wrap:anywhere}
+.annual-meta dt{color:var(--text-muted)}
+.annual-meta dd{margin:0;min-width:0}
+@media(max-width:48rem){
+  .annual-input-heading{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .annual-input-heading .badge{grid-column:1/-1;justify-self:start}
+  .annual-history-list{overflow:visible;max-height:none}
+  .annual-history-list table,.annual-history-list tbody,.annual-history-list tr,.annual-history-list th,.annual-history-list td{display:block}
+  .annual-history-list thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .annual-history-list tr{padding-block:var(--space-4);border-bottom:1px solid var(--divider)}
+  .annual-history-list th,.annual-history-list td{border:0;padding:var(--space-1) 0;overflow-wrap:anywhere}
+  .annual-history-list td[data-label]::before{content:attr(data-label) ": ";color:var(--text-muted)}
+}
 
 /* Compact monthly comparison; mobile retains the two-column month layout. */
 .monthly-preview .forecast-preview{table-layout:fixed;width:100%}

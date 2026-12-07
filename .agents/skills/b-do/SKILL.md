@@ -81,6 +81,13 @@ ignored (`reason` says so); a user who wants to drop b-req runs `bint run b-do -
 
 <!-- bint:anchor routing -->
 Hint: idea not settled → `/grill-with-docs`; looking for refactors → `/improve-arch`; recurring failures → `/retro`.
+
+Với yêu cầu sửa hoặc duyệt UI, đọc `docs/process/ui-review.md` trước khi lập hoặc
+tiếp tục phiếu. Giữ luồng b-do; đưa ma trận bằng chứng phù hợp vào tiêu chí, cho
+phép đúng thư mục báo cáo/ảnh trong scope và ghi điều kiện dùng host synthetic,
+Orca/Chrome theo quyền người dùng đã cấp. Phân biệt thiếu công cụ với lệnh bị từ
+chối thực tế; giữ nguyên mọi cổng quyền của harness và Bint. Phiếu cũ giữ nguyên
+thước đo đóng băng và điều kiện duyệt; quy trình này không tự duyệt phiếu.
 <!-- bint:anchor-end routing -->
 
 ## Flow B′ (the default b-do flow)

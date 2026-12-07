@@ -7,7 +7,14 @@
 
 # Local agent tooling
 /.agents/
-/.bint/
+/.bint/*
+!/.bint/skills/
+/.bint/skills/*
+!/.bint/skills/overlays/
+/.bint/skills/overlays/*
+!/.bint/skills/overlays/b-do.md
+!/.bint/skills/overlays/b-feat.md
+!/.bint/skills/overlays/b-review.md
 /.claude/
 
 # .NET SDK and build output
