@@ -25,6 +25,12 @@ small,.hint,.muted{color:var(--text-muted);font-size:var(--font-sm)}
 .brand-mark path{fill:none;stroke:var(--surface);stroke-width:var(--focus-width);stroke-linecap:round;stroke-linejoin:round}
 .sidebar-caption{font-size:var(--font-sm);color:var(--text-muted);padding:var(--space-0) var(--space-3);margin:var(--space-0) var(--space-0) var(--space-8)}
 .sidebar-heading{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+:where(body:has(.profiles-page),body:has(#forecast-form),body:has(.month-detail-page),body:has(.annual-history)) .sidebar{background:var(--brand);color:var(--on-brand)}
+:where(body:has(.profiles-page),body:has(#forecast-form),body:has(.month-detail-page),body:has(.annual-history)) .sidebar :is(.wordmark,.sidebar-caption,.local-note,.navigation-toggle,nav a){color:var(--on-brand)}
+:where(body:has(.profiles-page),body:has(#forecast-form),body:has(.month-detail-page),body:has(.annual-history)) .sidebar .brand-mark path{stroke:var(--brand)}
+:where(body:has(.profiles-page),body:has(#forecast-form),body:has(.month-detail-page),body:has(.annual-history)) .sidebar nav a:hover{background:var(--text);color:var(--on-brand)}
+:where(body:has(.profiles-page),body:has(#forecast-form),body:has(.month-detail-page),body:has(.annual-history)) .sidebar nav a[aria-current]{background:var(--brand-tint);color:var(--brand)}
+:where(body:has(.profiles-page),body:has(#forecast-form),body:has(.month-detail-page),body:has(.annual-history)) .sidebar :focus-visible{outline-color:var(--on-brand)}
 .navigation-toggle{border:0;background:transparent;padding:var(--space-2) var(--space-3)}
 nav{display:grid;gap:var(--space-2)}
 nav a{display:flex;align-items:center;gap:var(--space-3);min-height:var(--target-touch);border-left:var(--nav-selected-border-width) solid transparent;padding:var(--space-2) var(--space-3);color:var(--text);text-decoration:none;border-radius:var(--radius-control)}
@@ -96,8 +102,10 @@ details[open]>summary{margin-bottom:var(--space-3)}
 .notice,.save-state{font-weight:var(--font-medium)}
 .save-state{color:var(--text-muted);font-size:var(--font-sm)}
 .empty-state{border:var(--border-width) dashed var(--border-strong);padding:var(--space-6);border-radius:var(--radius-region)}
-.salary-terms{margin-block:var(--space-4)}
-.salary-terms p{margin:0;font-size:var(--font-sm);color:var(--text-muted)}
+.salary-period-intro{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(16rem,1fr);gap:var(--space-8);align-items:start}
+.salary-terms{margin:0;padding-left:var(--space-6);border-left:var(--border-width) solid var(--divider)}
+.salary-terms p{margin:0 0 var(--space-2);font-size:var(--font-sm);color:var(--text-muted);text-align:left}
+.forecast-heading{padding-bottom:var(--space-6);border-bottom:var(--border-width) solid var(--divider)}
 .forecast-heading h1{margin-bottom:var(--space-2)}
 #du-lieu.page-heading{margin-bottom:var(--space-2)}
 #du-lieu h2{margin-bottom:0}
@@ -170,10 +178,14 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
   .month-row-actions>button.month-edit-action:is(:hover,:active){color:var(--text-muted);background:transparent;--month-action-bg:var(--month-edit-pressed-bg)}
 }
 .profiles-list{border:0;border-radius:0;max-height:none}
-.profile-rows{display:grid;gap:0}
-.profile-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 6rem;align-items:center;gap:var(--space-3) var(--space-6);padding:var(--space-4) 0;border-bottom:var(--border-width) solid var(--divider)}
+.profiles-page>.page-heading{align-items:center;padding-bottom:var(--space-6);border-bottom:var(--border-width) solid var(--divider)}
+.profiles-page>.page-heading h1{margin:0}
+.profiles-page h1,.forecast-heading h1,.month-detail-page h1,.annual-history>h1{font-size:var(--font-title);letter-spacing:-.025em}
+.profile-rows{display:grid;gap:0;background:var(--surface);padding-inline:var(--space-6);border-radius:var(--radius-region)}
+.profile-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto 6rem;align-items:center;gap:var(--space-3) var(--space-6);padding:var(--space-6) 0;border-bottom:var(--border-width) solid var(--divider)}
+.profile-row:last-child{border-bottom:0}
 .profile-row-main{grid-column:1;grid-row:1;min-width:0;overflow-wrap:anywhere}
-.profile-open{font-weight:var(--font-medium);text-decoration:none}
+.profile-open{font-size:var(--font-lg);font-weight:var(--font-semibold);text-decoration:none}
 .profile-open:hover{text-decoration:none;color:var(--brand)}
 .profile-row-meta{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-4);margin-top:var(--space-1);color:var(--text-muted);font-size:var(--font-sm)}
 .profile-row>.profile-status{grid-column:2;grid-row:1;white-space:nowrap}
@@ -222,16 +234,19 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .scenario-table th,.scenario-table td{vertical-align:middle}
 .scenario-table td{white-space:nowrap}
 @media(max-width:48rem){.scenario-results{grid-template-columns:minmax(0,1fr)}.form-grid.scenario-fields{grid-template-columns:minmax(0,1fr)}}
+.month-detail-page>.page-heading{padding-bottom:var(--space-6);border-bottom:var(--border-width) solid var(--divider)}
+.month-detail-page>section{padding:var(--space-6);background:var(--surface);border-radius:var(--radius-region)}
 .month-navigation{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-block:var(--space-6)}
 .month-navigation a{justify-content:center;min-width:var(--target-touch);border-left:0;padding:var(--space-2)}
 .month-tax{font-size:var(--font-title);font-weight:var(--font-semibold);font-variant-numeric:tabular-nums;margin-block:var(--space-3)}
 .entry-note{white-space:pre-wrap}
 .visually-hidden{position:absolute;width:var(--border-width);height:var(--border-width);padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:64rem){.app-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}.sidebar{position:static;height:auto;max-height:100dvh;padding:var(--space-4) var(--gutter-tablet);border-right:0}.sidebar[data-navigation-ready]{position:sticky}.sidebar-caption,.local-note{display:none}.sidebar nav{gap:var(--space-2);margin-top:var(--space-3)}.topbar{padding-inline:var(--gutter-tablet)}main,footer{padding-inline:var(--gutter-tablet)}}
-@media(max-width:64rem){.sidebar[data-navigation-ready]{overflow:visible}.sidebar[data-navigation-ready] nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - var(--navigation-offset,var(--scroll-offset)));overflow-y:auto;margin:0;padding:var(--space-3) var(--gutter-tablet);background:var(--surface)}}
+@media(max-width:64rem){.sidebar[data-navigation-ready]{overflow:visible}.sidebar[data-navigation-ready] nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - var(--navigation-offset,var(--scroll-offset)));overflow-y:auto;margin:0;padding:var(--space-3) var(--gutter-tablet);background:inherit}}
 @media(max-width:48rem){main{padding:var(--space-6) var(--gutter-mobile)}.sidebar,.topbar,footer{padding-inline:var(--gutter-mobile)}.form-grid{grid-template-columns:1fr}fieldset{padding:var(--space-4)}.form-region{padding:var(--space-0)}.annual-totals{grid-template-columns:1fr}.annual-totals dt{padding-bottom:var(--space-0)}.annual-totals dd{text-align:left}.annual-summary{padding:var(--space-4)}.annual-summary .annual-amount{font-size:var(--font-xl);overflow-wrap:anywhere}.basis p{min-width:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition-duration:var(--motion-none)}}
-@media(max-width:48rem){.form-grid.salary-period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.salary-period-grid>div:last-child{grid-column:1/-1}.input-panel{padding:var(--space-4)}.form-actions{padding:var(--space-3)}.form-actions>.hint{display:none}.form-actions .actions{gap:var(--space-3);justify-content:flex-end}.form-actions .actions>a{flex-basis:100%;text-align:right}}
+@media(max-width:64rem){.salary-period-intro{grid-template-columns:minmax(0,1fr)}.salary-terms{border-left:0;border-top:var(--border-width) solid var(--divider);padding:var(--space-4) 0 0}}
+@media(max-width:48rem){.profiles-page h1,.forecast-heading h1,.month-detail-page h1,.annual-history>h1{font-size:var(--font-xl)}.form-grid.salary-period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.salary-period-grid>div:last-child{grid-column:1/-1}.input-panel{padding:var(--space-4)}.profile-rows{padding-inline:var(--space-4)}.month-detail-page>section{padding:var(--space-4)}.form-actions{padding:var(--space-3)}.form-actions>.hint{display:none}.form-actions .actions{gap:var(--space-3);justify-content:flex-end}.form-actions .actions>a{flex-basis:100%;text-align:right}}
 .input-panel>.choice-field{padding:0;margin-block:var(--space-4);background:transparent}
 .choice-field legend{float:none;width:auto;margin-bottom:var(--space-2)}
 .choice-row{display:flex;flex-wrap:wrap;gap:var(--space-4)}
@@ -443,7 +458,11 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 #annual-result .badge{border:0;padding:0;font-weight:var(--font-regular)}
 .annual-context,.annual-explanation{color:var(--text-muted);font-size:var(--font-sm)}
 .annual-limits{max-width:var(--prose-max)}
-#annual-result .annual-summary{padding:0;background:transparent}
+.annual-lead{display:grid;grid-template-columns:minmax(15rem,1fr) minmax(0,1fr);gap:var(--space-3) var(--space-8);align-items:start;background:var(--surface);padding:var(--space-6);border-radius:var(--radius-region)}
+#annual-result .annual-summary{grid-row:1 / span 3;align-self:stretch;padding:var(--space-6);background:var(--brand);color:var(--on-brand)}
+#annual-result .annual-summary h2{color:inherit}
+.annual-lead>.annual-context,.annual-lead>.notice,.annual-lead>.annual-limits{grid-column:2;margin:0}
+.annual-lead>.notice{color:var(--warning)}
 .annual-difference{margin-block:var(--space-6)}
 .annual-inputs,.annual-bases{margin-block:var(--space-6)}
 .annual-basis-list{list-style:none;margin:0;padding:0}
@@ -455,6 +474,9 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .annual-meta dt{color:var(--text-muted)}
 .annual-meta dd{margin:0;min-width:0}
 @media(max-width:48rem){
+  .annual-lead{grid-template-columns:minmax(0,1fr);padding:var(--space-4)}
+  #annual-result .annual-summary{grid-row:auto;padding:var(--space-4)}
+  .annual-lead>.annual-context,.annual-lead>.notice,.annual-lead>.annual-limits{grid-column:1}
   .annual-input-heading{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .annual-input-heading .badge{grid-column:1/-1;justify-self:start}
   .annual-history-list{overflow:visible;max-height:none}

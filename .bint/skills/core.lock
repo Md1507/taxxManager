@@ -1,9 +1,9 @@
 # Do Bint quản lý: phiên bản skill gốc đang dùng (mục 6.6). Không sửa tay;
 # tuỳ biến theo dự án đặt trong .bint/skills/overlays/ (lớp phủ) hoặc .bint/skills/<tên>/ (skill tuỳ biến)
 # rồi chạy `bint sync`.
-bint_version: 1.2.2-dev
-bint_revision: 5f9bbd894dfe0a7f36b9e58aa3972379151ae513
-bint_revision_time: "2026-12-06T10:13:38Z"
+bint_version: 1.2.4-dev
+bint_revision: 3a08a504ef77eb517fdec944d53d716d6292157d
+bint_revision_time: "2026-12-08T09:50:23Z"
 skills:
   b-add-flow:
     sha256: 51a28255bf61edcd
@@ -57,21 +57,21 @@ skills:
     variants:
       agents: e1c5bb497fb3e8c4
   b-feat:
-    sha256: 7d703429f103831a
+    sha256: e9ad181b822dd7de
     overlay: c97bc6f8be94dba3
-    composed: 7d62f618b26d6076
+    composed: f8d27472b11b9bf1
     published:
       - .agents/skills/b-feat/SKILL.md
       - .claude/skills/b-feat/SKILL.md
     variants:
-      agents: ed1fa18af0aa156d
+      agents: f087b2ea18fae024
   b-fix:
-    sha256: ed8c3c17db4a6b79
+    sha256: cc1010b57757092c
     published:
       - .agents/skills/b-fix/SKILL.md
       - .claude/skills/b-fix/SKILL.md
     variants:
-      agents: 4806da682ee10aa7
+      agents: 120b5de2998d517a
   b-goal:
     sha256: a72f5dec6fa2776f
     published:
@@ -79,6 +79,22 @@ skills:
       - .claude/skills/b-goal/SKILL.md
     variants:
       agents: f7467335288a5899
+  b-grill-ultra:
+    sha256: 3eacbf58b289aadd
+    published:
+      - .agents/skills/b-grill-ultra/SKILL.md
+      - .agents/skills/b-grill-ultra/agents/openai.yaml
+      - .agents/skills/b-grill-ultra/scripts/nlm-answer.sh
+      - .claude/skills/b-grill-ultra/SKILL.md
+      - .claude/skills/b-grill-ultra/agents/openai.yaml
+      - .claude/skills/b-grill-ultra/scripts/nlm-answer.sh
+    variants:
+      agents: d328025170a085ab
+    files:
+      .agents/skills/b-grill-ultra/agents/openai.yaml: a42ffaa3e1a69395
+      .agents/skills/b-grill-ultra/scripts/nlm-answer.sh: 1b8c7b983be4bfc9
+      .claude/skills/b-grill-ultra/agents/openai.yaml: a42ffaa3e1a69395
+      .claude/skills/b-grill-ultra/scripts/nlm-answer.sh: 1b8c7b983be4bfc9
   b-knowledge:
     sha256: 0d2f15126eb3a53d
     published:
@@ -532,7 +548,7 @@ skills:
       .claude/skills/writing-for-agents/agents/openai.yaml: eacb24b2a618cfb8
 agents:
   bint-implementer:
-    sha256: 0100c78c477c64c7
+    sha256: 1e85163fb5019b9a
     published:
       - .claude/agents/bint-implementer.md
   bint-planner:

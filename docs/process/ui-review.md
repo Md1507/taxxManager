@@ -71,6 +71,13 @@ Xem ảnh trước khi đọc detector. Ghi ngắn: người dùng đến làm g
 giữ, thứ gây nhiễu nhất và trở ngại với hành động chính. Đây là phần **critique**;
 không suy UX tốt chỉ từ số lỗi lint bằng 0.
 
+Với thay đổi bố cục đáng kể, hãy mô tả mỗi vùng giúp người dùng làm gì, kèm một
+ví dụ nên dùng và một ví dụ gây nhiễu. So sánh trước và sau qua những việc trong
+phạm vi thay đổi, như nhập số, nhận ra dữ liệu thiếu hoặc chọn lần tính. Nếu bố
+cục có thể dùng nguyên cho mọi ứng dụng, hãy xem lại thông tin cần thiết cho việc
+tính thuế đã được ưu tiên chưa. Một điều khiển quen thuộc không trở thành lỗi chỉ
+vì phổ biến; khác biệt thị giác hay kết quả công cụ cũng không tự chứng minh mẫu đạt.
+
 Kiểm hierarchy, mật độ, căn hàng/cột, độ dài nhãn tiếng Việt, độ nổi của hành động
 chính, affordance, số panel/nền nhấn và ghi chú trùng. Khi đếm, ghi selector và
 định nghĩa “hiển thị”: DOM, hộp layout hay phần trong viewport. Không dùng số
@@ -81,6 +88,12 @@ phần tử DOM làm số vùng người dùng nhìn thấy, không đặt mục
 Typography bao gồm tổ chức thông tin và biên tập nội dung, không chỉ font/cỡ chữ.
 Dùng Inter và thang token hiện có; phân vai bằng cỡ, đậm, màu và khoảng cách,
 không tăng số tiêu đề, nền hoặc panel để tạo phân cấp giả.
+
+Viết tiếng Việt tự nhiên, rõ người làm và việc cần làm. Nhãn và nút ngắn, đúng
+chức năng; phần giải thích nối các ý mạch lạc, dùng từ quen thuộc. Khi có lỗi, nói
+rõ điều gì chưa đúng và cách sửa, không trách người dùng. Tránh dịch sát tiếng Anh,
+câu quảng cáo và lời thân mật gượng ép; giữ nguyên thuật ngữ thuế, mức độ chắc
+chắn và các cảnh báo cần thiết.
 
 | Vai trò | Cách trình bày trên mẫu |
 |---|---|

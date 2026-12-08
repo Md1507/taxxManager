@@ -31,11 +31,12 @@
 <div id="du-lieu" class="page-heading"><h2>Nhập lương theo giai đoạn</h2></div>
 <noscript><p>Để nhập khi tắt JavaScript, dùng số không phân nhóm như 123456789,50.</p></noscript>
 <fieldset class="form-region"><legend class="visually-hidden">Dữ liệu dự báo</legend><fieldset><legend class="visually-hidden">Giai đoạn lương</legend>
-<div class="form-grid salary-period-grid"><div><label asp-for="FromMonth">Từ tháng</label><input asp-for="FromMonth" type="number" min="1" max="12" /><span class="error" asp-validation-for="FromMonth"></span></div><div><label asp-for="ToMonth">Đến tháng</label><input asp-for="ToMonth" type="number" min="1" max="12" /><span class="error" asp-validation-for="ToMonth"></span></div><div><label asp-for="Gross">Lương gross mỗi tháng (đồng)</label><input asp-for="Gross" type="text" inputmode="decimal" aria-describedby="salary-terms" /><span class="error" asp-validation-for="Gross"></span></div></div>
+<div class="salary-period-intro"><div class="salary-period-fields"><div class="form-grid salary-period-grid"><div><label asp-for="FromMonth">Từ tháng</label><input asp-for="FromMonth" type="number" min="1" max="12" /><span class="error" asp-validation-for="FromMonth"></span></div><div><label asp-for="ToMonth">Đến tháng</label><input asp-for="ToMonth" type="number" min="1" max="12" /><span class="error" asp-validation-for="ToMonth"></span></div><div><label asp-for="Gross">Lương gross mỗi tháng (đồng)</label><input asp-for="Gross" type="text" inputmode="decimal" aria-describedby="salary-terms" /><span class="error" asp-validation-for="Gross"></span></div></div>
 
 
-<partial name="Shared/_SalaryTerms" />
-<label asp-for="Status">Trạng thái</label><select asp-for="Status"><option value="Planned">Dự kiến</option><option value="Actual">Thực tế</option><option value="Assumed">Giả định</option></select><details open="@(ViewData.ModelState["Note"]?.Errors.Count > 0 ? "open" : null)"><summary>Thông tin lương giai đoạn</summary>
+<label asp-for="Status">Trạng thái</label><select asp-for="Status"><option value="Planned">Dự kiến</option><option value="Actual">Thực tế</option><option value="Assumed">Giả định</option></select></div>
+<partial name="Shared/_SalaryTerms" /></div>
+<details open="@(ViewData.ModelState["Note"]?.Errors.Count > 0 ? "open" : null)"><summary>Thông tin lương giai đoạn</summary>
 <label asp-for="Source">Nguồn</label><input asp-for="Source" />
 <label asp-for="Note">Ghi chú hoặc lý do giả định</label><input asp-for="Note" /><span class="error" asp-validation-for="Note"></span></details></fieldset>
 @for (var i = 0; i < Model.Periods.Count; i++) {

@@ -3,6 +3,7 @@
 @{
     ViewData["Title"] = "Hồ sơ thuế";
 }
+<div class="profiles-page">
 @if (Model.Renaming && !Model.RenameInline) {
 <div class="page-heading"><h1>Đổi tên hồ sơ</h1></div>
 <partial name="Shared/_Errors" />
@@ -46,3 +47,4 @@
 }
 }
 }
+</div>

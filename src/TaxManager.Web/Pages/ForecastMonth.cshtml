@@ -9,6 +9,7 @@
     ViewData["Context"] = Model.Month is { } saved ? $"Hồ sơ năm {saved.Year} / bản {saved.Revision}" : "Chi tiết tháng";
     string Amount(decimal value) => ForecastModel.FormatAmount(value);
 }
+<div class="month-detail-page">
 @if (Model.Error is { } error) {
 <h1>Chi tiết tháng</h1><div class="error-summary" role="alert" tabindex="-1"><h2>Chưa mở được tháng</h2><p>@error</p></div>
 <p><a asp-page="@(Model.ProfileId == Guid.Empty ? "/ForecastProfiles" : "/Forecast")" asp-route-id="@(Model.ProfileId == Guid.Empty ? null : (Guid?)Model.ProfileId)">@(Model.ProfileId == Guid.Empty ? "Trở lại danh sách hồ sơ" : "Mở lại hồ sơ")</a></p>
@@ -72,7 +73,7 @@ else { <p>Chưa nhập khấu trừ tháng này nên chưa có chênh lệch. Th
 <tr><th scope="row">Trên @Amount(portion.LowerBound) đến @(portion.UpperBound is { } upper ? Amount(upper) + " đ" : "không giới hạn")</th><td class="money">@Amount(portion.Rate * 100)%</td><td class="money">@Amount(portion.TaxableAmount) đ</td><td class="money">@Amount(portion.Tax) đ</td></tr>
 }
 </tbody></table></div>
-<p>Thuế năm được tính riêng từ tổng thu nhập và giảm trừ cả năm; không cộng thuế 12 tháng để thay nghĩa vụ năm.</p>
+<p>Thuế năm được tính riêng từ tổng thu nhập và các khoản giảm trừ của cả năm. Không cộng thuế của 12 tháng để thay cho nghĩa vụ thuế năm.</p>
 </section>
 <section aria-labelledby="month-rules-heading"><h2 id="month-rules-heading">Căn cứ áp dụng</h2>
 <p>Luật @month.Registration!.RuleSet.Id, phiên bản @month.Registration.RuleSet.Version. Kỳ áp dụng @month.Registration.PeriodFrom.ToString("dd/MM/yyyy") – @month.Registration.PeriodTo.ToString("dd/MM/yyyy").</p>
@@ -98,3 +99,4 @@ sourceBases.Add(month.Registration.RuleSet.CashBonusRules!.TimingBasis);
 </section>
 }
 }
+</div>

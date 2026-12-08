@@ -16,9 +16,12 @@ Phương pháp: Hallmark app; Impeccable Operate, critique tuần tự cùng rev
 ## Critique trước detector
 
 Hành động chính: <...>. Điểm tốt giữ lại: <...>.
+Hướng đề xuất: <mỗi vùng giúp làm gì; ví dụ nên dùng và cần tránh, cùng lý do>.
+So sánh trước và sau: <việc đã kiểm, chẳng hạn nhập số hoặc chọn lần tính; bằng chứng hoặc phần chưa kiểm>.
 Trở ngại lớn nhất và người dùng bị ảnh hưởng: <...>.
 Phân cấp/mật độ/copy/affordance: <quan sát cụ thể>.
 Recipe text: <kết quả, thông tin quyết định, metadata, trạng thái, chi tiết, giải thích>.
+Văn phong: <ví dụ trước và sau; câu chữ rõ việc, lỗi có cách sửa và giữ đúng nghĩa>.
 Dòng rút/gộp/chuyển vị trí: <trước → sau; thông tin được giữ và nơi tìm lại>.
 Danh sách/link/metadata: <trường giúp chọn lần tính; cách phân biệt hành động; metadata kỹ thuật và nơi tra lại>.
 10 nhóm heuristic: <đã rà; nhóm không áp dụng và lý do>.

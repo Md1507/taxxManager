@@ -14,6 +14,10 @@ Tài liệu này tổng hợp lựa chọn và yêu cầu UI để dùng khi thi
 
 ## Tương tác, chữ và trạng thái
 
+- Viết tiếng Việt tự nhiên, dùng từ quen thuộc và nối các ý rõ ràng. Nhãn, nút
+  nói ngắn gọn đúng việc; thông báo lỗi nêu vấn đề và cách sửa mà không trách
+  người dùng. Giữ thuật ngữ thuế, mức độ chắc chắn và cảnh báo; không thêm lời
+  quảng cáo hay xưng hô chỉ để tạo cảm giác thân mật.
 - Căn đều hai lề các đoạn văn, note và lời giải thích trên toàn giao diện; không áp dụng cho input, nút, nhãn, tiêu đề hoặc giá trị bảng. Kiểm cách ngắt dòng ở mobile.
 - Nút phụ đang bật dùng nền xanh nhạt, viền xanh và chữ đủ tương phản khi hover, có focus-visible rõ. Nút disabled không đổi kiểu khi hover, còn primary giữ nền xanh đặc.
 - Viết note và lời giải thích bằng câu đầy đủ, tự nhiên, thuật ngữ rõ và hướng dẫn cụ thể. Hạn chế dấu chấm phẩy, tách câu ngắn và dùng nhãn–giá trị cho metadata thay chuỗi câu nối.
@@ -67,6 +71,16 @@ Tài liệu này tổng hợp lựa chọn và yêu cầu UI để dùng khi thi
 - Giữ thông tin và luồng Google, passkey, TOTP, khôi phục và các tính năng tài khoản đúng phạm vi hiện có; thay UI không tự đổi hành vi Auth, cảnh báo hoặc quyền dữ liệu.
 
 ## Cách làm và kiểm tra
+
+Với mẫu đợt 0, trước khi đổi hình thức hãy đề xuất thứ tự thông tin theo việc
+người dùng đang làm: nhập và đối chiếu tháng, nhận biết khoản thiếu, rồi chọn hoặc
+đọc lần tính. Ví dụ, đưa “Khấu trừ tháng 12: Chưa nhập” gần độ phủ khấu trừ;
+không thay bằng nhãn “Hoàn tất” hay giấu vào thông tin kỹ thuật. So sánh mẫu trước và sau
+bằng cùng dữ liệu và thao tác; giữ các điều khiển quen thuộc khi chúng giúp hoàn thành
+việc. Đánh giá tính đặc thù qua thông tin được ưu tiên, không ép đổi phông chữ, màu,
+thêm trang trí hoặc cấu trúc lạ. Nghiên cứu và đề xuất cụ thể xem
+`docs/reviews/2026-12-08-ui-anti-slop-research.md`; đó là phương án chờ người dùng
+xem, chưa phải xác nhận giao diện đã được duyệt hay triển khai.
 
 Chủ động rà hướng dẫn trên toàn luồng sau mỗi thay đổi UI, không chờ người dùng tìm từng câu thừa. Trước khi giữ một note, xác định quyết định hoặc lỗi cụ thể mà nó giúp tránh. Nếu nhãn, ví dụ trong ô, nút hoặc trạng thái đã truyền đạt đủ, bỏ note. Nếu nội dung chỉ cần khi có lỗi hoặc thiếu dữ liệu, hiện đúng lúc đó. Chỉ giải thích một quy ước ở một chỗ gần trường liên quan. Không dùng icon hoặc disclosure để che câu chữ không cần thiết. Giữ cảnh báo nguồn chưa xác minh, giới hạn kết quả, hành vi xóa/khôi phục, quyền dữ liệu và cách tránh mất quyền truy cập. Nội dung metadata và căn cứ pháp lý là dữ liệu cần tra cứu, không phải note để xóa cho gọn.
 

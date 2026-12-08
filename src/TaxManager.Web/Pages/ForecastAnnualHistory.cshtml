@@ -6,7 +6,7 @@
 }
 <div class="annual-history">
 <h1>Lịch sử tính thuế năm</h1>
-<p>Demo dữ liệu giả. Mỗi kết quả giữ bản dữ liệu và căn cứ tại lần tính. Xóa hồ sơ hiện hành vẫn giữ các kết quả này.</p>
+<p>Đây là dữ liệu giả dùng cho bản demo. Mỗi kết quả lưu lại dữ liệu và căn cứ tại thời điểm tính. Các kết quả này vẫn được giữ khi xóa hồ sơ hiện hành.</p>
 <div class="annual-history-actions">@if (Model.ProfileExists) { <a class="button" asp-page="/Forecast" asp-route-id="@Model.Id">Mở hồ sơ</a> } else { <span>Hồ sơ hiện hành đã xóa; bản tính vẫn được giữ.</span> } <a class="button" asp-page="/ForecastProfiles">Danh sách hồ sơ</a></div>
 @if (Model.History.Count == 0) { <p>Chưa có kết quả năm được lưu cho hồ sơ này.</p> }
 @if (Model.History.Count > 0) {
