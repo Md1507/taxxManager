@@ -126,8 +126,9 @@ th{font-weight:var(--font-semibold)}
 thead th{position:sticky;top:0;z-index:var(--layer-sticky);background:var(--surface)}
 td.money,th.money{text-align:right}
 .forecast-preview{min-width:var(--breakpoint-tablet)}
-.forecast-preview tbody th{position:sticky;left:0;z-index:var(--layer-sticky);background:var(--surface);white-space:nowrap}
-.forecast-preview thead th:first-child{left:0;z-index:var(--layer-intersection)}
+.forecast-preview tbody th{white-space:nowrap}
+.forecast-preview:not(.tax-brackets) tbody th{position:sticky;left:0;z-index:var(--layer-sticky);background:var(--surface)}
+.forecast-preview:not(.tax-brackets) thead th:first-child{left:0;z-index:var(--layer-intersection)}
 td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:auto}
 .forecast-preview td[data-label=Lương]{white-space:nowrap;text-align:right}
 .monthly-preview .table-scroll{max-height:none;border:0;border-radius:var(--radius-region)}
