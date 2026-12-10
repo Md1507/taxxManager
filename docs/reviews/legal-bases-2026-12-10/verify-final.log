@@ -1,0 +1,29 @@
+Đã kích hoạt SDK tại D:\Project\taxxManager\.dotnet cho phiên này.
+Tool 'dotnet-ef' (version '10.0.15') was restored. Available commands: dotnet-ef
+
+Restore was successful.
+  TaxManager.Core -> D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll
+  TaxManager.Core.Tests -> D:\Project\taxxManager\tests\TaxManager.Core.Tests\bin\Debug\net10.0\TaxManager.Core.Tests.dll
+  TaxManager.Data -> D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll
+  TaxManager.Data.Tests -> D:\Project\taxxManager\tests\TaxManager.Data.Tests\bin\Debug\net10.0\TaxManager.Data.Tests.dll
+  TaxManager.Web -> D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Web.dll
+  TaxManager.Web.Tests -> D:\Project\taxxManager\tests\TaxManager.Web.Tests\bin\Debug\net10.0\TaxManager.Web.Tests.dll
+
+Build succeeded.
+    0 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:14.87
+Test run for D:\Project\taxxManager\tests\TaxManager.Core.Tests\bin\Debug\net10.0\TaxManager.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   209, Skipped:     0, Total:   209, Duration: 712 ms - TaxManager.Core.Tests.dll (net10.0)
+Test run for D:\Project\taxxManager\tests\TaxManager.Data.Tests\bin\Debug\net10.0\TaxManager.Data.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   340, Skipped:     0, Total:   340, Duration: 1 m 10 s - TaxManager.Data.Tests.dll (net10.0)
+Test run for D:\Project\taxxManager\tests\TaxManager.Web.Tests\bin\Debug\net10.0\TaxManager.Web.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   354, Skipped:     0, Total:   354, Duration: 8 m 12 s - TaxManager.Web.Tests.dll (net10.0)
+No changes have been made to the model since the last migration.

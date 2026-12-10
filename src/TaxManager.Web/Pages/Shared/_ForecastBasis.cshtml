@@ -1,5 +1,15 @@
 @model TaxManager.Core.LegalBasis
+@using TaxManager.Core
+@using TaxManager.Web.LegalCitations
 <div class="legal-basis">
-<p>Trạng thái: @Model.Status. @Model.Summary</p>
-<p>Văn bản @Model.DocumentNumber; điều @Model.Article, khoản @Model.Clause, điểm @Model.Point. Kỳ @Model.Period; mã @Model.Id, phiên bản @Model.Version.</p>
+<p>@BasisView.SourceTitle(Model)</p>
+<dl class="annual-meta">
+@if (!string.IsNullOrWhiteSpace(Model.Article)) { <dt>Điều</dt><dd>@Model.Article</dd> }
+@if (!string.IsNullOrWhiteSpace(Model.Clause)) { <dt>Khoản</dt><dd>@Model.Clause</dd> }
+@if (!string.IsNullOrWhiteSpace(Model.Point)) { <dt>Điểm</dt><dd>@Model.Point</dd> }
+<dt>Xác minh nguồn</dt><dd>@(Model.Status switch { VerificationStatus.Verified => "Đã xác minh", VerificationStatus.Unverified => "Chưa xác minh", _ => "Thiếu căn cứ văn bản" })</dd>
+@if (Model.VerifiedOn is { } date) { <dt>Ngày xác minh</dt><dd>@date.ToString("dd/MM/yyyy")</dd> }
+</dl>
+@if (!string.IsNullOrWhiteSpace(Model.Summary)) { <p>@Model.Summary</p> }
+@if (BasisView.SafeSourceUrl(Model) is null) { <p>Chưa có liên kết toàn văn để đối chiếu nguồn này.</p> }
 </div>

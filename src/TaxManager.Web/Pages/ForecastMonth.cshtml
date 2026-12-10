@@ -76,24 +76,41 @@ else { <p>Chưa nhập khấu trừ tháng này nên chưa có chênh lệch. Th
 <p>Thuế năm được tính riêng từ tổng thu nhập và các khoản giảm trừ của cả năm. Không cộng thuế của 12 tháng để thay cho nghĩa vụ thuế năm.</p>
 </section>
 <section aria-labelledby="month-rules-heading"><h2 id="month-rules-heading">Căn cứ áp dụng</h2>
-<p>Luật @month.Registration!.RuleSet.Id, phiên bản @month.Registration.RuleSet.Version. Kỳ áp dụng @month.Registration.PeriodFrom.ToString("dd/MM/yyyy") – @month.Registration.PeriodTo.ToString("dd/MM/yyyy").</p>
-<p>Bộ quy tắc tham khảo; trạng thái nguồn độc lập với trạng thái thực tế/dự kiến/giả định của đầu vào.</p>
+<p>Bộ quy tắc tham khảo cho tiền lương tháng @month.Input.Month/@month.Year. Kỳ áp dụng trong ứng dụng: @month.Registration!.PeriodFrom.ToString("dd/MM/yyyy") – @month.Registration.PeriodTo.ToString("dd/MM/yyyy").</p>
 @if (new[] { result.PersonalDeduction.Basis, result.DependentDeduction.Basis, result.TaxableIncome.Basis, result.Pit.TotalTax.Basis }.Any(b => b.Status.ToString() == "Unverified") || (month.Bonuses.Count > 0 && (month.Registration.RuleSet.CashBonusRules!.TaxableBasis.Status.ToString() == "Unverified" || month.Registration.RuleSet.CashBonusRules.TimingBasis.Status.ToString() == "Unverified"))) {
-<p class="notice">Có nguồn tham khảo chưa được xác minh (Unverified).</p>
+<p class="notice">Nguồn chưa được xác minh (Unverified): chưa hoàn tất đối chiếu nội dung, hiệu lực và quy định chuyển tiếp cho kỳ đang tính. Kết quả chỉ dùng tham khảo; trạng thái thực tế/dự kiến/giả định của số liệu không xác nhận căn cứ pháp lý.</p>
 }
-<details><summary>Văn bản và trạng thái xác minh</summary>
 @{ var sourceBases = new List<LegalBasis> { result.PersonalDeduction.Basis, result.DependentDeduction.Basis, result.TaxableIncome.Basis, result.Pit.TotalTax.Basis }; }
-@foreach (var basis in new (string Label, LegalBasis Value)[] { ("Giảm trừ bản thân", result.PersonalDeduction.Basis), ("Giảm trừ người phụ thuộc", result.DependentDeduction.Basis), ("Thu nhập tính thuế", result.TaxableIncome.Basis), ("Biểu thuế tháng", result.Pit.TotalTax.Basis) }) {
-<h3>@basis.Label</h3><partial name="Shared/_ForecastBasis" model="basis.Value" />
-}
+<h3>Giảm trừ bản thân</h3>
+<p>Bộ quy tắc đang dùng mức @Amount(month.Registration.RuleSet.PersonalDeduction) đ/tháng, trừ khỏi thu nhập trước khi tính thuế. Tháng này đã trừ @Amount(result.PersonalDeduction.Value) đ.</p>
+<partial name="Shared/_ForecastBasis" model="result.PersonalDeduction.Basis" />
+<h3>Giảm trừ người phụ thuộc</h3>
+<p>Mỗi người phụ thuộc được tính @Amount(month.Registration.RuleSet.DependentDeduction) đ/tháng theo bộ quy tắc. Với @month.Input.Dependents!.Value người đã nhập, tháng này đã trừ @Amount(result.DependentDeduction.Value) đ. Số tự nhập chưa xác nhận đủ điều kiện hưởng giảm trừ.</p>
+<partial name="Shared/_ForecastBasis" model="result.DependentDeduction.Basis" />
+<h3>Thu nhập tính thuế</h3>
+<p>Trong phạm vi hồ sơ này: gross cộng thưởng chưa gồm trong gross, trừ bảo hiểm bắt buộc nhập tay và hai khoản giảm trừ gia cảnh ở trên. Nếu kết quả âm, lấy 0. Tháng này còn @Amount(result.TaxableIncome.Value) đ để tính thuế.</p>
+<partial name="Shared/_ForecastBasis" model="result.TaxableIncome.Basis" />
+<h3>Biểu thuế tháng</h3>
+<p>Chia thu nhập tính thuế vào từng bậc trong bảng “Từng bậc thuế tháng” ở trên, nhân phần nằm trong mỗi bậc với thuế suất của bậc đó rồi cộng lại. Thuế suất cao hơn chỉ áp dụng cho phần thu nhập vượt ngưỡng.</p>
+<partial name="Shared/_ForecastBasis" model="result.Pit.TotalTax.Basis" />
 @if (month.Bonuses.Count > 0) {
 sourceBases.Add(month.Registration.RuleSet.CashBonusRules!.TaxableBasis);
 sourceBases.Add(month.Registration.RuleSet.CashBonusRules!.TimingBasis);
 <h3>Thưởng chịu thuế và thời điểm ghi nhận</h3>
+<p>Hồ sơ này tính thưởng tiền chịu thuế từ cùng nơi trả lương vào tháng nhận hoặc chi trả đã nhập. Thưởng đã gồm trong gross không được cộng lần nữa.</p>
 <partial name="Shared/_ForecastBasis" model="month.Registration.RuleSet.CashBonusRules!.TaxableBasis" />
 <partial name="Shared/_ForecastBasis" model="month.Registration.RuleSet.CashBonusRules!.TimingBasis" />
 }
 <partial name="Shared/_LegalSources" model="sourceBases" />
+<details><summary>Thông tin bộ quy tắc dùng để tra cứu</summary>
+<dl class="annual-meta"><dt>Mã bộ quy tắc</dt><dd>@month.Registration.RuleSet.Id</dd><dt>Phiên bản</dt><dd>@month.Registration.RuleSet.Version</dd></dl>
+@foreach (var basis in sourceBases.Distinct()) {
+<dl class="annual-meta">
+@if (!string.IsNullOrWhiteSpace(basis.Id)) { <dt>Mã căn cứ</dt><dd>@basis.Id</dd> }
+@if (!string.IsNullOrWhiteSpace(basis.Version)) { <dt>Phiên bản căn cứ</dt><dd>@basis.Version</dd> }
+@if (!string.IsNullOrWhiteSpace(basis.Period)) { <dt>Kỳ tham chiếu</dt><dd>@basis.Period</dd> }
+</dl>
+}
 </details>
 <p>Phạm vi: cá nhân cư trú, một nơi trả lương, thưởng tiền chịu thuế và bảo hiểm nhập tay. Chưa hỗ trợ khoản miễn thuế hoặc thu nhập từ nơi trả khác trong hồ sơ này.</p>
 </section>

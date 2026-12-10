@@ -8,9 +8,8 @@
 @if (sources.Length > 0) {
 <div class="legal-sources"><p>Văn bản nguồn</p><ul>
 @foreach (var source in sources) {
-    var documents = string.Join(", ", source.Select(item => item.Basis.DocumentNumber)
-        .Where(number => !string.IsNullOrWhiteSpace(number)).Distinct());
-    <li><a href="@source.Key" rel="noopener noreferrer">@(documents.Length > 0 ? "Văn bản " + documents : "Nguồn tại " + source.First().Url!.Host)</a></li>
+    var title = string.Join(", ", source.Select(item => BasisView.SourceTitle(item.Basis)).Distinct());
+    <li><a href="@source.Key" rel="noopener noreferrer">@(title == "Chưa ghi tên văn bản" ? "Nguồn tại " + source.First().Url!.Host : title)</a></li>
 }
 </ul></div>
 }
