@@ -548,14 +548,14 @@ skills:
       .claude/skills/writing-for-agents/agents/openai.yaml: eacb24b2a618cfb8
 agents:
   bint-implementer:
-    sha256: 1e85163fb5019b9a
+    sha256: 20053f6ae22231e7
     published:
       - .claude/agents/bint-implementer.md
   bint-planner:
-    sha256: ed3325b0af130622
+    sha256: 28e51fea53b6b576
     published:
       - .claude/agents/bint-planner.md
   bint-reviewer:
-    sha256: 6bf68ccd888ef75e
+    sha256: 443f05716054aaee
     published:
       - .claude/agents/bint-reviewer.md

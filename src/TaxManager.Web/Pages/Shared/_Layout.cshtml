@@ -25,6 +25,8 @@
         <p class="sidebar-caption">Thuế thu nhập cá nhân</p>
         <nav id="primary-navigation" aria-label="Điều hướng chính">
             <a asp-page="/ForecastProfiles" aria-current="@(page == "/ForecastProfiles" ? "page" : null)"><partial name="Shared/_Icon" model='@("profiles")' />Hồ sơ thuế</a>
+            <div class="navigation-group" role="group" aria-labelledby="profile-navigation-label">
+            <p id="profile-navigation-label" class="navigation-group-label">@(profile is null ? "Dữ liệu hồ sơ" : "Hồ sơ đang xem")</p>
             <a href="@(forecast + "#du-lieu")" data-section-link aria-current="@(page == "/Forecast" ? "location" : page == "/ForecastMonth" ? "page" : null)"><partial name="Shared/_Icon" model='@("calendar")' />Dữ liệu 12 tháng</a>
             <a href="@(forecast + "#nguoi-phu-thuoc")" data-section-link><partial name="Shared/_Icon" model='@("people")' />Người phụ thuộc</a>
             <a href="@(forecast + "#tong-quan")" data-section-link aria-current="@(page == "/ForecastScenarios" ? "page" : null)"><partial name="Shared/_Icon" model='@("annual")' />Tổng quan năm</a>
@@ -33,8 +35,12 @@
                 <a asp-page="/ForecastReport" asp-route-id="@profile" aria-current="@(page == "/ForecastReport" ? "page" : null)"><partial name="Shared/_Icon" model='@("report")' />Báo cáo và checklist</a>
                 <a asp-page="/ForecastReconciliation" asp-route-id="@profile" aria-current="@(page == "/ForecastReconciliation" ? "page" : null)"><partial name="Shared/_Icon" model='@("compare")' />Đối chiếu nguồn</a>
             }
+            </div>
+            <div class="navigation-group" role="group" aria-labelledby="tools-navigation-label">
+            <p id="tools-navigation-label" class="navigation-group-label">Công cụ</p>
             <a href="/" aria-current="@(page == "/Index" ? "page" : null)"><partial name="Shared/_Icon" model='@("calculator")' />Công cụ tính tháng</a>
             <a asp-page="/Backup" aria-current="@(page is "/Backup" or "/Restore" or "/RestorePreview" ? "page" : null)"><partial name="Shared/_Icon" model='@("backup")' />Sao lưu và khôi phục</a>
+            </div>
         </nav>
     </aside>
     <div class="workspace">

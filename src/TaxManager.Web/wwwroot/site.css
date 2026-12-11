@@ -33,6 +33,8 @@ small,.hint,.muted{color:var(--text-muted);font-size:var(--font-sm)}
 :where(body:has(.profiles-page),body:has(#forecast-form),body:has(.month-detail-page),body:has(.annual-history)) .sidebar :focus-visible{outline-color:var(--on-brand)}
 .navigation-toggle{border:0;background:transparent;padding:var(--space-2) var(--space-3)}
 nav{display:grid;gap:var(--space-2)}
+.navigation-group{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
+.navigation-group-label{margin:0;padding:0 var(--space-3);font-size:var(--font-sm);font-weight:var(--font-semibold);color:inherit}
 nav a{display:flex;align-items:center;gap:var(--space-3);min-height:var(--target-touch);border-left:var(--nav-selected-border-width) solid transparent;padding:var(--space-2) var(--space-3);color:var(--text);text-decoration:none;border-radius:var(--radius-control)}
 .ui-icon{width:var(--icon-size);height:var(--icon-size);flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 nav a:hover{background:var(--navigation-hover-bg);color:var(--text)}
@@ -246,7 +248,7 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 @media(max-width:64rem){.sidebar[data-navigation-ready]{overflow:visible}.sidebar[data-navigation-ready] nav{position:absolute;top:100%;left:0;right:0;max-height:calc(100dvh - var(--navigation-offset,var(--scroll-offset)));overflow-y:auto;margin:0;padding:var(--space-3) var(--gutter-tablet);background:inherit}}
 @media(max-width:48rem){main{padding:var(--space-6) var(--gutter-mobile)}.sidebar,.topbar,footer{padding-inline:var(--gutter-mobile)}.form-grid{grid-template-columns:1fr}fieldset{padding:var(--space-4)}.form-region{padding:var(--space-0)}.annual-totals{grid-template-columns:1fr}.annual-totals dt{padding-bottom:var(--space-0)}.annual-totals dd{text-align:left}.annual-summary{padding:var(--space-4)}.annual-summary .annual-amount{font-size:var(--font-xl);overflow-wrap:anywhere}.basis p{min-width:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition-duration:var(--motion-none)}}
-@media(max-width:64rem){.salary-period-intro{grid-template-columns:minmax(0,1fr)}.salary-terms{border-left:0;border-top:var(--border-width) solid var(--divider);padding:var(--space-4) 0 0}}
+@media(max-width:70rem){.salary-period-intro{grid-template-columns:minmax(0,1fr)}.salary-terms{border-left:0;border-top:var(--border-width) solid var(--divider);padding:var(--space-4) 0 0}}
 @media(max-width:48rem){.profiles-page h1,.forecast-heading h1,.month-detail-page h1,.annual-history>h1{font-size:var(--font-xl)}.form-grid.salary-period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.salary-period-grid>div:last-child{grid-column:1/-1}.input-panel{padding:var(--space-4)}.profile-rows{padding-inline:var(--space-4)}.month-detail-page>section{padding:var(--space-4)}.form-actions{padding:var(--space-3)}.form-actions>.hint{display:none}.form-actions .actions{gap:var(--space-3);justify-content:flex-end}.form-actions .actions>a{flex-basis:100%;text-align:right}}
 .input-panel>.choice-field{padding:0;margin-block:var(--space-4);background:transparent}
 .choice-field legend{float:none;width:auto;margin-bottom:var(--space-2)}
