@@ -1,7 +1,7 @@
 # Do Bint quản lý: phiên bản skill gốc đang dùng (mục 6.6). Không sửa tay;
 # tuỳ biến theo dự án đặt trong .bint/skills/overlays/ (lớp phủ) hoặc .bint/skills/<tên>/ (skill tuỳ biến)
 # rồi chạy `bint sync`.
-bint_version: 1.2.4-dev
+bint_version: 1.2.6-dev
 bint_revision: 3a08a504ef77eb517fdec944d53d716d6292157d
 bint_revision_time: "2026-12-08T09:50:23Z"
 skills:

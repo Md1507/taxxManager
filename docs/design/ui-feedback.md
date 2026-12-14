@@ -99,3 +99,8 @@ QA bằng ảnh và thao tác trên app thật tại 320, 390, 1440 px, zoom tr�
 - [ ] Giữ dữ liệu, luồng tài khoản, quyền và nội dung pháp lý; không loại cảnh báo để giảm chữ.
 - [ ] Soát câu chữ Forecast và trạng thái lưu; không mô tả yêu cầu hồ sơ đang triển khai như đã nghiệm thu.
 - [ ] Kiểm app thật ở các viewport, zoom và bàn phím nêu trên; ghi bằng chứng và giới hạn, không gọi test HTTP là visual pass.
+
+
+### Căn cột bảng tháng — 14/12/2026
+
+Số tiền cùng cột cần thẳng mép phải ở cả Thực tế, Dự kiến và Giả định; trạng thái ngoại lệ có vùng riêng, cùng baseline và nhẹ hơn số. Mobile giữ thẻ hai cột và hành động “Xem chi tiết”/“Sửa” theo bố cục đã duyệt. Phải kiểm trên build mới với cùng số tiền ở ba trạng thái; thay đổi mã chưa thay thế ảnh và phép đo trên trình duyệt.

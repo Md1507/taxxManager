@@ -159,10 +159,11 @@ public sealed class ForecastHttpTests
         Assert.Contains("30.000.000 đ", html);
         Assert.Contains("Bảo hiểm tháng 1: 0 đ", html);
         Assert.Contains("Bảo hiểm tháng 2: Chưa nhập", html);
-        Assert.Contains("data-label=\"Lương\">Chưa nhập", html);
         var dom = Dom(html);
         Assert.Contains("30.000.000 đ", Row(dom, 1).QuerySelector("td[data-label='Lương']")!.TextContent);
-        Assert.Equal("Chưa nhập", Row(dom, 2).QuerySelector("td[data-label='Lương']")!.TextContent.Trim());
+        var missingSalary = Row(dom, 2).QuerySelector("td[data-label='Lương']")!;
+        Assert.Equal("Chưa nhập", missingSalary.QuerySelector(".forecast-value")!.TextContent.Trim());
+        Assert.Equal("Chưa nhập", missingSalary.TextContent.Trim());
     }
     [Fact]
     public async Task Default_submit_previews_without_removing_a_period()
