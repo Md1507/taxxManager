@@ -6,7 +6,7 @@ Tài liệu này tổng hợp lựa chọn và yêu cầu UI để dùng khi thi
 
 ## Nền tảng và bố cục
 
-- Giữ palette xanh, Inter và 12 giá trị màu đã chốt. Dùng nền trắng trên nền trang xám pha xanh, giới hạn chiều rộng nội dung để dễ đọc. Dark mode phải dựa trên ảnh tham khảo và hệ thống đã chọn; không tự đổi theme tùy ý.
+- Quyết định ngày 15/12/2026: dùng mẫu Forecast của phiếu 8BMV78 để chốt hướng theme toàn app, rồi áp dụng qua Đ1–Đ4. Giữ Inter và xanh rừng làm điểm nhấn; cho phép điều chỉnh token màu theo vai trò, nền trung tính và chữ chính/phụ để tránh phủ xanh mọi vùng. Không còn ràng buộc giữ đúng 12 giá trị màu. Chi tiết hướng thiết kế và bộ kiểm gọn trong [quyết định theme toàn app](../reviews/2026-12-15-theme-direction.md). Hướng đã chốt, mẫu mới vẫn cần người dùng xem; dark mode chưa có yêu cầu mới.
 - Giảm đường phân cách, viền, fieldset và panel lồng **về mặt thị giác** khi không cần; dùng khoảng cách và thứ bậc chữ để nhóm. Giữ nhóm ngữ nghĩa và vùng độc lập khi có vai trò thực sự.
 - Mỗi màn có một hành động chính rõ ràng; hành động phụ có thứ bậc thấp hơn. Tách danh sách và editor để mỗi màn tập trung vào một công việc. Breadcrumb không lặp H1; dữ liệu mẫu thuộc Demo local, không trình bày như dữ liệu thật.
 - Sidebar sticky; anchor và thứ tự mục khớp thứ tự nội dung, mục active theo vị trí cuộn. Các section thuộc cùng mục nằm liền nhau. Điều hướng trong editor phải giữ thay đổi chưa lưu; sidebar, menu và hành động không che input hoặc focus.

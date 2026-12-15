@@ -8,7 +8,7 @@
     var unsaved = posted && !Model.SavedInputConfirmed;
 }
 <p><a asp-page="/ForecastProfiles">Trở lại hồ sơ</a></p>
-<div class="page-heading forecast-heading"><div><h1>Thu nhập và thuế@(string.IsNullOrEmpty(Model.SavedProfileLabel) ? "" : " — " + Model.SavedProfileLabel)</h1><p class="hint">Dành cho cá nhân cư trú có thu nhập từ một nơi trả lương.</p><p class="save-state" data-save-state role="status">@(unsaved ? "Có thay đổi chưa lưu" : Model.ProfileId is null ? "Hồ sơ mới · Chưa lưu" : $"Bản lưu {Model.Revision}")</p></div></div>
+<div class="page-heading forecast-heading"><div><h1>Thu nhập và thuế@(string.IsNullOrEmpty(Model.SavedProfileLabel) ? "" : " — " + Model.SavedProfileLabel)</h1><p class="hint">Dành cho cá nhân cư trú có thu nhập từ một nơi trả lương.</p><p class="save-state" data-save-state role="status">@(unsaved ? "Có thay đổi chưa lưu" : Model.ProfileId is null ? "Hồ sơ chưa lưu" : $"Bản lưu {Model.Revision}")</p></div></div>
 @if (Model.ProfileId is not null) {
 @* Keep Preview as the first associated submitter even when rename controls precede the form. *@
 <button type="submit" form="forecast-form" asp-page-handler="Preview" hidden tabindex="-1" aria-hidden="true">Xem trước 12 tháng</button>
@@ -141,7 +141,7 @@ else {
 }
 </section>
 <div class="form-actions" role="group" aria-label="Thao tác hồ sơ">
-<span class="hint">Xem trước không lưu thay đổi.</span>
+<small>Xem trước không lưu thay đổi.</small>
 <div class="actions"><button type="submit"><partial name="Shared/_Icon" model='@("preview")' />Xem trước 12 tháng</button><button class="primary" type="submit" asp-page-handler="Save"><partial name="Shared/_Icon" model='@("save")' />Lưu hồ sơ</button></div>
 </div>
 </form>

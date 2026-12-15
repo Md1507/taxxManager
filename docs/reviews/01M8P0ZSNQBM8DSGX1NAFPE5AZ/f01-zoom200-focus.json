@@ -1,0 +1,83 @@
+{
+  "metric": {
+    "url": "http://127.0.0.1:5097/Forecast",
+    "width": 518,
+    "height": 369,
+    "outerWidth": 1050,
+    "outerHeight": 832,
+    "dpr": 4,
+    "visualWidth": 511,
+    "visualHeight": 369.5,
+    "scale": 1,
+    "hasFocus": true
+  },
+  "log": [
+    {
+      "direction": "Tab",
+      "text": "Xem trước 12 tháng",
+      "tag": "BUTTON",
+      "hasFocus": true,
+      "trusted": true,
+      "visible": true,
+      "outline": "rgb(57, 91, 64) solid 2px",
+      "rect": {
+        "x": 134.03515625,
+        "y": 220.5,
+        "width": 204.19140625,
+        "height": 44,
+        "top": 220.5,
+        "right": 338.2265625,
+        "bottom": 264.5,
+        "left": 134.03515625
+      }
+    },
+    {
+      "direction": "Tab",
+      "text": "Lưu hồ sơ",
+      "tag": "BUTTON",
+      "hasFocus": true,
+      "trusted": true,
+      "visible": true,
+      "outline": "rgb(57, 91, 64) solid 2px",
+      "rect": {
+        "x": 350.2265625,
+        "y": 220.5,
+        "width": 132.7734375,
+        "height": 44,
+        "top": 220.5,
+        "right": 483,
+        "bottom": 264.5,
+        "left": 350.2265625
+      }
+    },
+    {
+      "direction": "Shift+Tab",
+      "text": "Xem trước 12 tháng",
+      "hasFocus": true,
+      "trusted": true,
+      "visible": true,
+      "outline": "rgb(57, 91, 64) solid 2px",
+      "rect": {
+        "x": 134.03515625,
+        "y": 220.5,
+        "width": 204.19140625,
+        "height": 44,
+        "top": 220.5,
+        "right": 338.2265625,
+        "bottom": 264.5,
+        "left": 134.03515625
+      },
+      "warning": {
+        "x": 28,
+        "y": 183.5,
+        "width": 196.17578125,
+        "height": 21,
+        "top": 183.5,
+        "right": 224.17578125,
+        "bottom": 204.5,
+        "left": 28
+      },
+      "scrollWidth": 511
+    }
+  ]
+}
