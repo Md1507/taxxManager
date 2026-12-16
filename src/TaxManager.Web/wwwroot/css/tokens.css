@@ -1,8 +1,15 @@
 :root {
   --brand: #395B40;
+  --forecast-forest: #2E5133;
   --brand-tint: #E7FFEC;
   --bg: #F3F6F3;
   --surface: #FFFFFF;
+  --table-header: var(--surface);
+  --table-header-text: var(--text-muted);
+  --table-separator: #E8EDF1;
+  --table-stripe: #FAFBFC;
+  --table-row-active: #F1F5F3;
+  --table-planned: #475569;
   --text: #1A1F1B;
   --text-muted: #526057;
   --border-strong: #76867B;

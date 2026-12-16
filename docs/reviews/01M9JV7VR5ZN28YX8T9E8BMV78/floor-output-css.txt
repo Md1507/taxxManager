@@ -1,0 +1,40 @@
+b-ui floor: quét 2 tệp
+  src/TaxManager.Web/wwwroot/site.css
+  src/TaxManager.Web/wwwroot/css/tokens.css
+
+== F1 số liệu/lời chứng cần nguồn (1)
+src/TaxManager.Web/wwwroot/site.css:257:.reconciliation-period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:var(--space-4);max-width:calc(var(--month-field-width) * 3 + var(--space-4) * 2)}
+
+== R0 màu literal (dự án có token thì dùng token) (3)
+src/TaxManager.Web/wwwroot/site.css:368:.google-signin{background:#fff;color:#1f1f1f;border-color:#747775;font-family:Arial,sans-serif;font-size:14px;font-weight:500;padding-left:12px;padding-right:12px;gap:10px}
+src/TaxManager.Web/wwwroot/site.css:369:.google-signin:hover{background:#f2f2f2}
+src/TaxManager.Web/wwwroot/site.css:443:.authenticator-qr { display: block; width: 240px; max-width: 100%; height: auto; margin: 1.25rem 0; background: #fff; }
+
+== R5 meta nối ' · ', mũi tên dính chữ (3)
+src/TaxManager.Web/wwwroot/site.css:1:/* Hallmark · checked: 2026-11-28 · genre: modern-minimal (inferred) · shape: app screen
+src/TaxManager.Web/wwwroot/site.css:2: * built: the project · redesign: polish · theme: project green (user named) · v2.0.0
+src/TaxManager.Web/wwwroot/site.css:3: * nav: sticky project sidebar · footer: reference-use notice · posture: restrained */
+
+== Tóm tắt (luật, số ứng viên, mô tả)
+F1	1	số liệu/lời chứng cần nguồn
+F2	0	bỏ outline không có focus-visible cùng dòng
+F3	0	div/span bấm được
+F4	0	img thiếu alt
+F4b	0	nút chỉ có icon (kiểm aria-label)
+F5	0	ô nhập (kiểm nhãn)
+F6	0	animation (kiểm nhánh reduced-motion)
+F11	0	tràn ngang ở màn nhỏ
+R0	3	màu literal (dự án có token thì dùng token)
+R1	0	gradient chuyển sắc / chữ gradient
+R2	0	glow, bóng màu, vệt mờ
+R3	0	nhãn chữ HOA giãn chữ
+R5	3	meta nối ' · ', mũi tên dính chữ
+R6	0	đánh số 01/02/03
+R9	0	chuyển động trang trí
+R10	0	giá trị lẻ ngoài thang
+R14	0	chữ quảng cáo / chấm than / lorem
+R15	0	placeholder thay nội dung thật
+R17	0	animate thuộc tính bố cục
+R18	0	emoji làm icon / trang trí
+
+Số ứng viên chưa phải số lỗi: xác nhận từng dòng theo floor.md. Luật chỉ đọc được (F9, F10, F12–F15, R4, R7, R8, R11–R13, R16) không quét: tự đọc phần đã sửa.

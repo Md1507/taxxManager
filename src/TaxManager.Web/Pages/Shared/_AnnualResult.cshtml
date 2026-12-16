@@ -18,7 +18,7 @@
 <p class="annual-amount">@Amount(result.Obligation) đ</p></div>
 <p class="annual-context">Kết quả tham khảo từ dữ liệu giả, được tính lúc @ForecastModel.LocalTime(Model.CreatedAtUtc) giờ Việt Nam từ bản dữ liệu @Model.InputRevision.</p>
 @if (bases.Any(b => b.Status.ToString() == "Unverified")) { <p class="notice">Có nguồn tham khảo chưa được xác minh (Unverified).</p> }
-<p class="annual-limits">Chỉ hỗ trợ lương và thưởng tiền chịu thuế tại một nơi trả, bảo hiểm nhập tay và giảm trừ người phụ thuộc theo tháng. Chưa hỗ trợ khoản miễn thuế, từ thiện, hưu trí tự nguyện hoặc thu nhập từ nơi trả khác trong hồ sơ này.</p></div>
+<p class="annual-limits">Chỉ hỗ trợ lương và thưởng tiền chịu thuế tại một nơi trả, bảo hiểm nhập tay và người phụ thuộc được giảm trừ theo tháng. Chưa hỗ trợ khoản miễn thuế, từ thiện, hưu trí tự nguyện hoặc thu nhập từ nơi trả khác trong hồ sơ này.</p></div>
 <div class="annual-difference">
 @if (result.Difference is { } difference)
 {
@@ -30,6 +30,15 @@ else
     <p>Chưa đủ khấu trừ cả năm để tính chênh lệch. Thiếu khấu trừ tháng @string.Join(", ", Model.Input.Months.Where(m => m.Withheld is null).Select(m => m.Month)). Nghĩa vụ năm vẫn tính được.</p>
 }
 </div>
+<section class="annual-withheld" aria-labelledby="annual-withheld-heading">
+<h3 id="annual-withheld-heading">Khấu trừ đã nhập</h3>
+<dl class="annual-totals">
+<dt>Đã khấu trừ thực tế</dt><dd>@Amount(result.ActualWithheld) đ</dd>
+<dt>Khấu trừ dự kiến/giả định đã nhập</dt><dd>@Amount(result.ForecastWithheld) đ</dd>
+<dt>Tổng khấu trừ đã nhập</dt><dd>@Amount(result.ActualWithheld + result.ForecastWithheld) đ</dd>
+</dl>
+</section>
+<div class="annual-coverage-grid">
 <div class="annual-coverage"><h3>Độ phủ nghĩa vụ</h3><p class="annual-explanation">Đủ dữ liệu thực tế cho nghĩa vụ: @result.ActualObligationMonths/12 tháng. Một tháng chỉ là thực tế khi gross, bảo hiểm, người phụ thuộc và mọi khoản thưởng của tháng đều là thực tế.</p>
 <div class="coverage" aria-label="Trạng thái đầu vào nghĩa vụ">
 @foreach (var state in Enum.GetValues<ForecastStatus>()) {
@@ -50,6 +59,7 @@ else
     <span><partial name="_ForecastStatus" model="state" /> @Model.Input.Months.Count(m => m.Withheld is not null && m.Withheld.Status == state)/12 tháng</span>
 }
 </div></div>
+</div>
 <h3>Thu nhập và giảm trừ</h3>
 <dl class="annual-totals">
 <dt>Tổng thu nhập chịu thuế (gross và thưởng tính thêm)</dt><dd>@Amount(result.GrossIncome) đ</dd>
@@ -59,12 +69,6 @@ else
 <dt>Giảm trừ bản thân cả năm</dt><dd>@Amount(result.PersonalDeduction) đ</dd>
 <dt>Giảm trừ người phụ thuộc</dt><dd>@Amount(result.DependentDeduction) đ</dd>
 <dt>Thu nhập tính thuế năm</dt><dd>@Amount(result.TaxableIncome) đ</dd>
-</dl>
-<h3>Khấu trừ đã nhập</h3>
-<dl class="annual-totals">
-<dt>Đã khấu trừ thực tế</dt><dd>@Amount(result.ActualWithheld) đ</dd>
-<dt>Khấu trừ dự kiến/giả định đã nhập</dt><dd>@Amount(result.ForecastWithheld) đ</dd>
-<dt>Tổng khấu trừ đã nhập</dt><dd>@Amount(result.ActualWithheld + result.ForecastWithheld) đ</dd>
 </dl>
 <details id="cach-tinh"><summary>Bước tính và biểu thuế lũy tiến năm</summary>
 <p>Thu nhập tính thuế = tổng thu nhập − bảo hiểm − giảm trừ bản thân − giảm trừ người phụ thuộc; chỉ lấy tối thiểu 0 sau khi tổng hợp cả năm. Không cộng số thuế của 12 tháng để thay thuế năm.</p>

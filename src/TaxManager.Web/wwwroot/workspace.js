@@ -118,9 +118,9 @@
             navigation.querySelectorAll('[aria-current]').forEach(link => link.removeAttribute('aria-current'));
             sectionLinks.find(link => link.hash === '#' + id)?.setAttribute('aria-current', 'location');
         };
-        const sections = [...document.querySelectorAll('main [id], main [data-navigation-section]')]
-            .filter(section => sectionLinks.some(link => link.hash === '#' + (section.dataset.navigationSection || section.id)));
         const syncSection = () => {
+            const sections = [...document.querySelectorAll('main [id], main [data-navigation-section]')]
+                .filter(section => sectionLinks.some(link => link.hash === '#' + (section.dataset.navigationSection || section.id)));
             if (!sections.length) return;
             const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
             // A section becomes current as its heading enters the upper third of the visible content.
@@ -338,5 +338,94 @@
             event.returnValue = '';
         }
     });
-    form.addEventListener('submit', () => { submitting = true; });
+    const previewButton = form.querySelector('[data-preview-submit]');
+    const previewLabel = form.querySelector('[data-preview-label]');
+    const previewStatus = form.querySelector('[data-preview-status]');
+    const previewResult = form.querySelector('[data-preview-result]');
+    const previewErrors = form.querySelector('[data-preview-errors]');
+    let previewPending = false;
+    let editVersion = 0;
+    document.addEventListener('input', event => { if (event.target.form === form) editVersion++; });
+    document.addEventListener('change', event => { if (event.target.form === form) editVersion++; });
+    form.addEventListener('submit', async event => {
+        if (previewPending) {
+            event.preventDefault();
+            return;
+        }
+        const submitter = event.submitter;
+        const action = new URL(submitter?.getAttribute('formaction') || form.action, location.href);
+        if (!previewButton || !previewResult || !previewErrors || !previewStatus ||
+            action.origin !== location.origin || action.searchParams.get('handler') !== 'Preview') return;
+        event.preventDefault();
+        const version = editVersion;
+        const payload = new FormData(form);
+        previewPending = true;
+        previewButton.setAttribute('aria-disabled', 'true');
+        previewResult.setAttribute('aria-busy', 'true');
+        previewLabel.textContent = 'Đang cập nhật…';
+        previewStatus.textContent = 'Đang cập nhật…';
+        try {
+            const response = await fetch(action, { method: 'POST', body: payload, credentials: 'same-origin' });
+            if (!response.ok || response.redirected) throw new Error('Preview request failed');
+            const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+            const nextForm = page.querySelector('[data-forecast-form]');
+            const nextResult = nextForm?.querySelector('[data-preview-result]');
+            const nextErrors = nextForm?.querySelector('[data-preview-errors]');
+            if (!nextForm || !nextResult || !nextErrors) throw new Error('Invalid preview response');
+            // The server's stamps describe the submitted values; later edits remain in the live form.
+            const draft = form.elements.namedItem('DraftToken');
+            const nextDraft = nextForm.elements.namedItem('DraftToken');
+            if (draft && nextDraft) draft.value = nextDraft.value;
+            if (version !== editVersion) {
+                previewStatus.textContent = 'Dữ liệu đã đổi trong lúc cập nhật. Hãy xem trước lại.';
+                return;
+            }
+            previewErrors.replaceChildren(...nextErrors.childNodes);
+            for (const field of form.elements) {
+                if (!field.id || !field.name) continue;
+                const updated = page.getElementById(field.id);
+                if (!updated || updated.name !== field.name) continue;
+                for (const attribute of ['aria-invalid', 'aria-describedby']) {
+                    if (updated.hasAttribute(attribute)) field.setAttribute(attribute, updated.getAttribute(attribute));
+                    else field.removeAttribute(attribute);
+                }
+                field.classList.toggle('input-validation-error', updated.classList.contains('input-validation-error'));
+            }
+            form.querySelectorAll('[data-valmsg-for]').forEach(message => {
+                const updated = [...nextForm.querySelectorAll('[data-valmsg-for]')]
+                    .find(item => item.getAttribute('data-valmsg-for') === message.getAttribute('data-valmsg-for'));
+                if (updated) { message.innerHTML = updated.innerHTML; message.className = updated.className; }
+            });
+            if (previewErrors.querySelector('.error-summary')) {
+                previewStatus.textContent = 'Chưa cập nhật bảng vì thông tin chưa hợp lệ. Kiểm tra lỗi ở đầu biểu mẫu.';
+            } else {
+                previewResult.replaceChildren(...nextResult.childNodes);
+                const completeness = document.querySelector('[data-preview-completeness]');
+                const nextCompleteness = page.querySelector('[data-preview-completeness]');
+                if (completeness && nextCompleteness) completeness.replaceChildren(...nextCompleteness.childNodes);
+                previewStatus.textContent = 'Đã cập nhật xem trước. Thay đổi chưa được lưu.';
+            }
+        } catch {
+            previewStatus.textContent = 'Không thể cập nhật xem trước. Hãy kiểm tra kết nối và thử lại.';
+        } finally {
+            previewPending = false;
+            previewButton.removeAttribute('aria-disabled');
+            previewResult.removeAttribute('aria-busy');
+            previewLabel.textContent = 'Xem trước 12 tháng';
+        }
+    });
+    previewErrors?.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link) return;
+        const field = document.getElementById(link.getAttribute('href').slice(1));
+        if (field?.type === 'hidden') {
+            const month = /^Exceptions\[(\d+)\]\./.exec(field.name);
+            const button = month && form.querySelector(`[data-month-options] button[value="${Number(month[1]) + 1}"]`);
+            if (button) { event.preventDefault(); form.requestSubmit(button); return; }
+        }
+        for (let parent = field?.parentElement; parent; parent = parent.parentElement)
+            if (parent instanceof HTMLDetailsElement) parent.open = true;
+        if (field && field.type !== 'hidden') field.focus();
+    });
+    form.addEventListener('submit', event => { if (!event.defaultPrevented) submitting = true; });
 })();

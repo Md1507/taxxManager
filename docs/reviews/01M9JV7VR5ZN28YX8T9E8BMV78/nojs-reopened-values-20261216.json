@@ -1,0 +1,255 @@
+{
+  "method": "Fresh HTTP GET after actual Chrome no-JS Save; browser readback also Gross=31000000.50",
+  "url": "http://127.0.0.1:58143/Forecast?id=ea05b789-859f-4da8-a076-8eac6b601611",
+  "time": "2026-12-16T03:22:41.2120843Z",
+  "fields": [
+    {
+      "name": "Revision",
+      "value": "3"
+    },
+    {
+      "name": "Gross",
+      "value": "31000000.50"
+    },
+    {
+      "name": "Exceptions[0].Month",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[0].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[0].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[0].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[0].Withheld",
+      "value": "0"
+    },
+    {
+      "name": "Exceptions[1].Month",
+      "value": "2"
+    },
+    {
+      "name": "Exceptions[1].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[1].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[1].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[1].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[2].Month",
+      "value": "3"
+    },
+    {
+      "name": "Exceptions[2].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[2].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[2].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[2].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[3].Month",
+      "value": "4"
+    },
+    {
+      "name": "Exceptions[3].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[3].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[3].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[3].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[4].Month",
+      "value": "5"
+    },
+    {
+      "name": "Exceptions[4].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[4].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[4].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[4].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[5].Month",
+      "value": "6"
+    },
+    {
+      "name": "Exceptions[5].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[5].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[5].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[5].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[6].Month",
+      "value": "7"
+    },
+    {
+      "name": "Exceptions[6].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[6].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[6].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[6].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[7].Month",
+      "value": "8"
+    },
+    {
+      "name": "Exceptions[7].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[7].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[7].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[7].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[8].Month",
+      "value": "9"
+    },
+    {
+      "name": "Exceptions[8].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[8].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[8].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[8].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[9].Month",
+      "value": "10"
+    },
+    {
+      "name": "Exceptions[9].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[9].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[9].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[9].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[10].Month",
+      "value": "11"
+    },
+    {
+      "name": "Exceptions[10].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[10].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[10].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[10].Withheld",
+      "value": "1000000"
+    },
+    {
+      "name": "Exceptions[11].Month",
+      "value": "12"
+    },
+    {
+      "name": "Exceptions[11].Gross",
+      "value": ""
+    },
+    {
+      "name": "Exceptions[11].Insurance",
+      "value": "2000000"
+    },
+    {
+      "name": "Exceptions[11].Dependents",
+      "value": "1"
+    },
+    {
+      "name": "Exceptions[11].Withheld",
+      "value": ""
+    }
+  ]
+}

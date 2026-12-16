@@ -1,0 +1,60 @@
+b-ui floor: quét 2 tệp
+  C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css
+  C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css
+
+== F1 số liệu/lời chứng cần nguồn (4)
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:258:.reconciliation-period{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:end;gap:var(--space-4);max-width:calc(var(--month-field-width) * 3 + var(--space-4) * 2)}
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:506:.monthly-preview .month-column{width:calc(12% - var(--month-offset))}
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:507:.monthly-preview .gross-column{width:calc(25% - var(--gross-offset))}
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:508:.monthly-preview .insurance-column,.monthly-preview .dependent-column,.monthly-preview .withheld-column{width:calc(21% - var(--amount-offset))}
+
+== R0 màu literal (dự án có token thì dùng token) (20)
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:369:.google-signin{background:#fff;color:#1f1f1f;border-color:#747775;font-family:Arial,sans-serif;font-size:14px;font-weight:500;padding-left:12px;padding-right:12px;gap:10px}
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:370:.google-signin:hover{background:#f2f2f2}
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:444:.authenticator-qr { display: block; width: 240px; max-width: 100%; height: auto; margin: 1.25rem 0; background: #fff; }
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:2:  --brand: #395B40;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:3:  --forecast-forest: #2E5133;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:4:  --brand-tint: #E7FFEC;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:5:  --bg: #F3F6F3;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:6:  --surface: #FFFFFF;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:9:  --table-separator: #E8EDF1;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:10:  --table-stripe: #FAFBFC;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:11:  --table-row-active: #F1F5F3;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:12:  --table-planned: #475569;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:13:  --text: #1A1F1B;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:14:  --text-muted: #526057;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:15:  --border-strong: #76867B;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:16:  --success: #246647;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:17:  --warning: #895600;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:18:  --error: #B02A37;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:19:  --info: #365C85;
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/css/tokens.css:34:  --divider: #DDE5DE;
+
+== R5 meta nối ' · ', mũi tên dính chữ (3)
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:1:/* Hallmark · checked: 2026-11-28 · genre: modern-minimal (inferred) · shape: app screen
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:2: * built: the project · redesign: polish · theme: project green (user named) · v2.0.0
+C:/Users/LENOVO/AppData/Local/bint/state/taxxManager-59e6ed325af2/worktrees/01M9JV7VR5ZN28YX8T9E8BMV78/src/TaxManager.Web/wwwroot/site.css:3: * nav: sticky project sidebar · footer: reference-use notice · posture: restrained */
+
+== Tóm tắt (luật, số ứng viên, mô tả)
+F1	4	số liệu/lời chứng cần nguồn
+F2	0	bỏ outline không có focus-visible cùng dòng
+F3	0	div/span bấm được
+F4	0	img thiếu alt
+F4b	0	nút chỉ có icon (kiểm aria-label)
+F5	0	ô nhập (kiểm nhãn)
+F6	0	animation (kiểm nhánh reduced-motion)
+F11	0	tràn ngang ở màn nhỏ
+R0	20	màu literal (dự án có token thì dùng token)
+R1	0	gradient chuyển sắc / chữ gradient
+R2	0	glow, bóng màu, vệt mờ
+R3	0	nhãn chữ HOA giãn chữ
+R5	3	meta nối ' · ', mũi tên dính chữ
+R6	0	đánh số 01/02/03
+R9	0	chuyển động trang trí
+R10	0	giá trị lẻ ngoài thang
+R14	0	chữ quảng cáo / chấm than / lorem
+R15	0	placeholder thay nội dung thật
+R17	0	animate thuộc tính bố cục
+R18	0	emoji làm icon / trang trí
+
+Số ứng viên chưa phải số lỗi: xác nhận từng dòng theo floor.md. Luật chỉ đọc được (F9, F10, F12–F15, R4, R7, R8, R11–R13, R16) không quét: tự đọc phần đã sửa.

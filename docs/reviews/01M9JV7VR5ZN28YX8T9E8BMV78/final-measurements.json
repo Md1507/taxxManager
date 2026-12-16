@@ -1,0 +1,50 @@
+[
+  {
+    "width": 1440,
+    "pageOverflow": false,
+    "cellOverflow": 0,
+    "rowHeight": 61,
+    "actionsWidth": 116,
+    "headerBackground": "rgb(255, 255, 255)",
+    "rows": 12,
+    "statuses": 47,
+    "regionClient": 1034,
+    "regionScroll": 1034
+  },
+  {
+    "width": 1025,
+    "pageOverflow": false,
+    "cellOverflow": 0,
+    "rowHeight": 61,
+    "actionsWidth": 116,
+    "headerBackground": "rgb(255, 255, 255)",
+    "rows": 12,
+    "statuses": 47,
+    "regionClient": 720,
+    "regionScroll": 960
+  },
+  {
+    "width": 390,
+    "pageOverflow": false,
+    "cellOverflow": 0,
+    "rowHeight": 269,
+    "actionsWidth": 317,
+    "headerBackground": "rgb(255, 255, 255)",
+    "rows": 12,
+    "statuses": 47,
+    "regionClient": 341,
+    "regionScroll": 341
+  },
+  {
+    "width": 320,
+    "pageOverflow": false,
+    "cellOverflow": 0,
+    "rowHeight": 269,
+    "actionsWidth": 247,
+    "headerBackground": "rgb(255, 255, 255)",
+    "rows": 12,
+    "statuses": 47,
+    "regionClient": 271,
+    "regionScroll": 271
+  }
+]

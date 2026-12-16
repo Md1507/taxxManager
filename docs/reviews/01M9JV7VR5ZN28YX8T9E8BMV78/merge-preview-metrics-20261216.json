@@ -1,0 +1,1018 @@
+[
+  {
+    "width": 1440,
+    "pageWidth": 1425,
+    "rows": 12,
+    "tableDisplay": "table",
+    "headerBackground": "rgb(255, 255, 255)",
+    "labels": {
+      "Thực tế": 15,
+      "Dự kiến": 31,
+      "Giả định": 1
+    },
+    "badges": [
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Giả định",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      }
+    ],
+    "actionNames": [
+      "Xem chi tiết tháng 1",
+      "Xem chi tiết tháng 2"
+    ],
+    "navigation": "du-lieu"
+  },
+  {
+    "width": 1025,
+    "pageWidth": 1010,
+    "rows": 12,
+    "tableDisplay": "block",
+    "headerBackground": "rgb(255, 255, 255)",
+    "labels": {
+      "Thực tế": 15,
+      "Dự kiến": 31,
+      "Giả định": 1
+    },
+    "badges": [
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Giả định",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      }
+    ],
+    "actionNames": [
+      "Xem chi tiết tháng 1",
+      "Xem chi tiết tháng 2"
+    ],
+    "navigation": "du-lieu"
+  },
+  {
+    "width": 390,
+    "pageWidth": 375,
+    "rows": 12,
+    "tableDisplay": "block",
+    "headerBackground": "rgb(255, 255, 255)",
+    "labels": {
+      "Thực tế": 15,
+      "Dự kiến": 31,
+      "Giả định": 1
+    },
+    "badges": [
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Giả định",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      }
+    ],
+    "actionNames": [
+      "Xem chi tiết tháng 1",
+      "Xem chi tiết tháng 2"
+    ],
+    "navigation": "du-lieu"
+  },
+  {
+    "width": 320,
+    "pageWidth": 305,
+    "rows": 12,
+    "tableDisplay": "block",
+    "headerBackground": "rgb(255, 255, 255)",
+    "labels": {
+      "Thực tế": 15,
+      "Dự kiến": 31,
+      "Giả định": 1
+    },
+    "badges": [
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Giả định",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Thực tế",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      },
+      {
+        "text": "Dự kiến",
+        "visible": true,
+        "outOfCell": false
+      }
+    ],
+    "actionNames": [
+      "Xem chi tiết tháng 1",
+      "Xem chi tiết tháng 2"
+    ],
+    "navigation": "du-lieu"
+  }
+]

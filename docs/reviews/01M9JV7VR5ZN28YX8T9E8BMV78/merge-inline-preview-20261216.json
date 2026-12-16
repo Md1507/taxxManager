@@ -1,0 +1,11 @@
+{
+  "id": "d1026e56-fbf7-4df6-bb2b-9a208d827a48",
+  "ok": true,
+  "result": {
+    "result": "{\"scrollBefore\":4608.5,\"scrollAfter\":4608.5,\"sameDocument\":true,\"sameForm\":true,\"sameGross\":true,\"status\":\"Đã cập nhật xem trước. Thay đổi chưa được lưu.\",\"labels\":47}",
+    "origin": "http://127.0.0.1:58143/Forecast?handler=SelectMonth#sua-thang"
+  },
+  "_meta": {
+    "runtimeId": "4c6b851e-395c-4f1b-b382-a0dc84fa4d07"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "1dcb3830-2c8c-444d-a796-6ef49a3eda49",
+  "ok": true,
+  "result": {
+    "result": "{\"width\":923,\"rows\":12,\"total\":48,\"labels\":{\"Thực tế\":15,\"Dự kiến\":32,\"Giả định\":1},\"hidden\":0,\"status\":\"Đã cập nhật xem trước. Thay đổi chưa được lưu.\",\"revision\":\"3\"}",
+    "origin": "http://127.0.0.1:58143/Forecast?handler=SelectMonth#sua-thang"
+  },
+  "_meta": {
+    "runtimeId": "4c6b851e-395c-4f1b-b382-a0dc84fa4d07"
+  }
+}

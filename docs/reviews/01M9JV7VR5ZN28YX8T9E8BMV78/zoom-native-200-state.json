@@ -1,0 +1,48 @@
+{
+  "snapshot": {
+    "id": "bc5141ed-2817-415b-a53e-f9b78231bbf0",
+    "app": {
+      "name": "chrome",
+      "bundleId": "chrome",
+      "pid": 24320
+    },
+    "window": {
+      "title": "Thu nhập và thuế | TaxManager - Google Chrome",
+      "id": 1116386,
+      "index": null,
+      "x": 1416,
+      "y": 0,
+      "width": 1464,
+      "height": 868,
+      "isMinimized": null,
+      "isOffscreen": null,
+      "screenIndex": null
+    },
+    "coordinateSpace": "window",
+    "treeText": "App=chrome (pid 24320)\nWindow: \"Thu nhập và thuế | TaxManager - Google Chrome\", App: chrome.\n\n1 of 317 elements match \"Thu phóng\"; showing them with their ancestors.\n0 window Thu nhập và thuế | TaxManager - Google Chrome\n\t1 region Thu nhập và thuế | TaxManager - Google Chrome - Minh Dũng\n\t\t2 region\n\t\t\t3 region\n\t\t\t\t8 region\n\t\t\t\t\t9 region\n\t\t\t\t\t\t10 tool bar view_1000\n\t\t\t\t\t\t\t15 group\n\t\t\t\t\t\t\t\t18 region\n\t\t\t\t\t\t\t\t\t19 button Thu phóng: 200%",
+    "elementCount": 317,
+    "focusedElementId": null,
+    "truncation": {
+      "truncated": false,
+      "maxNodes": 1200,
+      "maxDepth": 64,
+      "maxDepthReached": false
+    }
+  },
+  "screenshot": {
+    "format": "png",
+    "width": 1464,
+    "height": 868,
+    "scale": 1,
+    "path": "C:\\Users\\LENOVO\\AppData\\Local\\Temp\\orca-computer-use\\20211ef8-9c3a-402d-97df-85a9270977d8-screenshot.png",
+    "dataOmitted": true,
+    "expiresAt": "2026-12-17T03:26:55.377Z"
+  },
+  "screenshotStatus": {
+    "state": "captured",
+    "metadata": {
+      "engine": "unknown",
+      "windowId": 1116386
+    }
+  }
+}

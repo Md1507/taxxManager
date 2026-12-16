@@ -1,0 +1,11 @@
+{
+  "id": "fc2db753-ca45-4f0b-9670-04607a3b9883",
+  "ok": true,
+  "result": {
+    "result": "{\"width\":923,\"height\":751,\"dpr\":2,\"scrollY\":45,\"gross\":\"31.000.000,50\",\"status\":\"Planned\",\"withheld12\":\"\",\"dependent2\":\"Planned\",\"revision\":\"3\"}",
+    "origin": "http://127.0.0.1:58143/Forecast?id=ea05b789-859f-4da8-a076-8eac6b601611"
+  },
+  "_meta": {
+    "runtimeId": "4c6b851e-395c-4f1b-b382-a0dc84fa4d07"
+  }
+}

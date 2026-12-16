@@ -1,0 +1,125 @@
+[
+  {
+    "viewport": [
+      320,
+      960
+    ],
+    "focused": true,
+    "focusVisible": true,
+    "active": "skip-link",
+    "skip": {
+      "x": 8,
+      "y": 8,
+      "width": 124.125,
+      "height": 48,
+      "top": 8,
+      "right": 132.125,
+      "bottom": 56,
+      "left": 8
+    },
+    "brand": {
+      "x": 16,
+      "y": 87,
+      "width": 177.796875,
+      "height": 30,
+      "top": 87,
+      "right": 193.796875,
+      "bottom": 117,
+      "left": 16
+    },
+    "shell": {
+      "x": 0,
+      "y": 64,
+      "width": 305,
+      "height": 9184,
+      "top": 64,
+      "right": 305,
+      "bottom": 9248,
+      "left": 0
+    },
+    "pageWidth": 305,
+    "skipPosition": "relative"
+  },
+  {
+    "viewport": [
+      390,
+      960
+    ],
+    "focused": true,
+    "focusVisible": true,
+    "active": "skip-link",
+    "skip": {
+      "x": 8,
+      "y": 8,
+      "width": 124.125,
+      "height": 48,
+      "top": 8,
+      "right": 132.125,
+      "bottom": 56,
+      "left": 8
+    },
+    "brand": {
+      "x": 16,
+      "y": 87,
+      "width": 177.796875,
+      "height": 30,
+      "top": 87,
+      "right": 193.796875,
+      "bottom": 117,
+      "left": 16
+    },
+    "shell": {
+      "x": 0,
+      "y": 64,
+      "width": 375,
+      "height": 8981,
+      "top": 64,
+      "right": 375,
+      "bottom": 9045,
+      "left": 0
+    },
+    "pageWidth": 375,
+    "skipPosition": "relative"
+  },
+  {
+    "viewport": [
+      1440,
+      960
+    ],
+    "focused": true,
+    "focusVisible": true,
+    "active": "skip-link",
+    "skip": {
+      "x": 8,
+      "y": 8,
+      "width": 124.125,
+      "height": 48,
+      "top": 8,
+      "right": 132.125,
+      "bottom": 56,
+      "left": 8
+    },
+    "brand": {
+      "x": 16,
+      "y": 96,
+      "width": 177.796875,
+      "height": 30,
+      "top": 96,
+      "right": 193.796875,
+      "bottom": 126,
+      "left": 16
+    },
+    "shell": {
+      "x": 0,
+      "y": 64,
+      "width": 1425,
+      "height": 4650,
+      "top": 64,
+      "right": 1425,
+      "bottom": 4714,
+      "left": 0
+    },
+    "pageWidth": 1425,
+    "skipPosition": "relative"
+  }
+]

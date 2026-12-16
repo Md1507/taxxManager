@@ -1,0 +1,37 @@
+{
+  "snapshot": {
+    "id": "801f1768-7bf1-4272-9984-3c3b341fcc23",
+    "app": {
+      "name": "chrome",
+      "bundleId": "chrome",
+      "pid": 21396
+    },
+    "window": {
+      "title": "Thu nhập và thuế | TaxManager - Google Chrome",
+      "id": 67418,
+      "index": null,
+      "x": 1416,
+      "y": 0,
+      "width": 1464,
+      "height": 868,
+      "isMinimized": null,
+      "isOffscreen": null,
+      "screenIndex": null
+    },
+    "coordinateSpace": "window",
+    "treeText": "App=chrome (pid 21396)\nWindow: \"Thu nhập và thuế | TaxManager - Google Chrome\", App: chrome.\n\n3 of 398 elements match \"QA200\"; showing them with their ancestors.\n0 window Thu nhập và thuế | TaxManager - Google Chrome\n\t1 region Thu nhập và thuế | TaxManager - Google Chrome - Minh Dũng\n\t\t2 region\n\t\t\t3 region\n\t\t\t\t8 region\n\t\t\t\t\t45 region\n\t\t\t\t\t\t46 region\n\t\t\t\t\t\t\t47 document DevTools devtools://devtools/bundled/devtools_app.html?remoteBase=https://chrome-devtools-frontend.appspot.com/serve_file/@feb46ee808abee961e9321277b70b55697d3f8ad/&targetType=tab&can_dock=true&panel=console, Secondary Actions: SetValue, Scroll\n\t\t\t\t\t\t\t\t48 group\n\t\t\t\t\t\t\t\t\t70 tab panel Console panel\n\t\t\t\t\t\t\t\t\t\t71 group console\n\t\t\t\t\t\t\t\t\t\t\t90 group console-messages, Secondary Actions: Scroll\n\t\t\t\t\t\t\t\t\t\t\t\t91 group\n\t\t\t\t\t\t\t\t\t\t\t\t\t114 group QA200\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t115 group QA200 {\"width\":359,\"height\":153,\"dpr\":4,\"pageWidth\":352,\"ua\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.0.0 Safari/537.36\",\"css\":\"relative\"} Stack table collapsed\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t116 group\n\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t\t119 text QA200",
+    "elementCount": 398,
+    "focusedElementId": null,
+    "truncation": {
+      "truncated": false,
+      "maxNodes": 1200,
+      "maxDepth": 64,
+      "maxDepthReached": false
+    }
+  },
+  "screenshot": null,
+  "screenshotStatus": {
+    "state": "skipped",
+    "reason": "no_screenshot_flag"
+  }
+}

@@ -22,7 +22,7 @@
 <input type="hidden" asp-for="ProfileId" /><input type="hidden" asp-for="Revision" />
 @* Enter previews even when the visible action bar follows the row-removal buttons. *@
 <button type="submit" hidden tabindex="-1" aria-hidden="true">Xem trước 12 tháng</button>
-<partial name="Shared/_Errors" />
+<div data-preview-errors><partial name="Shared/_Errors" /></div>
 @if (Model.ProfileId is not null) {
 <input type="hidden" asp-for="NameVersion" />
 } else {
@@ -115,7 +115,6 @@
 } }
 </section>
 </fieldset>
-@if (Model.Preview is not null) { <partial name="Shared/_ForecastMonths" model="Model" /> }
 <section id="nguoi-phu-thuoc" class="input-panel" aria-labelledby="dependents-heading"><h2 id="dependents-heading">Người phụ thuộc theo giai đoạn</h2>
 <p>Dữ liệu riêng của từng tháng được giữ ưu tiên. Thông tin này không xác nhận đăng ký người phụ thuộc.</p>
 @for (var i = 0; i < Model.DependentPeriods.Count; i++) {
@@ -129,6 +128,12 @@
 </fieldset> }
 <button type="submit" asp-page-handler="AddDependentPeriod" formnovalidate>Thêm giai đoạn người phụ thuộc</button>
 </section>
+<div class="form-actions" role="group" aria-label="Thao tác hồ sơ">
+<small class="forecast-preview-hint">Xem trước không lưu thay đổi.</small>
+<div class="actions"><button type="submit" data-preview-submit><partial name="Shared/_Icon" model='@("preview")' /><span data-preview-label>Xem trước 12 tháng</span></button><button class="primary" type="submit" asp-page-handler="Save"><partial name="Shared/_Icon" model='@("save")' />Lưu hồ sơ</button></div>
+<span role="status" aria-live="polite" data-preview-status></span>
+</div>
+<div data-preview-result>@if (Model.Preview is not null) { <partial name="Shared/_ForecastMonths" model="Model" /> }</div>
 <section id="tong-quan"><div class="page-heading"><div><h2>Tổng quan năm 2026</h2><p>Tính từ bản dữ liệu đã lưu. Mỗi lần tính tạo một kết quả riêng.</p></div>
 @if (Model.ProfileId is not null) { <button type="submit" asp-page-handler="Calculate">Tính thuế năm</button> }
 </div>
@@ -140,16 +145,14 @@ else {
 </nav>
 }
 </section>
-<div class="form-actions" role="group" aria-label="Thao tác hồ sơ">
-<small>Xem trước không lưu thay đổi.</small>
-<div class="actions"><button type="submit"><partial name="Shared/_Icon" model='@("preview")' />Xem trước 12 tháng</button><button class="primary" type="submit" asp-page-handler="Save"><partial name="Shared/_Icon" model='@("save")' />Lưu hồ sơ</button></div>
-</div>
 </form>
+<div data-preview-completeness>
 @if (Model.Completeness is { MissingObligation.Count: > 0 } missing)
 {
     <section role="status" class="empty-state"><h2>Chưa đủ dữ liệu tính nghĩa vụ năm</h2><p>Không tự điền 0 cho dữ liệu chưa biết. Hãy bổ sung và lưu hồ sơ.</p>
     <ul>@foreach (var item in missing.MissingObligation) { <li><button type="submit" form="forecast-form" asp-page-handler="SelectMonth" asp-fragment="sua-thang" name="targetMonth" value="@item.Month" formnovalidate>Sửa tháng @item.Month</button>: thiếu @(item.Kind switch { TaxManager.Core.Forecasting.ForecastInputKind.Gross => "lương gross", TaxManager.Core.Forecasting.ForecastInputKind.Insurance => "bảo hiểm", _ => "người phụ thuộc" }).</li> }</ul></section>
 }
+</div>
 @if (Model.AnnualResult is not null) { <partial name="Shared/_AnnualResult" model="Model.AnnualResult" /> }
 @if (Model.ProfileId is not null)
 {

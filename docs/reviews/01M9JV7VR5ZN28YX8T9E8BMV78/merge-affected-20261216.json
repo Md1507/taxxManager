@@ -1,0 +1,517 @@
+{
+  "command": "",
+  "ran": false,
+  "selection": {
+    "scope": "full",
+    "base": "d08e7080d2983867bab673321c7f88cbfb4b88c3",
+    "source": "bgraph",
+    "changed": [
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-1440.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-320.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-390.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-1440.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-320.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-390.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-enter.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-invalid.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-save-reopened.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-success.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/bao-cao.md",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-1440.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-320.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-390.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-1440.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-320.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-390.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-1440.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-320.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-390.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-metrics.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-measurements.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-1025.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-1440.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-320.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-390.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-saved-1440.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-saved-layout.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-source-hashes.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-actual-final-20261216.txt",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-output-css.txt",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-output-final.txt",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-skip-final.txt",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/keyboard-full-20261216.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/keyboard-partial-20261216.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/nojs-reopened-values-20261216.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-100-restored-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-200-final-css-state.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-200-skip-final-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-browser-final-20261216.md",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-fix-20261216.md",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-full48-20261216.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-hidden-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-1025-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-1440-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-320-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-390-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-metrics-20261216.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-restored-20261216.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-after-skip-fix-20261216.md",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-final-20261216.md",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-followup-20261216.md",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-followup-source-hashes.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-enabled-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-error-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-preview-20261216.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-skip-fix-20261216.md",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-skip-link-overlap-user.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-zoom-200-save-focus-short-window.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-zoom-200-table-focus.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa200-final-metrics.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-enter-final.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-final-layouts.json",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-1440.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-320.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-390.png",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/sloplint-skip-20261216.txt",
+      "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/zoom-native-200-state.json",
+      "src/TaxManager.Web/Pages/Forecast.cshtml",
+      "src/TaxManager.Web/Pages/Shared/_AnnualResult.cshtml",
+      "src/TaxManager.Web/Pages/Shared/_ForecastMonths.cshtml",
+      "src/TaxManager.Web/wwwroot/css/tokens.css",
+      "src/TaxManager.Web/wwwroot/site.css",
+      "src/TaxManager.Web/wwwroot/workspace.js",
+      "tests/TaxManager.Web.Tests/Forecasting/ForecastProfilesHttpTests.cs",
+      "tests/TaxManager.Web.Tests/Forecasting/ForecastRedesignInputBlackBoxTests.cs"
+    ],
+    "changed_total": 76,
+    "widening": [
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-1440.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-1440.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-320.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-320.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-390.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-annual-result-390.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-1440.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-1440.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-320.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-320.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-390.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/after-bang-thang-390.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-enter.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-enter.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-invalid.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-invalid.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-save-reopened.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-save-reopened.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-success.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/async-success.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-1440.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-1440.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-320.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-320.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-390.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-annual-result-390.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-1440.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-1440.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-320.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-320.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-390.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/before-bang-thang-390.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-1440.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-1440.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-320.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-320.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-390.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-390.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-metrics.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-annual-metrics.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-measurements.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-measurements.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-1025.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-1025.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-1440.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-1440.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-320.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-320.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-390.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-preview-390.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-saved-1440.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-saved-1440.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-saved-layout.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-saved-layout.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-source-hashes.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/final-source-hashes.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-actual-final-20261216.txt",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-actual-final-20261216.txt\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-output-css.txt",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-output-css.txt\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-output-final.txt",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-output-final.txt\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-skip-final.txt",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/floor-skip-final.txt\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/keyboard-full-20261216.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/keyboard-full-20261216.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/keyboard-partial-20261216.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/keyboard-partial-20261216.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/nojs-reopened-values-20261216.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/nojs-reopened-values-20261216.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-100-restored-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-100-restored-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-200-final-css-state.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-200-final-css-state.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-200-skip-final-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-200-skip-final-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-full48-20261216.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-full48-20261216.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-hidden-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-hidden-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-1025-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-1025-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-1440-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-1440-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-320-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-320-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-390-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-390-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-metrics-20261216.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-mixed-metrics-20261216.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-restored-20261216.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-actual-restored-20261216.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-followup-source-hashes.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-followup-source-hashes.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-enabled-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-enabled-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-error-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-error-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-preview-20261216.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-nojs-preview-20261216.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-skip-link-overlap-user.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-skip-link-overlap-user.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-zoom-200-save-focus-short-window.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-zoom-200-save-focus-short-window.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-zoom-200-table-focus.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa-zoom-200-table-focus.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa200-final-metrics.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/qa200-final-metrics.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-enter-final.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-enter-final.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-final-layouts.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-final-layouts.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-1440.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-1440.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-320.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-320.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-390.png",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/skip-fixed-390.png\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/sloplint-skip-20261216.txt",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/sloplint-skip-20261216.txt\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      },
+      {
+        "path": "docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/zoom-native-200-state.json",
+        "tier": "full",
+        "reason": "unknown_file",
+        "detail": "file is outside every project and nobody references it",
+        "suggest": "[[rule]]\npaths = [\"docs/reviews/01M9JV7VR5ZN28YX8T9E8BMV78/zoom-native-200-state.json\"]\naffects = [\"\u003cproject or glob test\u003e\"]  # or \"none\" if certainly harmless"
+      }
+    ]
+  }
+}

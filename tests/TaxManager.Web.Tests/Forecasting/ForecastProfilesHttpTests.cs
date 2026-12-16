@@ -57,8 +57,10 @@ public sealed class ForecastProfilesHttpTests
             positions.Add(Regex.Match(html, $"\\bid=\"{link.Groups[1].Value}\"").Index);
         Assert.Equal(3, positions.Count);
         Assert.Equal(positions.Order(), positions);
+        Assert.True(html.IndexOf("id=\"nguoi-phu-thuoc\"", StringComparison.Ordinal) <
+            html.IndexOf("id=\"bang-thang\"", StringComparison.Ordinal));
         Assert.True(html.IndexOf("id=\"bang-thang\"", StringComparison.Ordinal) <
-            html.IndexOf("id=\"nguoi-phu-thuoc\"", StringComparison.Ordinal));
+            html.IndexOf("id=\"tong-quan\"", StringComparison.Ordinal));
         foreach (var section in new[] { "du-lieu", "nguoi-phu-thuoc", "tong-quan" })
         {
             var href = Regex.Match(navigation, $"href=\"([^\"]*#{section})\"").Groups[1].Value;

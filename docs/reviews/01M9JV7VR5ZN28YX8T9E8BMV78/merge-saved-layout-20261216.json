@@ -1,0 +1,11 @@
+{
+  "id": "b2213d8a-30a2-4198-94d0-0018800c9abf",
+  "ok": true,
+  "result": {
+    "result": "{\"width\":1440,\"rows\":[61,61,61,61,61,61,61,61,61,61,61,60],\"actions\":[[{\"top\":181,\"width\":44,\"height\":44},{\"top\":181,\"width\":65.3984375,\"height\":44},{\"top\":181,\"width\":44,\"height\":44}],[{\"top\":242,\"width\":44,\"height\":44},{\"top\":242,\"width\":65.3984375,\"height\":44},{\"top\":242,\"width\":44,\"height\":44}],[{\"top\":303,\"width\":44,\"height\":44},{\"top\":303,\"width\":65.3984375,\"height\":44},{\"top\":303,\"width\":44,\"height\":44}],[{\"top\":364,\"width\":44,\"height\":44},{\"top\":364,\"width\":65.3984375,\"height\":44},{\"top\":364,\"width\":44,\"height\":44}],[{\"top\":425,\"width\":44,\"height\":44},{\"top\":425,\"width\":65.3984375,\"height\":44},{\"top\":425,\"width\":44,\"height\":44}],[{\"top\":486,\"width\":44,\"height\":44},{\"top\":486,\"width\":65.3984375,\"height\":44},{\"top\":486,\"width\":44,\"height\":44}],[{\"top\":547,\"width\":44,\"height\":44},{\"top\":547,\"width\":65.3984375,\"height\":44},{\"top\":547,\"width\":44,\"height\":44}],[{\"top\":608,\"width\":44,\"height\":44},{\"top\":608,\"width\":65.3984375,\"height\":44},{\"top\":608,\"width\":44,\"height\":44}],[{\"top\":669,\"width\":44,\"height\":44},{\"top\":669,\"width\":65.3984375,\"height\":44},{\"top\":669,\"width\":44,\"height\":44}],[{\"top\":730,\"width\":44,\"height\":44},{\"top\":730,\"width\":65.3984375,\"height\":44},{\"top\":730,\"width\":44,\"height\":44}],[{\"top\":791,\"width\":44,\"height\":44},{\"top\":791,\"width\":65.3984375,\"height\":44},{\"top\":791,\"width\":44,\"height\":44}],[{\"top\":852,\"width\":44,\"height\":44},{\"top\":852,\"width\":65.3984375,\"height\":44},{\"top\":852,\"width\":44,\"height\":44}]],\"saveHint\":\"SMALL\",\"navigation\":\"du-lieu\",\"revision\":\"3\"}",
+    "origin": "http://127.0.0.1:58143/Forecast?id=ea05b789-859f-4da8-a076-8eac6b601611"
+  },
+  "_meta": {
+    "runtimeId": "4c6b851e-395c-4f1b-b382-a0dc84fa4d07"
+  }
+}
