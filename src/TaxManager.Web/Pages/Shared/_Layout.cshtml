@@ -25,6 +25,10 @@
         <p class="sidebar-caption">Thuế thu nhập cá nhân</p>
         <nav id="primary-navigation" aria-label="Điều hướng chính">
             <a asp-page="/ForecastProfiles" aria-current="@(page == "/ForecastProfiles" ? "page" : null)"><partial name="Shared/_Icon" model='@("profiles")' />Hồ sơ thuế</a>
+            @if (page != "/Forecast" && profile is null) {
+            <p class="navigation-group-label">Mở hồ sơ để xem các mục của hồ sơ</p>
+            }
+            @if (page == "/Forecast" || profile is not null) {
             <div class="navigation-group" role="group" aria-labelledby="profile-navigation-label">
             <p id="profile-navigation-label" class="navigation-group-label">@(profile is null ? "Dữ liệu hồ sơ" : "Hồ sơ đang xem")</p>
             <a href="@(forecast + "#du-lieu")" data-section-link aria-current="@(page == "/Forecast" ? "location" : page == "/ForecastMonth" ? "page" : null)"><partial name="Shared/_Icon" model='@("calendar")' />Dữ liệu 12 tháng</a>
@@ -36,6 +40,7 @@
                 <a asp-page="/ForecastReconciliation" asp-route-id="@profile" aria-current="@(page == "/ForecastReconciliation" ? "page" : null)"><partial name="Shared/_Icon" model='@("compare")' />Đối chiếu nguồn</a>
             }
             </div>
+            }
             <div class="navigation-group" role="group" aria-labelledby="tools-navigation-label">
             <p id="tools-navigation-label" class="navigation-group-label">Công cụ</p>
             <a href="/" aria-current="@(page == "/Index" ? "page" : null)"><partial name="Shared/_Icon" model='@("calculator")' />Công cụ tính tháng</a>

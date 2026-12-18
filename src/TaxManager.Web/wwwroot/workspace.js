@@ -125,14 +125,17 @@
             const offset = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop);
             // A section becomes current as its heading enters the upper third of the visible content.
             const readingLine = offset + (innerHeight - offset) / 3;
-            let current = sections[0];
+            let currentIndex = 0;
             for (const section of sections) {
                 const margin = parseFloat(getComputedStyle(section).scrollMarginTop);
-                if (section.getBoundingClientRect().top <= readingLine + margin) current = section;
+                const index = sectionLinks.findIndex(link => link.hash === '#' + (section.dataset.navigationSection || section.id));
+                // A repeated section marker after a later section belongs to the current reading region.
+                if (section.getBoundingClientRect().top <= readingLine + margin)
+                    currentIndex = Math.max(currentIndex, index);
             }
             if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2)
-                current = sections.at(-1);
-            setCurrentSection(current.dataset.navigationSection || current.id);
+                currentIndex = sectionLinks.length - 1;
+            setCurrentSection(sectionLinks[currentIndex].hash.slice(1));
         };
         let sectionFrame;
         const scheduleSection = () => {
