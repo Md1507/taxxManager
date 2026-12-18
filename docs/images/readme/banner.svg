@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">TaxManager</title>
+  <desc id="desc">TaxManager — Theo dõi lương và ước tính thuế thu nhập cá nhân. Made by Md1507.</desc>
+  <rect width="1200" height="300" rx="20" fill="#395B40"/>
+  <g fill="#FFFFFF" font-family="Inter,Segoe UI,Arial,sans-serif">
+    <text x="64" y="116" font-size="64" font-weight="650" letter-spacing="-2">TaxManager</text>
+    <text x="66" y="188" font-size="28" font-weight="400">Theo dõi lương và ước tính thuế thu nhập cá nhân</text>
+    <text x="66" y="239" font-size="18" fill="#E7FFEC">Made by Md1507</text>
+  </g>
+  <g transform="translate(910 60) scale(6.4)" aria-hidden="true">
+    <rect x="1" y="1" width="26" height="26" rx="5" fill="#E7FFEC"/>
+    <path d="M7 8h14M14 8v13M7 14h3M7 19h3M18 14h3M18 19h3" fill="none" stroke="#395B40" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,6 +1,6 @@
 # Báo cáo duyệt UI — điều hướng Đ1
 
-Kết luận: thiếu bằng chứng. Tự kiểm của implementer; reviewer Bint chưa thực hiện. Phương pháp dự kiến: Hallmark phạm vi app và rubric Impeccable, critique tuần tự cùng reviewer.
+Kết luận tự kiểm: đã thu bằng chứng cho bốn tiêu chí; reviewer Bint cần xác nhận finding vòng 1 và cổng hoàn tất. Các phần trước mục “Đính chính và kiểm lại” là nhật ký lịch sử, có phương án và giới hạn đã được thay thế; kết quả hiện hành nằm ở hai mục cuối. Phương pháp: Hallmark phạm vi app và rubric Impeccable, critique tuần tự cùng reviewer.
 
 ## Build và dữ liệu
 
@@ -58,3 +58,19 @@ Test hẹp sau sửa: kích hoạt SDK cục bộ, `dotnet test tests/TaxManager
 Chưa kiểm thị giác build mới, keyboard/focus/menu, Enter, no-JS thực, zoom thực 200%, kết quả năm ở ba viewport, touch hoặc screen reader. Cần kiểm lại các mục này trên app thật trước khi kết luận AC-1/4; không suy ảnh cũ hay HTTP thành bằng chứng. Phản hồi thêm/lưu/xóa về đầu trang: giữ bàn giao Đ2 cho hành vi editor/handler ngoài scope; không nói đã sửa. Không tự phê duyệt phiếu.
 
 Tab QA riêng đã đóng, host synthetic riêng đã dừng; không đổi zoom hay JS, không can thiệp tab/host người dùng. `bint task check` đã gọi nhưng chưa trả kết quả; log đang chạy ghi Core 209/209 và Data 340/340, Web chưa xong. Log nền `bg-6.log` trước đó thất bại vì checkout tạm không có SDK `.dotnet`, không phải bằng chứng test sản phẩm đỏ. Mốc verify cũ không nghiệm thu diff mới.
+
+## Bổ sung QA trên app thật
+
+Cùng output `TEMP/taxx-d1-qa-current`, host synthetic riêng `127.0.0.1:58143`, `/Forecast` hồ sơ mới, chưa lưu. Orca: 320×760 mở menu, `aria-expanded=true`, không tràn ngang; Escape đóng menu và đưa focus về nút (document.hasFocus=true). 390×844 nhập gross 30.000.000,50 rồi Enter: bảng xuất hiện tại chỗ, URL không đổi, gross giữ nguyên; thanh hành động hiển thị cảnh báo chưa lưu, Preview và Lưu. `/ho-so` khi không có hồ sơ đang xem: menu ghi “Mở hồ sơ để xem các mục của hồ sơ”, không có link section. 1440×900 kiểm ảnh editor mới. Ảnh tương ứng trong `ui-navigation-d1/2026-12-18-qa-menu-320.png`, `2026-12-18-qa-preview-390.png`, `2026-12-18-qa-context-390.png`, `2026-12-18-qa-editor-1440.png`; đã mở xem từng ảnh. Điều này bổ sung nhưng không thay kiểm no-JS thực, zoom thực, Tab/Shift+Tab đầy đủ và kết quả năm trên build mới. `orca exec ... set javascript off` trả `Unknown subcommand: javascript`; không gọi đó là kiểm no-JS.
+
+`check-4.log` sau đó kết thúc: Core 209/209, Data 340/340, Web 398/398 và EF không có thay đổi model. Lệnh `bint task check` mới vẫn chờ lượt khác, chưa có kết quả mới cho ảnh/báo cáo bổ sung. Trong lúc QA, HEAD chuyển sang commit `8ed0632` của người dùng chứa đúng hai tệp sản phẩm và báo cáo trước đó; ảnh và bổ sung báo cáo này chưa commit. Host và tab QA riêng đã đóng; các tab khác được giữ. Windows computer-use báo `input.background=false`; chưa thao tác lên cửa sổ trình duyệt người dùng để giả làm kiểm zoom/no-JS.
+
+## Hoàn thiện kiểm app thật
+
+Build `8ed0632`/output `TEMP/taxx-d1-qa-current`; host synthetic riêng `127.0.0.1:58143`, fixture `SYN QA D1` bản lưu 2: gross mỗi tháng 30.000.000,50, bảo hiểm 2.000.000, người phụ thuộc 0, khấu trừ thiếu; tính năm qua handler thật. Orca Chromium ở 320×760, 390×844, 1440×900: cả ba disclosure đóng; nguồn Unverified, giới hạn, thiếu khấu trừ, độ phủ nghĩa vụ và khấu trừ nằm ngoài disclosure; scrollWidth lần lượt 305, 375, 1425. Đã xem ảnh `2026-12-18-qa-annual-320.png`, `...-390.png`, `...-1440.png`. Ở 390 px, click Gross rồi Tab/Shift+Tab: document.hasFocus=true, focus-visible=true và outline solid; ô Gross top 632, đáy header 60. Review vòng 1 cung cấp thêm Enter, menu và action bar tại 320/390/1440; không suy touch hay screen reader đã được kiểm.
+
+Chrome QA riêng (người dùng đồng ý hiển thị), profile tách biệt chặn JavaScript: thanh Chrome báo “JavaScript was blocked on this page”, hướng dẫn noscript hiển thị, menu có các link, nhập `30000000,50` và Preview nhận bảng với `30.000.000,50 đ`; chọn Người phụ thuộc giữ `?handler=Preview#nguoi-phu-thuoc` và dữ liệu nhập. Zoom Chrome thật từ 100% lên 200% bằng Ctrl+=, accessibility tree báo “Zoom: 200%”; click ô gross và Tab sang trạng thái, ảnh cho thấy viền focus và giá trị rõ. Ảnh `2026-12-18-qa-no-js.png`, `...-zoom-200-focus.png`, `...-zoom-200-tab.png`. Khôi phục Ctrl+0 trước khi đóng cửa sổ riêng; không thay profile người dùng. Chưa kiểm screen reader, touch/thiết bị vật lý hay mọi trường ở zoom; không gọi các phần đó đạt.
+
+Kiểm thêm no-JS lỗi: nhập `30.00.000`, chọn Preview; trang trả thông báo hướng dẫn nhập số không phân nhóm, hiển thị lỗi cạnh gross và giữ nguyên chuỗi sai. Ảnh `2026-12-18-qa-no-js-error.png` đã mở xem.
+
+`bint task check` lần 5: scope full, exit 0; Core 209/209, Data 340/340, Web 398/398, EF không có thay đổi model. Nền `bg-6.log` cũ đỏ vì checkout sạch thiếu SDK `.dotnet`; đã ghi lỗi môi trường vào Bint, không sửa code để che lỗi. Mẫu 8BMV78 đã chốt theo quyết định người dùng; báo cáo này là tự kiểm implementer, reviewer Bint còn phải xác nhận finding .1 và cổng cuối.
