@@ -64,6 +64,7 @@
     });
     const navigation = document.getElementById('primary-navigation');
     const toggle = document.querySelector('[data-navigation-toggle]');
+    let refreshNavigation = () => {};
     if (navigation && toggle) {
         const compact = window.matchMedia('(max-width: 64rem)');
         const sidebar = navigation.closest('.sidebar');
@@ -110,10 +111,14 @@
                 toggle.focus();
             }
         });
-        const sectionLinks = [...navigation.querySelectorAll('[data-section-link]')].filter(link => {
-            const url = new URL(link.href);
-            return url.pathname === location.pathname && url.search === location.search;
-        });
+        let sectionLinks = [];
+        refreshNavigation = () => {
+            sectionLinks = [...navigation.querySelectorAll('[data-section-link]')].filter(link => {
+                const url = new URL(link.href);
+                return url.pathname === location.pathname && url.search === location.search;
+            });
+        };
+        refreshNavigation();
         const setCurrentSection = id => {
             navigation.querySelectorAll('[aria-current]').forEach(link => link.removeAttribute('aria-current'));
             sectionLinks.find(link => link.hash === '#' + id)?.setAttribute('aria-current', 'location');
@@ -147,7 +152,9 @@
         window.addEventListener('hashchange', scheduleSection);
         window.addEventListener('pageshow', scheduleSection);
         scheduleSection();
-        navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', event => {
+        navigation.addEventListener('click', event => {
+            const link = event.target.closest('a');
+            if (!link || !navigation.contains(link)) return;
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             const target = new URL(link.href, location.href);
             if (compact.matches) setNavigation(false);
@@ -160,7 +167,7 @@
                     if (sectionLinks.includes(link)) setCurrentSection(destination.id);
                 }
             }
-        }));
+        });
     }
     const summary = document.querySelector('.error-summary');
     summary?.focus();
@@ -172,7 +179,7 @@
     }));
     const groupedPost = document.body.dataset.amountFormat === 'vi-VN';
     const groupDigits = text => text.replace(/\B(?=(\d{3})+(?!\d))/g, '.');
-    document.querySelectorAll('form').forEach(moneyForm => {
+    const setupMoney = (moneyForm, alreadyGrouped) => {
         const fields = moneyForm.querySelectorAll('input[inputmode="decimal"], input[data-money]');
         if (!fields.length) return;
         const marker = document.createElement('input');
@@ -182,7 +189,7 @@
         moneyForm.append(marker);
         fields.forEach(field => {
             // Do not parse through Number: decimal amounts can exceed JS precision.
-            if (!groupedPost && /^(0|[1-9]\d*)([.,]\d{1,28})?$/.test(field.value)) {
+            if (!alreadyGrouped && /^(0|[1-9]\d*)([.,]\d{1,28})?$/.test(field.value)) {
                 const [whole, fraction] = field.value.replace('.', ',').split(',');
                 field.value = groupDigits(whole) + (fraction === undefined ? '' : ',' + fraction);
             }
@@ -206,7 +213,8 @@
                 if (field.type !== 'hidden') field.setSelectionRange(position, position);
             });
         });
-    });
+    };
+    document.querySelectorAll('form').forEach(moneyForm => setupMoney(moneyForm, groupedPost));
     const monthly = document.querySelector('[data-monthly-calculator]');
     if (monthly) {
         const markStale = () => {
@@ -341,11 +349,11 @@
             event.returnValue = '';
         }
     });
-    const previewButton = form.querySelector('[data-preview-submit]');
-    const previewLabel = form.querySelector('[data-preview-label]');
-    const previewStatus = form.querySelector('[data-preview-status]');
-    const previewResult = form.querySelector('[data-preview-result]');
-    const previewErrors = form.querySelector('[data-preview-errors]');
+    let previewButton = form.querySelector('[data-preview-submit]');
+    let previewLabel = form.querySelector('[data-preview-label]');
+    let previewStatus = form.querySelector('[data-preview-status]');
+    let previewResult = form.querySelector('[data-preview-result]');
+    let previewErrors = form.querySelector('[data-preview-errors]');
     let previewPending = false;
     let editVersion = 0;
     document.addEventListener('input', event => { if (event.target.form === form) editVersion++; });
@@ -357,6 +365,114 @@
         }
         const submitter = event.submitter;
         const action = new URL(submitter?.getAttribute('formaction') || form.action, location.href);
+        const handler = action.searchParams.get('handler');
+        const localHandlers = ['AddPeriod', 'RemovePeriod', 'AddBonus', 'AddDependentPeriod',
+            'SelectMonth', 'ConfirmClearMonth', 'ClearMonth', 'Save'];
+        if (action.origin === location.origin && localHandlers.includes(handler)) {
+            event.preventDefault();
+            const payload = new FormData(form);
+            if (submitter?.name) payload.append(submitter.name, submitter.value);
+            const controls = [...form.elements].filter(control => !control.disabled && control.type !== 'hidden');
+            const oldScroll = scrollY;
+            const oldCount = handler === 'AddPeriod' ? form.querySelectorAll('input[name^="Periods["][name$=".FromMonth"]').length
+                : handler === 'AddBonus' ? form.querySelectorAll('input[name^="Bonuses["][name$=".Month"]').length
+                : handler === 'AddDependentPeriod' ? form.querySelectorAll('input[name^="DependentPeriods["][name$=".FromMonth"]').length : 0;
+            const priorEdited = edited;
+            const priorSaveState = state?.textContent;
+            previewPending = true;
+            controls.forEach(control => { control.disabled = true; });
+            form.setAttribute('aria-busy', 'true');
+            const notice = document.querySelector('[data-action-status]');
+            if (notice) notice.textContent = 'Đang xử lý…';
+            form.querySelector('[data-inline-action-status]')?.remove();
+            const inlineNotice = document.createElement('span');
+            inlineNotice.className = 'hint';
+            inlineNotice.dataset.inlineActionStatus = '';
+            inlineNotice.setAttribute('aria-hidden', 'true');
+            inlineNotice.textContent = ' Đang xử lý…';
+            submitter?.after(inlineNotice);
+            try {
+                const response = await fetch(action, { method: 'POST', body: payload, credentials: 'same-origin' });
+                if (!response.ok || (response.redirected && handler !== 'Save')) throw new Error('Request failed');
+                const page = new DOMParser().parseFromString(await response.text(), 'text/html');
+                const nextForm = page.querySelector('[data-forecast-form]');
+                if (!nextForm || !nextForm.querySelector('[data-preview-errors]')) throw new Error('Invalid response');
+                const successfulSave = handler === 'Save' && response.redirected;
+                controls.forEach(control => { control.disabled = false; });
+                form.replaceChildren(...nextForm.childNodes);
+                form.setAttribute('action', nextForm.getAttribute('action'));
+                setupMoney(form, !response.redirected);
+                const options = form.querySelector('[data-month-options]');
+                const fallback = form.querySelector('[data-month-fallback]');
+                if (options && fallback) { options.hidden = false; fallback.hidden = true; }
+                previewButton = form.querySelector('[data-preview-submit]');
+                previewLabel = form.querySelector('[data-preview-label]');
+                previewStatus = form.querySelector('[data-preview-status]');
+                previewResult = form.querySelector('[data-preview-result]');
+                previewErrors = form.querySelector('[data-preview-errors]');
+                if (successfulSave) {
+                    history.replaceState(history.state, '', response.url);
+                    edited = false;
+                    const heading = document.querySelector('.forecast-heading h1');
+                    const nextHeading = page.querySelector('.forecast-heading h1');
+                    if (heading && nextHeading) heading.textContent = nextHeading.textContent;
+                    if (state) state.textContent = page.querySelector('[data-save-state]')?.textContent || 'Đã lưu hồ sơ';
+                    const nextNotice = page.querySelector('[data-action-status]');
+                    if (notice && nextNotice) {
+                        while (notice.nextSibling && notice.nextSibling !== form) notice.nextSibling.remove();
+                        for (let node = nextNotice.nextSibling; node && node !== nextForm;) {
+                            const next = node.nextSibling;
+                            form.before(node);
+                            node = next;
+                        }
+                    }
+                    const nextNavigation = page.getElementById('primary-navigation');
+                    if (navigation && nextNavigation) {
+                        navigation.replaceChildren(...nextNavigation.childNodes);
+                        refreshNavigation();
+                    }
+                    while (form.nextSibling) form.nextSibling.remove();
+                    while (nextForm.nextSibling) form.parentNode.append(nextForm.nextSibling);
+                } else {
+                    edited = edited || ['AddPeriod', 'RemovePeriod', 'AddBonus', 'AddDependentPeriod', 'ClearMonth'].includes(handler);
+                    if (state && edited) state.textContent = 'Có thay đổi chưa lưu';
+                }
+                const hasErrors = !!previewErrors.querySelector('.error-summary');
+                if (notice) notice.textContent = hasErrors ? 'Chưa hoàn tất. Hãy kiểm tra lỗi trong biểu mẫu.'
+                    : successfulSave ? 'Đã lưu hồ sơ.' : edited ? 'Đã cập nhật biểu mẫu. Thay đổi chưa được lưu.' : 'Đã cập nhật biểu mẫu.';
+                let target;
+                if (hasErrors) target = previewErrors.querySelector('.error-summary');
+                else if (handler === 'AddPeriod') target = form.querySelector(`input[name="Periods[${oldCount}].FromMonth"]`);
+                else if (handler === 'AddBonus') target = form.querySelector(`input[name="Bonuses[${oldCount}].Month"]`);
+                else if (handler === 'AddDependentPeriod') target = form.querySelector(`input[name="DependentPeriods[${oldCount}].FromMonth"]`);
+                else if (handler === 'SelectMonth' || handler === 'ClearMonth') target = form.querySelector('#sua-thang fieldset input:not([type="hidden"])');
+                else if (handler === 'ConfirmClearMonth') target = form.querySelector('button[formaction*="handler=ClearMonth"]');
+                else if (handler === 'RemovePeriod') target = form.querySelector('button[formaction*="handler=AddPeriod"]');
+                if (!target && ['AddPeriod', 'AddBonus', 'AddDependentPeriod'].includes(handler) && !hasErrors) {
+                    edited = priorEdited;
+                    if (state) state.textContent = priorSaveState;
+                    if (notice) notice.textContent = 'Đã đạt số lượng tối đa, không thể thêm mục mới.';
+                    target = form.querySelector(`button[formaction*="handler=${handler}"]`);
+                }
+                const feedbackTarget = target || form.querySelector('button[formaction*="handler=Save"]');
+                if (feedbackTarget && notice) {
+                    inlineNotice.textContent = ` ${notice.textContent}`;
+                    feedbackTarget.after(inlineNotice);
+                }
+                if (target) { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'nearest' }); }
+                else window.scrollTo(0, oldScroll);
+            } catch {
+                controls.forEach(control => { control.disabled = false; });
+                if (notice) notice.textContent = handler === 'Save'
+                    ? 'Không nhận được kết quả lưu. Dữ liệu đang nhập vẫn được giữ; hãy kiểm tra hồ sơ trước khi thử lưu lại.'
+                    : 'Không thể hoàn tất. Dữ liệu đang nhập vẫn được giữ; hãy kiểm tra kết nối và thử lại.';
+                if (notice) inlineNotice.textContent = ` ${notice.textContent}`;
+            } finally {
+                previewPending = false;
+                form.removeAttribute('aria-busy');
+            }
+            return;
+        }
         if (!previewButton || !previewResult || !previewErrors || !previewStatus ||
             action.origin !== location.origin || action.searchParams.get('handler') !== 'Preview') return;
         event.preventDefault();
@@ -417,7 +533,8 @@
             previewLabel.textContent = 'Xem trước 12 tháng';
         }
     });
-    previewErrors?.addEventListener('click', event => {
+    form.addEventListener('click', event => {
+        if (!event.target.closest('[data-preview-errors]')) return;
         const link = event.target.closest('a[href^="#"]');
         if (!link) return;
         const field = document.getElementById(link.getAttribute('href').slice(1));

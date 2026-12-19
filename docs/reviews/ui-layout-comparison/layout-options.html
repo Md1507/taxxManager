@@ -1,0 +1,164 @@
+<style>
+#taxx-layout-options .tm {
+  --tm-forest: #395B40;
+  --tm-paper: light-dark(#ffffff,#17211c);
+  --tm-page: light-dark(#f3f6f3,#111914);
+  --tm-ink: light-dark(#1a1f1b,#eff4f0);
+  --tm-muted: light-dark(#526057,#b4c4b8);
+  --tm-line: light-dark(#dde5de,#3f5145);
+  --tm-selected: light-dark(#e7ffec,#263f2c);
+  --tm-sidebar: 190px;
+  --tm-gap: 18px;
+  font-family: Inter,system-ui,sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--tm-ink);
+  background: var(--tm-page);
+  border: 1px solid var(--tm-line);
+  border-radius: 8px;
+  min-height: 650px;
+  container-type: inline-size;
+}
+#taxx-layout-options .tm * { box-sizing: border-box; }
+#taxx-layout-options .tm-shell { display:grid; grid-template-columns:var(--tm-sidebar) minmax(0,1fr); min-height:648px; }
+#taxx-layout-options .tm-side { padding:24px 14px; background:var(--tm-paper); border-right:1px solid var(--tm-line); }
+#taxx-layout-options .tm-brand { font-weight:600; font-size:18px; margin-bottom:32px; }
+#taxx-layout-options .tm-side .tm-group { margin:25px 8px 8px; font-size:12px; font-weight:600; color:var(--tm-muted); }
+#taxx-layout-options .tm-navitem { padding:10px 8px; border-radius:4px; overflow-wrap:anywhere; }
+#taxx-layout-options .tm-current { background:var(--tm-selected); font-weight:600; }
+#taxx-layout-options .tm-local { padding-left:19px; }
+#taxx-layout-options .tm-top { padding:15px 24px; background:var(--tm-paper); border-bottom:1px solid var(--tm-line); display:flex; flex-wrap:wrap; align-items:center; gap:12px 24px; }
+#taxx-layout-options .tm-top .tm-brand { margin:0; }
+#taxx-layout-options .tm-body { min-width:0; }
+#taxx-layout-options .tm-content { padding:24px; display:grid; gap:var(--tm-gap); }
+#taxx-layout-options .tm-title { font-size:23px; font-weight:600; }
+#taxx-layout-options .tm-sub { color:var(--tm-muted); font-size:13px; }
+#taxx-layout-options .tm-back { color:var(--tm-muted); }
+#taxx-layout-options .tm-page-nav { display:flex; gap:8px 20px; flex-wrap:wrap; border-bottom:1px solid var(--tm-line); padding-bottom:11px; }
+#taxx-layout-options .tm-page-nav .tm-active { color:var(--tm-ink); font-weight:600; text-decoration:underline; text-underline-offset:14px; text-decoration-color:var(--tm-forest); }
+#taxx-layout-options .tm-section-nav { display:flex; flex-wrap:wrap; gap:6px 18px; font-size:13px; color:var(--tm-muted); }
+#taxx-layout-options .tm-groupbox { background:var(--tm-paper); padding:16px 18px; border:1px solid var(--tm-line); border-radius:5px; }
+#taxx-layout-options .tm-heading { font-weight:600; margin-bottom:12px; }
+#taxx-layout-options .tm-fields { display:grid; grid-template-columns:1fr 1fr 2fr; gap:12px; }
+#taxx-layout-options .tm-field { display:grid; gap:6px; font-size:13px; }
+#taxx-layout-options .tm-empty { height:34px; border:1px solid var(--tm-line); border-radius:4px; background:var(--tm-page); }
+#taxx-layout-options .tm-lineitem { padding:11px 0; border-bottom:1px solid var(--tm-line); }
+#taxx-layout-options .tm-actions { display:flex; gap:10px; justify-content:flex-end; flex-wrap:wrap; }
+#taxx-layout-options .tm-action { padding:8px 13px; border:1px solid var(--tm-line); background:var(--tm-paper); border-radius:4px; }
+#taxx-layout-options .tm-primary { background:var(--tm-forest); color:#fff; border-color:var(--tm-forest); }
+#taxx-layout-options .tm-preview { border-top:1px solid var(--tm-line); padding-top:14px; }
+#taxx-layout-options .tm-months { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; font-size:12px; color:var(--tm-muted); }
+#taxx-layout-options .tm-months span { border-bottom:1px solid var(--tm-line); padding:5px 0; }
+#taxx-layout-options .tm-horizontal .tm-shell { grid-template-columns:minmax(0,1fr); }
+#taxx-layout-options .tm-globalnav { display:flex; gap:8px 18px; flex-wrap:wrap; }
+#taxx-layout-options .tm-menu { display:none; }
+#taxx-layout-options [hidden] { display:none; }
+@container (max-width:640px) {
+  #taxx-layout-options .tm-shell { grid-template-columns:minmax(0,1fr); min-height:780px; }
+  #taxx-layout-options .tm-side { display:none; }
+  #taxx-layout-options .tm-menu { display:block; padding:12px 16px; border-bottom:1px solid var(--tm-line); background:var(--tm-paper); }
+  #taxx-layout-options .tm-menu summary { min-height:34px; font-weight:600; }
+  #taxx-layout-options .tm-menu .tm-navitem { font-size:14px; }
+  #taxx-layout-options .tm-content { padding:18px 16px; }
+  #taxx-layout-options .tm-top { padding:12px 16px; }
+  #taxx-layout-options .tm-globalnav { font-size:13px; }
+  #taxx-layout-options .tm-fields { grid-template-columns:1fr 1fr; }
+  #taxx-layout-options .tm-field:last-child { grid-column:1/-1; }
+  #taxx-layout-options .tm-months { grid-template-columns:repeat(3,minmax(0,1fr)); }
+}
+</style>
+<div id="taxx-layout-options">
+  <div class="viz-carousel" aria-label="So sánh bố cục TaxManager" data-previous-label="Phương án trước" data-next-label="Phương án sau">
+    <section data-variant="Sidebar phân nhóm" aria-label="Sidebar phân nhóm">
+      <div class="tm" aria-label="Bố cục sidebar phân nhóm">
+        <div class="tm-shell">
+          <aside class="tm-side">
+            <div class="tm-brand">TaxManager</div>
+            <div class="tm-navitem">Hồ sơ thuế</div>
+            <div class="tm-group">Hồ sơ đang xem</div>
+            <div class="tm-navitem tm-current">Dữ liệu 12 tháng</div>
+            <div class="tm-navitem tm-local">Người phụ thuộc</div>
+            <div class="tm-navitem tm-local">Tổng quan năm</div>
+            <div class="tm-navitem">Lịch sử tính</div>
+            <div class="tm-navitem">Báo cáo</div>
+            <div class="tm-navitem">Đối chiếu nguồn</div>
+            <div class="tm-group">Công cụ</div>
+            <div class="tm-navitem">Tính tháng</div>
+            <div class="tm-navitem">Sao lưu và khôi phục</div>
+          </aside>
+          <div class="tm-body">
+            <details class="tm-menu"><summary>TaxManager — Menu</summary><div class="tm-navitem">Hồ sơ thuế</div><div class="tm-navitem">Hồ sơ đang xem</div><div class="tm-navitem">Dữ liệu / Người phụ thuộc / Tổng quan</div><div class="tm-navitem">Lịch sử / Báo cáo / Đối chiếu</div><div class="tm-navitem">Tính tháng / Sao lưu</div></details>
+            <div class="tm-top"><span class="tm-sub">Năm 2026</span></div>
+            <div class="tm-content">
+              <div class="tm-back">Hồ sơ thuế</div>
+              <div><div class="tm-title">Thu nhập và thuế</div><div class="tm-sub">Hồ sơ đang xem</div></div>
+              <div class="tm-groupbox"><div class="tm-heading">Lương theo giai đoạn</div><div class="tm-fields"><div class="tm-field">Từ tháng<div class="tm-empty"></div></div><div class="tm-field">Đến tháng<div class="tm-empty"></div></div><div class="tm-field">Lương gross<div class="tm-empty"></div></div></div></div>
+              <div><div class="tm-lineitem">Thưởng và tháng ngoại lệ</div><div class="tm-lineitem">Người phụ thuộc</div></div>
+              <div class="tm-actions"><span class="tm-action">Xem trước 12 tháng</span><span class="tm-action tm-primary">Lưu hồ sơ</span></div>
+              <div class="tm-preview"><div class="tm-heading">Xem trước 12 tháng</div><div class="tm-months"><span>Tháng 1</span><span>Tháng 2</span><span>Tháng 3</span><span>Tháng 4</span><span>Tháng 5</span><span>Tháng 6</span><span>Tháng 7</span><span>Tháng 8</span><span>Tháng 9</span><span>Tháng 10</span><span>Tháng 11</span><span>Tháng 12</span></div></div>
+              <div class="tm-heading">Tổng quan năm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-variant="Sidebar ứng dụng + hồ sơ" aria-label="Sidebar ứng dụng và điều hướng hồ sơ riêng" hidden>
+      <div class="tm" aria-label="Bố cục sidebar ứng dụng và điều hướng hồ sơ">
+        <div class="tm-shell">
+          <aside class="tm-side"><div class="tm-brand">TaxManager</div><div class="tm-navitem tm-current">Hồ sơ thuế</div><div class="tm-navitem">Tính tháng</div><div class="tm-navitem">Sao lưu và khôi phục</div></aside>
+          <div class="tm-body">
+            <details class="tm-menu"><summary>TaxManager — Menu</summary><div class="tm-navitem">Hồ sơ thuế</div><div class="tm-navitem">Tính tháng</div><div class="tm-navitem">Sao lưu và khôi phục</div></details>
+            <div class="tm-top"><span class="tm-sub">Năm 2026</span></div>
+            <div class="tm-content">
+              <div class="tm-back">Hồ sơ thuế</div>
+              <div><div class="tm-title">Thu nhập và thuế</div><div class="tm-sub">Hồ sơ đang xem</div></div>
+              <div class="tm-page-nav"><span class="tm-active">Dữ liệu và kết quả</span><span>Lịch sử</span><span>Báo cáo</span><span>Đối chiếu</span></div>
+              <div class="tm-section-nav"><span>Lương và thưởng</span><span>Người phụ thuộc</span><span>Tổng quan năm</span></div>
+              <div class="tm-groupbox"><div class="tm-heading">Lương theo giai đoạn</div><div class="tm-fields"><div class="tm-field">Từ tháng<div class="tm-empty"></div></div><div class="tm-field">Đến tháng<div class="tm-empty"></div></div><div class="tm-field">Lương gross<div class="tm-empty"></div></div></div></div>
+              <div><div class="tm-lineitem">Thưởng và tháng ngoại lệ</div><div class="tm-lineitem">Người phụ thuộc</div></div>
+              <div class="tm-actions"><span class="tm-action">Xem trước 12 tháng</span><span class="tm-action tm-primary">Lưu hồ sơ</span></div>
+              <div class="tm-preview"><div class="tm-heading">Xem trước 12 tháng</div><div class="tm-months"><span>Tháng 1</span><span>Tháng 2</span><span>Tháng 3</span><span>Tháng 4</span><span>Tháng 5</span><span>Tháng 6</span><span>Tháng 7</span><span>Tháng 8</span><span>Tháng 9</span><span>Tháng 10</span><span>Tháng 11</span><span>Tháng 12</span></div></div>
+              <div class="tm-heading">Tổng quan năm</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section data-variant="Điều hướng trên" aria-label="Điều hướng ứng dụng phía trên" hidden>
+      <div class="tm tm-horizontal" aria-label="Bố cục điều hướng trên">
+        <div class="tm-top"><div class="tm-brand">TaxManager</div><div class="tm-globalnav"><span class="tm-current">Hồ sơ thuế</span><span>Tính tháng</span><span>Sao lưu và khôi phục</span></div></div>
+        <div class="tm-shell"><div class="tm-body"><div class="tm-content">
+          <div class="tm-back">Hồ sơ thuế</div>
+          <div><div class="tm-title">Thu nhập và thuế</div><div class="tm-sub">Hồ sơ đang xem</div></div>
+          <div class="tm-page-nav"><span class="tm-active">Dữ liệu và kết quả</span><span>Lịch sử</span><span>Báo cáo</span><span>Đối chiếu</span></div>
+          <div class="tm-section-nav"><span>Lương và thưởng</span><span>Người phụ thuộc</span><span>Tổng quan năm</span></div>
+          <div class="tm-groupbox"><div class="tm-heading">Lương theo giai đoạn</div><div class="tm-fields"><div class="tm-field">Từ tháng<div class="tm-empty"></div></div><div class="tm-field">Đến tháng<div class="tm-empty"></div></div><div class="tm-field">Lương gross<div class="tm-empty"></div></div></div></div>
+          <div><div class="tm-lineitem">Thưởng và tháng ngoại lệ</div><div class="tm-lineitem">Người phụ thuộc</div></div>
+          <div class="tm-actions"><span class="tm-action">Xem trước 12 tháng</span><span class="tm-action tm-primary">Lưu hồ sơ</span></div>
+          <div class="tm-preview"><div class="tm-heading">Xem trước 12 tháng</div><div class="tm-months"><span>Tháng 1</span><span>Tháng 2</span><span>Tháng 3</span><span>Tháng 4</span><span>Tháng 5</span><span>Tháng 6</span><span>Tháng 7</span><span>Tháng 8</span><span>Tháng 9</span><span>Tháng 10</span><span>Tháng 11</span><span>Tháng 12</span></div></div>
+          <div class="tm-heading">Tổng quan năm</div>
+        </div></div></div>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('taxx-layout-options');
+  if (!root) return;
+  root.querySelectorAll('.tm').forEach(surface => {
+    const state = { sidebar: 190, gap: 18 };
+    const render = () => {
+      surface.style.setProperty('--tm-sidebar', `${state.sidebar}px`);
+      surface.style.setProperty('--tm-gap', `${state.gap}px`);
+    };
+    render();
+    if (globalThis.Tweak) {
+      const tweak = new Tweak({ container: surface, onChange: render });
+      if (!surface.classList.contains('tm-horizontal'))
+        tweak.addSlider(state, 'sidebar', { label: 'Rộng sidebar', min: 160, max: 240, step: 8, unit: 'px' });
+      tweak.addSlider(state, 'gap', { label: 'Khoảng cách nhóm', min: 12, max: 28, step: 2, unit: 'px' });
+    }
+  });
+})();
+</script>
