@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-21T16:53:39.131Z",
+  "base": "http://127.0.0.1:5097",
+  "passed": false,
+  "afterSave": {
+    "url": "http://127.0.0.1:5097/Forecast?id=8d86ccb2-62ab-4ec0-9bd1-01b9b8c7bdad",
+    "activeTag": "BODY",
+    "focusedSave": false,
+    "hasFocus": true,
+    "scroll": 1713,
+    "gross": "30.000.000",
+    "profile": "8d86ccb2-62ab-4ec0-9bd1-01b9b8c7bdad",
+    "status": "Đã lưu hồ sơ."
+  },
+  "afterTab": {
+    "activeTag": "INPUT",
+    "activeId": "FromMonth",
+    "hasFocus": true,
+    "scroll": 427
+  },
+  "error": "Save lost focus after replacing form"
+}

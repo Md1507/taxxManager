@@ -1,0 +1,132 @@
+{
+  "timestamp": "2026-12-21T17:05:33.315Z",
+  "base": "http://127.0.0.1:5097",
+  "checks": [
+    "AddPeriod opens and focuses new salary period",
+    "AddBonus opens and focuses new bonus",
+    "AddDependentPeriod opens and focuses new period",
+    "RemovePeriod leaves focus at salary actions",
+    "RemovePeriod preserves bonus and dependents",
+    "SelectMonth focuses correct month",
+    "Hidden month keeps vi-VN fractional money",
+    "Clear confirmation receives focus",
+    "Cancel clear keeps zero and dismisses confirmation",
+    "ClearMonth clears only confirmed month",
+    "Enter previews in place without deleting periods",
+    "Preview displays entered zero",
+    "Preview keeps missing amounts distinct from zero",
+    "Save restores focus",
+    "Saved URL matches profile A",
+    "No page overflow at 320",
+    "No page overflow at 390",
+    "No page overflow at 1440",
+    "No page overflow at 1920",
+    "Reduced-motion disables month transition",
+    "Fragment navigation retains live document",
+    "Mobile menu closes after section navigation",
+    "Validation preserves attempted input and focuses summary",
+    "Successful Preview clears previous action failure",
+    "Save restores focus",
+    "Transport failure restores focus and keeps input",
+    "Uncertain save reports failure without claiming success",
+    "Pending save exposes busy and disables controls",
+    "Pending save rejects second submit",
+    "Pending save updates exactly one revision",
+    "Save restores focus",
+    "Profiles A and B have independent IDs",
+    "Reopened profile A retains payload and Unicode metadata",
+    "Profile navigation keeps current ID",
+    "Profile B does not inherit A data",
+    "Bulk undo restores blanks and keeps separately edited month"
+  ],
+  "images": [
+    {
+      "file": "forecast-editor-320.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 320,
+      "height": 1000,
+      "scroll": 2440.5
+    },
+    {
+      "file": "forecast-table-320.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 320,
+      "height": 1000,
+      "scroll": 5655.5
+    },
+    {
+      "file": "forecast-editor-390.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 390,
+      "height": 1000,
+      "scroll": 2352.5
+    },
+    {
+      "file": "forecast-table-390.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 390,
+      "height": 1000,
+      "scroll": 5388.5
+    },
+    {
+      "file": "forecast-editor-1440.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 1440,
+      "height": 1000,
+      "scroll": 1585.5
+    },
+    {
+      "file": "forecast-table-1440.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 1440,
+      "height": 1000,
+      "scroll": 3624.5
+    },
+    {
+      "file": "forecast-editor-1920.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 1920,
+      "height": 1000,
+      "scroll": 1325.5
+    },
+    {
+      "file": "forecast-table-1920.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 1920,
+      "height": 1000,
+      "scroll": 3364.5
+    },
+    {
+      "file": "forecast-validation-390.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1#nguoi-phu-thuoc",
+      "width": 390,
+      "height": 844,
+      "scroll": 437
+    },
+    {
+      "file": "forecast-network-error-390.png",
+      "url": "http://127.0.0.1:5097/Forecast?id=8b6b29f9-8d14-498e-87f4-c2b508a1cff5&month=1",
+      "width": 390,
+      "height": 844,
+      "scroll": 5364
+    },
+    {
+      "file": "monthly-bulk-undo-390.png",
+      "url": "http://127.0.0.1:5097/",
+      "width": 390,
+      "height": 844,
+      "scroll": 1072.5
+    }
+  ],
+  "passed": true,
+  "profileA": "8b6b29f9-8d14-498e-87f4-c2b508a1cff5",
+  "motion": {
+    "matches": true,
+    "duration": "0s"
+  },
+  "profileB": "a856aee5-3b2f-45c1-bddb-fdaa890bf895",
+  "console": {
+    "entries": [],
+    "truncated": false
+  }
+}

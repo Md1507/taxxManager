@@ -1,0 +1,285 @@
+{
+  "timestamp": "2026-12-22T02:03:51.830Z",
+  "checks": [
+    "Host serves current workspace.js bytes",
+    "Tab and Shift+Tab return to visible Save focus",
+    "Shift+Tab uses trusted keyboard event",
+    "Action guidance visible without overflow at 320",
+    "Mobile actions align and feedback follows Save at 320",
+    "Action guidance visible without overflow at 390",
+    "Mobile actions align and feedback follows Save at 390",
+    "Action guidance visible without overflow at 555",
+    "Mobile actions align and feedback follows Save at 555",
+    "Action guidance visible without overflow at 768",
+    "Mobile actions align and feedback follows Save at 768",
+    "Action guidance visible without overflow at 769",
+    "Action guidance visible without overflow at 1440",
+    "Space activates focused Save exactly once",
+    "Failed validation has inline feedback and focused summary",
+    "Preview clears both stale global and inline validation feedback",
+    "Rejected transport shows uncertain-save feedback",
+    "Preview clears stale transport feedback without claiming a save",
+    "Save and action guidance meet text contrast 4.5:1",
+    "Focus ring meets 3:1 against action surface",
+    "Month controls meet 24px target floor"
+  ],
+  "passed": true,
+  "sourceHash": "240c5d9268e9e732ad7270742835573224c720fb26f018972fa4d13e95fc5c77",
+  "servedHash": "240c5d9268e9e732ad7270742835573224c720fb26f018972fa4d13e95fc5c77",
+  "profile": "b516d616-ac00-4a4a-bcef-ddd23e831428",
+  "focus": {
+    "hasFocus": true,
+    "save": true,
+    "visible": true,
+    "outline": "rgb(57, 91, 64) solid 2px",
+    "outlineColor": "rgb(57, 91, 64)",
+    "background": "rgb(255, 255, 255)",
+    "top": 366,
+    "bottom": 410,
+    "height": 844,
+    "keys": [
+      {
+        "key": "Tab",
+        "shift": false,
+        "trusted": true
+      },
+      {
+        "key": "Tab",
+        "shift": true,
+        "trusted": true
+      }
+    ]
+  },
+  "actionLayouts": [
+    {
+      "width": 320,
+      "overflow": false,
+      "preview": {
+        "x": 28,
+        "y": 340,
+        "width": 249,
+        "height": 44,
+        "bottom": 384
+      },
+      "save": {
+        "x": 28,
+        "y": 396,
+        "width": 249,
+        "height": 44,
+        "bottom": 440
+      },
+      "feedback": {
+        "x": 28,
+        "y": 452,
+        "width": 249,
+        "height": 21,
+        "bottom": 473
+      },
+      "hintVisible": true
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "preview": {
+        "x": 28,
+        "y": 340,
+        "width": 319,
+        "height": 44,
+        "bottom": 384
+      },
+      "save": {
+        "x": 28,
+        "y": 396,
+        "width": 319,
+        "height": 44,
+        "bottom": 440
+      },
+      "feedback": {
+        "x": 28,
+        "y": 452,
+        "width": 319,
+        "height": 21,
+        "bottom": 473
+      },
+      "hintVisible": true
+    },
+    {
+      "width": 555,
+      "overflow": false,
+      "preview": {
+        "x": 28,
+        "y": 340,
+        "width": 484,
+        "height": 44,
+        "bottom": 384
+      },
+      "save": {
+        "x": 28,
+        "y": 396,
+        "width": 484,
+        "height": 44,
+        "bottom": 440
+      },
+      "feedback": {
+        "x": 28,
+        "y": 452,
+        "width": 484,
+        "height": 21,
+        "bottom": 473
+      },
+      "hintVisible": true
+    },
+    {
+      "width": 768,
+      "overflow": false,
+      "preview": {
+        "x": 28,
+        "y": 340,
+        "width": 697,
+        "height": 44,
+        "bottom": 384
+      },
+      "save": {
+        "x": 28,
+        "y": 396,
+        "width": 697,
+        "height": 44,
+        "bottom": 440
+      },
+      "feedback": {
+        "x": 28,
+        "y": 452,
+        "width": 697,
+        "height": 21,
+        "bottom": 473
+      },
+      "hintVisible": true
+    },
+    {
+      "width": 769,
+      "overflow": false,
+      "preview": {
+        "x": 266.90625,
+        "y": 358,
+        "width": 204.1953125,
+        "height": 44,
+        "bottom": 402
+      },
+      "save": {
+        "x": 483.1015625,
+        "y": 358,
+        "width": 132.7734375,
+        "height": 44,
+        "bottom": 402
+      },
+      "feedback": {
+        "x": 627.875,
+        "y": 369.5,
+        "width": 86.125,
+        "height": 21,
+        "bottom": 390.5
+      },
+      "hintVisible": true
+    },
+    {
+      "width": 1440,
+      "overflow": false,
+      "preview": {
+        "x": 751.40625,
+        "y": 366,
+        "width": 204.1953125,
+        "height": 44,
+        "bottom": 410
+      },
+      "save": {
+        "x": 967.6015625,
+        "y": 366,
+        "width": 132.7734375,
+        "height": 44,
+        "bottom": 410
+      },
+      "feedback": {
+        "x": 1112.375,
+        "y": 377.5,
+        "width": 86.125,
+        "height": 21,
+        "bottom": 398.5
+      },
+      "hintVisible": true
+    }
+  ],
+  "previewAfterValidation": {
+    "gross": "30.000.000",
+    "status": "Đã cập nhật xem trước. Thay đổi chưa được lưu.",
+    "errors": "",
+    "global": ""
+  },
+  "metrics": {
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.129 Electron/45.6.1 Safari/537.36",
+    "save": {
+      "foreground": "rgb(255, 255, 255)",
+      "background": "rgb(57, 91, 64)",
+      "ratio": 7.651837868563962
+    },
+    "hint": {
+      "foreground": "rgb(82, 96, 87)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 6.625566981289919
+    },
+    "focus": {
+      "color": "rgb(57, 91, 64)",
+      "background": "rgb(255, 255, 255)",
+      "ratio": 7.651837868563962
+    },
+    "targets": [
+      {
+        "width": 98.328125,
+        "height": 72
+      },
+      {
+        "width": 98.3359375,
+        "height": 72
+      },
+      {
+        "width": 98.3359375,
+        "height": 72
+      },
+      {
+        "width": 98.328125,
+        "height": 72
+      },
+      {
+        "width": 98.3359375,
+        "height": 72
+      },
+      {
+        "width": 98.3359375,
+        "height": 72
+      },
+      {
+        "width": 98.328125,
+        "height": 72
+      },
+      {
+        "width": 98.3359375,
+        "height": 72
+      },
+      {
+        "width": 98.3359375,
+        "height": 72
+      },
+      {
+        "width": 98.328125,
+        "height": 72
+      },
+      {
+        "width": 98.3359375,
+        "height": 72
+      },
+      {
+        "width": 98.3359375,
+        "height": 72
+      }
+    ]
+  }
+}

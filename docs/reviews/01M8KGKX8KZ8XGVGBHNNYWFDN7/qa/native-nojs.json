@@ -1,0 +1,45 @@
+{
+  "timestamp": "2026-12-22T02:05:33.642Z",
+  "mode": "nojs",
+  "checks": [
+    "Chrome settings API reports native zoom 200%",
+    "200% uses browser zoom rather than CSS zoom or pinch emulation",
+    "JavaScript is actually disabled by Chrome setting; native fallback and noscript visible",
+    "Native no-JS POST previews twelve months with decimal comma",
+    "Native no-JS save preserves month twelve decimal",
+    "Native no-JS validation preserves attempted value and other month"
+  ],
+  "passed": true,
+  "browser": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/159.0.8154.110",
+    "revision": "@8a32dd3c15dc781493b54692a3a218ee04c204e9",
+    "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "jsVersion": "15.9.128.73"
+  },
+  "window": {
+    "windowId": 1475639709,
+    "bounds": {
+      "left": 10,
+      "top": 10,
+      "width": 1440,
+      "height": 1000,
+      "windowState": "normal"
+    }
+  },
+  "nativeZoom": 2,
+  "settings": {
+    "javascript": 2
+  },
+  "metrics": {
+    "width": 707,
+    "height": 450,
+    "dpr": 2,
+    "visualScale": 1,
+    "cssZoom": "1",
+    "marker": false,
+    "optionsHidden": true,
+    "fallbackVisible": true,
+    "noscriptVisible": true
+  }
+}

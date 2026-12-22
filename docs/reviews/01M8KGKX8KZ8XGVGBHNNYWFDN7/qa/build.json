@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-12-22T09:06:13.1601802+07:00",
+  "head": "696257d04171a1abbe951b1f725ae27ef5626dc6",
+  "host": "http://127.0.0.1:5097",
+  "contentRoot": "D:/Project/taxxManager/src/TaxManager.Web",
+  "files": [
+    {
+      "sha256": "240C5D9268E9E732AD7270742835573224C720FB26F018972FA4D13E95FC5C77",
+      "path": "src/TaxManager.Web/wwwroot/workspace.js"
+    },
+    {
+      "sha256": "20215F680EE9DB8F7CDC0EE02FA8D399CA7F4B2AE07DE612E8C5C87D68C555D7",
+      "path": "src/TaxManager.Web/wwwroot/site.css"
+    },
+    {
+      "sha256": "7900F51D172ECB469CA943EFA4A83A21CB34D8BD43E7B1E1F5D788A96E63C641",
+      "path": "src/TaxManager.Web/Pages/Forecast.cshtml"
+    },
+    {
+      "sha256": "0C3EE00D56BDD8E112652E98F29CD8AD433ABFB4C3AD9DB852B84C565EAFCE16",
+      "path": "src/TaxManager.Web/bin/Debug/net10.0/TaxManager.Web.dll"
+    },
+    {
+      "sha256": "E96EE8970374497E4A135DA8ECD58F41346EF96F7DC38FFE79181D4B161DD578",
+      "path": "tests/TaxManager.Web.Tests/Forecasting/EditorMonthsInputBlackBoxTests.cs"
+    }
+  ]
+}

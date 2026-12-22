@@ -253,7 +253,11 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 @media(max-width:48rem){main{padding:var(--space-6) var(--gutter-mobile)}.sidebar,.topbar,footer{padding-inline:var(--gutter-mobile)}.form-grid{grid-template-columns:1fr}fieldset{padding:var(--space-4)}.form-region{padding:var(--space-0)}.annual-totals{grid-template-columns:1fr}.annual-totals dt{padding-bottom:var(--space-0)}.annual-totals dd{text-align:left}.annual-summary{padding:var(--space-4)}.annual-summary .annual-amount{font-size:var(--font-xl);overflow-wrap:anywhere}.basis p{min-width:0}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto;transition-duration:var(--motion-none)}}
 @media(max-width:70rem){.salary-period-intro{grid-template-columns:minmax(0,1fr)}.salary-terms{border-left:0;border-top:var(--border-width) solid var(--divider);padding:var(--space-4) 0 0}}
-@media(max-width:48rem){.profiles-page h1,.forecast-heading h1,.month-detail-page h1,.annual-history>h1{font-size:var(--font-xl)}.form-grid.salary-period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.salary-period-grid>div:last-child{grid-column:1/-1}.input-panel{padding:var(--space-4)}.profile-rows{padding-inline:var(--space-4)}.month-detail-page>section{padding:var(--space-4)}.form-actions{padding:var(--space-3)}.form-actions>.hint{display:none}.form-actions .actions{gap:var(--space-3);justify-content:flex-end}.form-actions .actions>a{flex-basis:100%;text-align:right}}
+@media(max-width:48rem){.profiles-page h1,.forecast-heading h1,.month-detail-page h1,.annual-history>h1{font-size:var(--font-xl)}.form-grid.salary-period-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.salary-period-grid>div:last-child{grid-column:1/-1}.input-panel{padding:var(--space-4)}.profile-rows{padding-inline:var(--space-4)}.month-detail-page>section{padding:var(--space-4)}.form-actions{padding:var(--space-3)}.form-actions>.hint{display:none}.form-actions .actions{gap:var(--space-3);justify-content:flex-end}.form-actions .actions>a{flex-basis:100%;text-align:right}
+  #forecast-form .form-actions{display:grid;grid-template-columns:minmax(0,1fr)}
+  #forecast-form .form-actions .actions{display:grid;grid-template-columns:minmax(0,1fr);margin:0}
+  #forecast-form .form-actions [data-preview-status]:empty{display:none}
+}
 .input-panel>.choice-field{padding:0;margin-block:var(--space-4);background:transparent}
 .choice-field legend{float:none;width:auto;margin-bottom:var(--space-2)}
 .choice-row{display:flex;flex-wrap:wrap;gap:var(--space-4)}

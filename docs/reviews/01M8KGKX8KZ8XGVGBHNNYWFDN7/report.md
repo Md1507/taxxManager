@@ -1,61 +1,128 @@
-# Báo cáo UI Đ2 — phần đang thực hiện
+# Báo cáo UI Đ2 — sửa focus và thanh hành động mobile
 
-## Phạm vi và hợp đồng
+Kết luận tự kiểm: đã sửa mất focus sau Lưu, bổ sung bằng chứng browser và chỉnh thanh hành động theo ảnh người dùng ngày22/12/2026. Đây là tự kiểm triển khai sau lượt review đã ghi; không phải review độc lập lần hai hoặc phê duyệt Bint.
 
-Chế độ b-ui: in-system. Hệ thống dùng Inter, token và xanh rừng hiện có. Người dùng nhập dự báo theo tháng; hành động chính là xem trước và lưu. Các trạng thái thiếu, lỗi và chưa lưu cần được giữ; trên điện thoại nhóm điều hướng thu vào menu, lưới nhập xếp một cột. Tránh thẻ thống kê và trang trí không phục vụ tính thuế.
+Phạm vi sửa lần này: workspace.js và recipe mobile trong site.css. Chế độ b-ui in-system; giữ Inter, token, xanh rừng, route/handler/payload và Preview đứng trước Lưu. Bảng vẫn sau toàn bộ đầu vào và Preview/Lưu, trước kết quả năm [k:01MA2GCBKHHK0JWENRGWNSHQWV]. Không sửa PageModel/service/schema/test frozen.
 
-Baseline: HEAD db64150ddb, cây có hai tài liệu phản hồi người dùng chưa theo dõi. Chưa có ảnh baseline hoặc build ứng dụng được kiểm bằng mắt. Phần này chưa nghiệm thu UI.
+Phương pháp: Hallmark app, rubric Impeccable Operate trong quy trình dự án; critique tuần tự cùng người tự kiểm, không nhận là hai assessment cách ly.
 
-## Thay đổi và critique
+## Build và dữ liệu
 
-Điều hướng dùng layout ngang trên desktop, giữ nav, link fragment và menu hiện hữu. Các trường thưởng và người phụ thuộc được đặt trong lưới, vẫn giữ label, tên trường và thứ tự DOM. Bảng xem trước không chuyển vị trí. Chưa kiểm hình thức thực tế, độ rõ ngữ cảnh hồ sơ hay các thao tác trên app thật.
+- HEAD: 696257d04171a1abbe951b1f725ae27ef5626dc6. Delta sản phẩm lượt sửa: workspace.js, site.css. Báo cáo cũ nói không có browser đã được thay bằng kết quả thực.
+- Host synthetic riêng http://127.0.0.1:5097, Development; DLL src/TaxManager.Web/bin/Debug/net10.0/TaxManager.Web.dll build từ HEAD, Razor không đổi trong lượt sửa. SHA-256 DLL0C3EE00D56BDD8E112652E98F29CD8AD433ABFB4C3AD9DB852B84C565EAFCE16; build lại sau đó vẫn cùng hash.
+- Static content từ src/TaxManager.Web/wwwroot. Hash cuối trong qa/build.json: JS240C5D9268E9E732AD7270742835573224C720FB26F018972FA4D13E95FC5C77, CSS20215F680EE9DB8F7CDC0EE02FA8D399CA7F4B2AE07DE612E8C5C87D68C555D7. Kiểm hẹp đối chiếu bytes JS qua HTTP với source, không chỉ dựa timestamp DLL.
+- Fixture tổng hợp: A = 8b6b29f9-8d14-498e-87f4-c2b508a1cff5 và B = a856aee5-3b2f-45c1-bddb-fdaa890bf895, ghi trong qa/browser-qa.json. A có gross, thưởng tháng12, người phụ thuộc, zero tháng1, bảo hiểm tháng12 1.234,50, nguồn và note Unicode. Pending Save xác nhận revision chỉ tăng một lần. Fixture follow-up thanh hành động b516d616-ac00-4a4a-bcef-ddd23e831428 trong qa/focus-feedback.json.
+- A/B được lưu/mở lại trong cùng host của bài tổng hợp. Các lần host follow-up tạo kho synthetic riêng cho kiểm focus/layout, không dùng chúng để tuyên bố mở lại A/B qua restart. Kiểm đổi host và ngày nhập nằm trong test HTTP hồi quy.
+- Orca Electron45.6.1/Chrome156.0.8078.129 cho luồng chính; Chrome headless159.0.8154.110, profile TEMP riêng, cho native zoom/no-JS. Orca CLI chạy từ TEMP, giữ tab/app người dùng [k:01M8P13MR9MPRNXSRWGVYMH4Z7].
+- Ảnh forecast-editor-* và forecast-table-* là mốc sau sửa focus đầu tiên, trước thay đổi riêng thanh hành động mobile; còn áp dụng cho editor/dữ liệu/container/vị trí bảng. Thanh hành động cuối dùng actions-aligned-*, keyboard-save-focus-390.png và ảnh native mới ngày22/12. Không dùng ảnh thanh hành động cũ nghiệm thu CSS cuối.
 
-Gộp hướng dẫn trước/sau:
+## Critique trước detector
 
-| Trước | Sau |
+Người dùng cần nhập dữ liệu, nhận ra đúng tháng ngoại lệ, Preview rồi Lưu mà không mất vị trí. Lưới tháng hiện ngay tháng đang sửa/đã nhập/chưa nhập; không cần cuộn hết bảng để chọn tháng trên phone. Grid thưởng/người phụ thuộc gọn ở desktop và xếp một cột trên mobile; container vẫn giới hạn ở1920.
+
+Trước sửa, Save thay toàn bộ nội dung form làm tháo phần tử đang focus khỏi DOM. activeElement=BODY, Tab quay về FromMonth và cuộn từ1713 lên427. Sau sửa, focus trở về nút Lưu mới ngay, không đợi motion; giữ nút tại y546 dù scroll đổi từ1713 sang1857 do form cao hơn. Tab đi tiếp tới bảng. Fetch lỗi cũng bật lại control và trả focus về submitter còn kết nối. Bằng chứng focus-before.json, focus-after.json và focus-regression.mjs.
+
+Preview mới xóa cả thông báo toàn cục và thông báo đặt cạnh hành động của lần trước. Lỗi Lưu không còn nằm cạnh nút khi Preview hợp lệ; Preview vẫn báo chưa lưu. Lỗi kết nối khi Lưu nói chưa nhận được kết quả, không khẳng định server chưa ghi dữ liệu.
+
+Ảnh người dùng cho thấy Preview nằm riêng một hàng, Lưu và trạng thái chen hàng sau. Recipe mobile hiện đặt hai nút cùng chiều rộng trong một cột, trạng thái thành dòng dưới Lưu. Tại555px: hai nút rộng484px, cao44px, cùng x28 và cách12px. Từ769px giữ hai nút cùng hàng. Hướng dẫn Preview không lưu vẫn ở trên.
+
+| Trước | Sau, thông tin giữ lại |
 |---|---|
-| Giải thích lương gross trống trong vùng tháng; giải thích thưởng đã gồm gross trong vùng thưởng. | Một hướng dẫn chung trước vùng dữ liệu giữ cả hai ý. |
+| Giải thích gross trống ở vùng tháng; giải thích thưởng đã gồm gross ở vùng thưởng | Một hướng dẫn chung trước dữ liệu: tháng trống dùng lương giai đoạn; chọn thưởng đã gồm gross khi đã nằm trong gross tháng nhận |
+| Phản hồi Lưu chen cạnh nút trên phone | Cùng thông tin phản hồi, thành dòng dưới hai nút; không xóa lỗi, nguồn hoặc giới hạn |
+
+Recipe text: số căn phải; Chưa nhập phân biệt0; trạng thái/nguồn gần số, lỗi tại ô và summary. Cảnh báo nguồn chưa xác minh, ngoại lệ ở đầu bảng. Không thêm panel hoặc link lặp. Ở320px, đoạn note căn đều còn khoảng chữ lớn: recipe cũ được ghi nhận, không coi là lỗi dữ liệu và không âm thầm mở rộng sửa.
+
+Đã rà10 nhóm heuristic trong luồng này: trạng thái xử lý; ngôn ngữ tháng/lương; hủy xóa và undo; nhất quán control; chặn gửi trùng; nhận biết tháng; hiệu quả Enter/bàn phím; phân cấp nút/tiết chế note; giữ input và phục hồi focus khi lỗi; hướng dẫn tại hành động. Người mới nhận ra Preview không lưu; người dùng bàn phím tiếp tục đúng vùng. Không suy UX đạt chỉ từ lint.
 
 ## Audit và ma trận bằng chứng
 
-| Màn/trạng thái | 320 | 390 | 1440 | 1920 | Zoom 200% |
+| Màn/trạng thái | 320 | 390 | 1440 | 1920 | Native zoom200% |
 |---|---|---|---|---|---|
-| Forecast, shell và editor | Chưa kiểm | Chưa kiểm | Chưa kiểm | Chưa kiểm | Chưa kiểm |
+| Editor/bảng tháng | Đã kiểm, không page overflow | Đã kiểm, không page overflow | Đã kiểm lưới/bảng | Đã kiểm container giới hạn | Nội dung/focus không tràn ở707×450 |
+| Thanh Preview/Lưu cuối | Nút249×44, thẳng hàng | Nút319×44, thẳng hàng | Hai nút cùng hàng | Desktop recipe không đổi, ảnh container trước còn áp dụng | Đã kiểm CSS cuối, Save focus và Tab tiếp |
+| Validation/mạng/chờ | Luồng chung; chưa có ảnh riêng mọi trạng thái tại320 | Đã kiểm input/focus/busy/mạng | Regression Save/Tab | N/A cho phép kiểm riêng lỗi tại1920 | Validation no-JS và Save có JS đã kiểm |
 
-Runner cấm trình duyệt trong bước này; chưa có ảnh, kiểm Tab/Enter, focus, no-JS thực, reduced-motion hoặc thao tác tháng trên app thật. Không có kết luận về responsive, accessibility, contrast hoặc trải nghiệm. Đã bổ sung mã cập nhật tại chỗ cho thêm/bỏ/chọn/xóa/lưu; chưa xác nhận tương tác trong trình duyệt. Chưa chấm năm chiều Impeccable do thiếu bằng chứng render.
+Ảnh trong qa/: forecast-editor-{320,390,1440,1920}.png, forecast-table-{320,390,1440,1920}.png; forecast-validation-390.png, forecast-network-error-390.png, monthly-bulk-undo-390.png. Ảnh cuối: actions-aligned-{320,390,555,1440}.png, keyboard-save-focus-390.png, native-nojs-{preview,error}-200.png, native-zoom200-{save-focus,tab}.png. JSON ghi viewport/URL/scroll; không suy ảnh chứng minh phần ngoài khung.
+
+- Breakpoint555/768/769: tọa độ nút, thứ tự status, hướng dẫn hiện, không page overflow.320/390/555/768 dùng một cột,769 trở lên desktop.
+- Bàn phím: Tab/Shift+Tab tới Save, Space lưu đúng một lần; Enter input tiếp tục Preview không xóa giai đoạn. document.hasFocus=true, :focus-visible=true, sự kiện Tab isTrusted=true; outline xanh2px trong viewport. Không dùng JS focus để tạo bằng chứng bàn phím [k:01M98MC8HDMHYC9MC3QNJE7QPG].
+- 36 checks trong qa/browser-qa.json: thêm/bỏ giai đoạn, thêm thưởng/người phụ thuộc; chọn/xác nhận/hủy/xóa tháng; Save, validation, rejected fetch, busy/gửi trùng, revision, fragment/menu, A/B và bulk apply/undo. Fetch reject chỉ inject trong tab QA, không nhận là kiểm mọi sự cố server/mạng.
+- 21 checks trong qa/focus-feedback.json: focus/bàn phím, status cũ được xóa, layout và contrast. Helper từng chọn sai nhãn, đo outline sau blur và một lượt Preview chưa đạt; đã thu trạng thái rồi chạy lại cùng assertion qua. Không đổi CSS để hợp thức hóa đo sai.
+- No-JS thật: Chrome setting javascript=2, noscript/fallback hiện, không có money marker. POST Preview đủ12 tháng; chọn tháng12; nhập số thập phân không nhóm; Save; lỗi giữ attempted value và dữ liệu tháng khác. Sau đó bật JS=1 trong profile QA.
+- Zoom thật: native Chrome settings API setDefaultZoom(2), API trả2; window1440×1000, viewport707×450, DPR2, CSS zoom1, visualViewport.scale1. Không dùng resize/CSS zoom/pinch thay browser zoom. Đây là headless CDP, không nhận là kiểm GUI của OS.
+- Reduced-motion: media reduce cho transitionDuration0s. Recipe bình thường giữ token motion hiện hữu. Focus không có timeout/chờ animation.
+- Contrast computed: Save trắng trên rgb(57,91,64)=7,65:1; hướng dẫn rgb(82,96,87) trên trắng=6,63:1; outline đang focus xanh trên trắng=7,65:1. Không suy thành contrast toàn app.
+- Touch:12 nút tháng ở390 khoảng98,3×72px, nút Preview/Lưu cao44px; chưa thao tác thiết bị touch vật lý hoặc screen reader.
+- Tiền tháng12 ẩn giữ1.234,50; tháng1 zero khác missing; metadata Unicode/nguồn giữ khi mở A; B không nhận dữ liệu A; undo giữ tháng sửa riêng. Không đổi parser/format [k:01M8F49W9Q99372V01ZZBZV6NK].
+
+| Chiều audit | Nhận định trong phạm vi | Căn cứ/giới hạn |
+|---|---|---|
+| Accessibility |3| Focus/keyboard/labels/phản hồi/contrast action; chưa screen reader hoặc contrast toàn app |
+| Performance | Rà mã, không chấm runtime toàn app | Vài lần đọc hình học mỗi submit; không thêm loop tháng, thư viện, animation layout hoặc asset; không benchmark riêng |
+| Theming |3| Giữ token/Inter; literal Google/QR cũ còn tồn tại |
+| Responsive |3| Viewport/hai phía breakpoint/native zoom; chưa touch vật lý |
+| Implementation integrity |3| IDs/hooks/payload/fallback giữ; frozen không sửa; tự kiểm không thay review độc lập |
 
 ## Công cụ và phát hiện
 
-`sh .agents/skills/b-ui/scripts/floor.sh src/TaxManager.Web/wwwroot/site.css src/TaxManager.Web/Pages/Forecast.cshtml` chạy ngoài sandbox vì sh trong sandbox lỗi CreateFileMapping; script chỉ quét CSS:
+Sàn source cuối: `sh .agents/skills/b-ui/scripts/floor.sh src/TaxManager.Web/Pages/Forecast.cshtml src/TaxManager.Web/wwwroot/site.css src/TaxManager.Web/wwwroot/workspace.js`. Script chỉ quét CSS, không hỗ trợ Razor/JS. Output đầy đủ qa/floor.txt; bảng tóm tắt thật:
 
-| Luật | Số ứng viên |
-|---|---:|
-| F1 | 4 |
-| F2, F3, F4, F4b, F5, F6, F11 | 0 mỗi luật |
-| R0 | 3 |
-| R5 | 3 |
-| R1, R2, R3, R6, R9, R10, R14, R15, R17, R18 | 0 mỗi luật |
+```text
+F1  4  số liệu/lời chứng cần nguồn
+F2  0  bỏ outline không có focus-visible cùng dòng
+F3  0  div/span bấm được
+F4  0  img thiếu alt
+F4b 0  nút chỉ có icon (kiểm aria-label)
+F5  0  ô nhập (kiểm nhãn)
+F6  0  animation (kiểm nhánh reduced-motion)
+F11 0  tràn ngang ở màn nhỏ
+R0  3  màu literal (dự án có token thì dùng token)
+R1  0  gradient chuyển sắc / chữ gradient
+R2  0  glow, bóng màu, vệt mờ
+R3  0  nhãn chữ HOA giãn chữ
+R5  3  meta nối ' · ', mũi tên dính chữ
+R6  0  đánh số 01/02/03
+R9  0  chuyển động trang trí
+R10 0  giá trị lẻ ngoài thang
+R14 0  chữ quảng cáo / chấm than / lorem
+R15 0  placeholder thay nội dung thật
+R17 0  animate thuộc tính bố cục
+R18 0  emoji làm icon / trang trí
+```
 
-F1 là các phép tính độ rộng CSS, không phải số liệu hiển thị. R0 là màu có sẵn của nút Google và nền QR; R5 là dấu phân cách trong comment, không hiển thị. Các luật chỉ đọc chưa được xác nhận đầy đủ. Quét bổ sung bản sao nguyên byte Forecast.cshtml với đuôi html: F5 có 39 ứng viên; các input hiển thị có label asp-for tương ứng, nhưng kiểm source không thay render Razor. Các luật còn lại đều 0. Không xem kết quả này là nghiệm thu accessibility.
+F1 cả4 là phép tính độ rộng CSS, không phải dữ kiện sản phẩm. R5 cả3 là comment không render. R0 là3 dòng Google/QR cũ, ngoài recipe editor/action thay đổi, được giữ nguyên và không nhận là toàn CSS sạch. Không có confirmed FAIL mới trong phần sửa. Luật chỉ đọc F9/F10/F12–F15/R4/R7/R8/R11–R13/R16 đối chiếu trong phạm vi control/trạng thái tại ma trận; chưa kiểm screen reader/toàn app. Scan không thay render.
 
-Hallmark `node C:/Users/LENOVO/.agents/skills/hallmark/scripts/sloplint.mjs src/TaxManager.Web/wwwroot/site.css --scope app --genre modern-minimal`: 6 FAIL, 3 WARN, 1 NOTE ở quy tắc có sẵn cho Google/QR, viền kết quả năm, panel và căn đều; chưa sửa trong lượt này. Impeccable detector chưa chạy. Các kết quả này không chứng minh thay đổi đã đạt.
+Hallmark2.0.0: `node C:/Users/LENOVO/.agents/skills/hallmark/scripts/sloplint.mjs src/TaxManager.Web/wwwroot/site.css --scope app --genre modern-minimal`. qa/hallmark.txt ghi6 FAIL,3 WARN,1 NOTE:6 FAIL là literal màu/font Google/QR cũ; WARN viền annual-difference, container chung và justify; NOTE gap10px Google. Chúng còn tồn tại, không tuyên bố toàn stylesheet Hallmark pass. Recipe sửa dùng token; không thêm font/màu literal/gradient/panel/motion. Không áp hero/marketing hoặc overflow-x:clip trái hợp đồng app.
+
+Impeccable detector chưa chạy vì không có launcher/reference package cài trong cây; chỉ dùng rubric của dự án, không gọi là detector pass, không cài thêm package.
+
+Kiểm nền:
+
+- `node --check src/TaxManager.Web/wwwroot/workspace.js`: qua.
+- `bint test affected --run` sau activate SDK10.0.404 chọn module do docs/ảnh ngoài ecosystem; thực chạy Core209/209, Data340/340. Web build bị host QA12652 khóa DLL MSB3021/MSB3027. Đã dừng riêng host đó và build lại Web thành công. Không báo toàn lệnh affected xanh; log qa/affected-test.txt giữ kết quả và lỗi thật.
+- Lượt Web trước bị người dùng yêu cầu stop: không tính pass. Lượt tiếp tục dùng `dotnet test tests/TaxManager.Web.Tests/TaxManager.Web.Tests.csproj --no-build --no-restore --disable-build-servers -m:1 --logger 'console;verbosity=normal' --blame-hang-timeout 180s`: **420/420 qua**, output qa/web-test.txt. EF has-pending-model-changes sau Web: **không có thay đổi model kể từ migration cuối**, qa/ef-model.txt. Không chạy lại Core/Data đã xanh.
+- NU1902/NU1903 Identity10.0.15 và xUnit2031 có sẵn; giữ trong log, không đổi dependency ở phiếu UI. Mốc check-12/13 cũ không thay nghiệm thu cây cuối. Không đổi verify.command hoặc tự chạy task approve/verify/status.
+
+| Finding đã ghi | Xử lý triển khai/tái kiểm |
+|---|---|
+|01M8KGKX8KZ8XGVGBHNNYWFDN7.1: Save mất focus| Sửa thành công/lỗi; regression trước đỏ/sau xanh; vị trí nút, Tab/Shift+Tab/Space được kiểm |
+|01M8KGKX8KZ8XGVGBHNNYWFDN7.2: thiếu bằng chứng UI| Thu ảnh/browser/native zoom/no-JS/fixture thật; báo cáo thay khẳng định thiếu browser cũ. Không tự cập nhật verdict review |
+
+Tri thức01MACSKGT80PD8J3SXWPPMA3TY về focus sau replace form đã ghi candidate, chưa duyệt.
 
 ## Bàn giao
 
-Chưa đủ bằng chứng nghiệm thu các tiêu chí UI. Cần kiểm đúng build/fixture trên browser, chụp 320/390/1440/1920, bàn phím, Enter, JS tắt, zoom và xác minh hồ sơ A/B. Không có host hoặc tab nào được tạo trong lượt này.
+AC-1: editor/grid/thứ tự bảng được đối chiếu ảnh, có note trước/sau. AC-2: fragment giữ document, menu đóng, ID/route A/B đúng; shell/no-JS hiện hữu giữ nguyên. AC-3: focus/vị trí/pending/success/error/Enter/reduced-motion được kiểm, chỉnh mobile theo ảnh người dùng. AC-4: browser và HTTP bảo vệ payload/tháng ẩn/zero/ngoại lệ/metadata/bulk undo. AC-5: có gói bằng chứng và output thật; công khai lỗi stylesheet cũ và giới hạn, không tự phê duyệt toàn app.
 
-Lượt sửa lõi: kiểm hẹp Bint ban đầu không tìm thấy SDK; SDK 10.0.404 có tại `.dotnet` và kích hoạt được bằng `scripts/dev/activate-dotnet.ps1`. Sau kích hoạt, `bint task check` báo shell Git for Windows không khởi động được trong sandbox (CreateFileMapping, Win32 error 5), chưa có kết quả kiểm nền. Không coi lượt này là kiểm xanh.
+Chưa screen reader, touch vật lý hoặc GUI của OS; không có nhận định contrast cho mọi phần app. Bint Core vẫn quyết định cổng/trạng thái. Không commit/stage/stash/reset/push, không sửa frozen. Không ghi review lần hai.
 
-## Bổ sung lượt 01MA723D7KBWG635VKJDD5EEGX
+Tab Orca do script tạo được đóng trong finally, viewport/media trả lại. Chrome QA riêng trả native zoom100% và bật JS trước khi đóng (qa/cleanup.json). Host5097 đóng sau khi thu bằng chứng; giữ preview5088 và host/tab người dùng.
 
-Đã bổ sung POST tại chỗ cho thêm/bỏ giai đoạn, thêm thưởng/người phụ thuộc, chọn và xác nhận/xóa tháng, lưu; phản hồi chờ/lỗi/kết quả, bảo toàn submitter và dùng lại định dạng tiền trên mọi ô sau khi thay biểu mẫu. Các điều khiển tạm khóa trong lúc chờ để không ghi đè lần nhập mới. Không có bằng chứng browser xác nhận focus, cuộn, khóa chờ, mất kết nối, dữ liệu hoặc điều hướng sau lưu. Danh sách ghi chú trước/sau ở trên là thay đổi thực tế trong diff, chưa được đối chiếu bằng ảnh.
+### Trạng thái Bint sau đối chiếu ngày22/12
 
-`node --check src/TaxManager.Web/wwwroot/workspace.js` qua. `dotnet test tests/TaxManager.Web.Tests/TaxManager.Web.Tests.csproj --no-restore --filter FullyQualifiedName~EditorMonthsInputBlackBoxTests -m:1 -p:UseSharedCompilation=false` qua 22/22 trước nhóm sửa cuối. Lượt kiểm lại đồng thời với Bint bị MSB4018 do khóa `rpswa.dswa.cache.json`, không coi là lỗi chức năng. Cần chạy lại tuần tự sau khi Bint hoàn tất. Cảnh báo NU1902/NU1903 xuất hiện trong build; không thay phiên bản package trong phiếu UI.
+Đã cập nhật tự đánh giá cả5 AC bằng `bint task criteria 01M8KGKX8KZ8XGVGBHNNYWFDN7 ... met --evidence ...`; thay các mục AC-1/AC-3 unmet lỗi thời từ19/12. Đây không phải approval.
 
-Sau khi build của Bint đã hoàn tất, chạy lại test đóng băng với `--no-build --no-restore --filter FullyQualifiedName~EditorMonthsInputBlackBoxTests -m:1`: qua 22/22. Test này là HTTP, không thực thi tương tác JavaScript trong trình duyệt.
+Bint vẫn `interrupted`, `flow_step=b-review`, `reason_code=runner_died`, `resume_from=in_review`. Danh sách done_blockers hiện chỉ còn “mã đã thay đổi sau lần kiểm chứng cuối”; hai finding review cũ vẫn mở để Bint xử lý, không bị tự đóng bằng kết quả tự kiểm. Không có bằng chứng lỗi sản phẩm mới còn chưa sửa trong phạm vi đã kiểm.
 
-Kiểm Bint `check-12.log` ghi Core 209/209, Data 340/340 và Web 420/420; đây là mốc trước một số sửa JavaScript/báo cáo cuối. `check-13.log` không khởi động được Git sh do `CreateFileMapping`, Win32 error 5; Bint báo bỏ qua, chưa có kết quả kiểm nền. Không coi lần bỏ qua là cổng kiểm đã qua. Theo giới hạn bước này không tự chạy toàn bộ suite; Bint thực hiện verify sau bước.
-
-Sàn b-ui chạy lại trên Forecast.cshtml, site.css, workspace.js: chỉ site.css được quét, bảng F1=4, R0=3, R5=3, các luật còn lại bằng 0 như trên. Quét bản sao nguyên byte Forecast.cshtml đuôi html: F5=39, các luật còn lại bằng 0; label Razor có trong source, chưa xác nhận render. Các luật chỉ đọc chưa có đủ bằng chứng. Sàn không kiểm JavaScript hoặc thay thế browser.
-
-Kiểm tay cần thực hiện trên build mới: mở Forecast tại 320/390/1440/1920; tạo hồ sơ A, thêm/bỏ giai đoạn, thưởng, người phụ thuộc, chọn/hủy/xóa tháng, kiểm focus và vị trí, nhập tiền tháng ẩn, Preview bằng Enter, lưu; mở B rồi quay lại A kiểm ID và dữ liệu. Thử lỗi validation, mất mạng lúc gửi, gửi lặp, giảm chuyển động, Tab, zoom 200%, JavaScript tắt và bulk apply/undo. Ghi ảnh đúng fixture, route và revision; không dùng ảnh cũ làm bằng chứng mới.
+Trước khi chạy workflow tới hoàn tất cần giữ quyết định không commit: `.bint/config.yml:190` đang `workflow.commit: auto`, còn phiếu cấm commit/stage/stash/reset/push. CLI resume hiện không có cờ no-commit cho phiếu cũ. Không tự đổi cấu hình ngoài scope, không gọi approve/verify/status hoặc ghi review lần hai để vượt cổng. Cần cấu hình Bint giữ thay đổi chưa commit trước khi resume; lệnh tiếp tục bình thường là `bint run resume 01M8KGKX8KZ8XGVGBHNNYWFDN7` sau khi điều kiện đó đã được giải quyết. Giữ nguyên verify.command và frozen tests.

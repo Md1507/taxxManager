@@ -1,0 +1,118 @@
+  Determining projects to restore...
+  Restored D:\Project\taxxManager\src\TaxManager.Core\TaxManager.Core.csproj (in 373 ms).
+  Determining projects to restore...
+  Restored D:\Project\taxxManager\src\TaxManager.Data\TaxManager.Data.csproj (in 2.74 sec).
+  1 of 2 projects are up-to-date for restore.
+  Determining projects to restore...
+D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+  Restored D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj (in 1.2 sec).
+  2 of 3 projects are up-to-date for restore.
+  Determining projects to restore...
+  Restored D:\Project\taxxManager\tests\TaxManager.Core.Tests\TaxManager.Core.Tests.csproj (in 711 ms).
+  1 of 2 projects are up-to-date for restore.
+  TaxManager.Core -> D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll
+  TaxManager.Core.Tests -> D:\Project\taxxManager\tests\TaxManager.Core.Tests\bin\Debug\net10.0\TaxManager.Core.Tests.dll
+Test run for D:\Project\taxxManager\tests\TaxManager.Core.Tests\bin\Debug\net10.0\TaxManager.Core.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   209, Skipped:     0, Total:   209, Duration: 543 ms - TaxManager.Core.Tests.dll (net10.0)
+  Determining projects to restore...
+  Restored D:\Project\taxxManager\tests\TaxManager.Data.Tests\TaxManager.Data.Tests.csproj (in 520 ms).
+  2 of 3 projects are up-to-date for restore.
+  TaxManager.Core -> D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll
+  TaxManager.Data -> D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll
+  TaxManager.Data.Tests -> D:\Project\taxxManager\tests\TaxManager.Data.Tests\bin\Debug\net10.0\TaxManager.Data.Tests.dll
+Test run for D:\Project\taxxManager\tests\TaxManager.Data.Tests\bin\Debug\net10.0\TaxManager.Data.Tests.dll (.NETCoreApp,Version=v10.0)
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:   340, Skipped:     0, Total:   340, Duration: 27 s - TaxManager.Data.Tests.dll (net10.0)
+  Determining projects to restore...
+D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc [D:\Project\taxxManager\tests\TaxManager.Web.Tests\TaxManager.Web.Tests.csproj]
+D:\Project\taxxManager\tests\TaxManager.Web.Tests\TaxManager.Web.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+D:\Project\taxxManager\tests\TaxManager.Web.Tests\TaxManager.Web.Tests.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+D:\Project\taxxManager\tests\TaxManager.Web.Tests\TaxManager.Web.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Identity.Core' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-fq9x-gv3c-8fxr
+  Restored D:\Project\taxxManager\tests\TaxManager.Web.Tests\TaxManager.Web.Tests.csproj (in 847 ms).
+  3 of 4 projects are up-to-date for restore.
+D:\Project\taxxManager\tests\TaxManager.Web.Tests\TaxManager.Web.Tests.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+D:\Project\taxxManager\tests\TaxManager.Web.Tests\TaxManager.Web.Tests.csproj : warning NU1902: Package 'Microsoft.Extensions.Identity.Core' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+D:\Project\taxxManager\tests\TaxManager.Web.Tests\TaxManager.Web.Tests.csproj : warning NU1903: Package 'Microsoft.Extensions.Identity.Core' 10.0.15 has a known high severity vulnerability, https://github.com/advisories/GHSA-fq9x-gv3c-8fxr
+D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj : warning NU1902: Package 'Microsoft.AspNetCore.Identity.EntityFrameworkCore' 10.0.15 has a known moderate severity vulnerability, https://github.com/advisories/GHSA-47j5-f64q-w7xc
+  TaxManager.Core -> D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll
+  TaxManager.Data -> D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 1 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 1 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 2 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 2 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 3 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 3 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 4 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 4 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 5 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 5 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 6 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 6 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 7 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 7 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 8 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 8 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 9 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 9 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Beginning retry 10 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): warning MSB3026: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Beginning retry 10 in 1000ms. The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): error MSB3027: Could not copy "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". Exceeded retry count of 10. Failed. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): error MSB3021: Unable to copy file "D:\Project\taxxManager\src\TaxManager.Data\bin\Debug\net10.0\TaxManager.Data.dll" to "bin\Debug\net10.0\TaxManager.Data.dll". The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Data.dll' because it is being used by another process. [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): error MSB3027: Could not copy "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". Exceeded retry count of 10. Failed. The file is locked by: ".NET Host (12652)" [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+D:\Project\taxxManager\.dotnet\sdk\10.0.404\Microsoft.Common.CurrentVersion.targets(5096,5): error MSB3021: Unable to copy file "D:\Project\taxxManager\src\TaxManager.Core\bin\Debug\net10.0\TaxManager.Core.dll" to "bin\Debug\net10.0\TaxManager.Core.dll". The process cannot access the file 'D:\Project\taxxManager\src\TaxManager.Web\bin\Debug\net10.0\TaxManager.Core.dll' because it is being used by another process. [D:\Project\taxxManager\src\TaxManager.Web\TaxManager.Web.csproj]
+scope: module
+nguồn: bgraph
+base: 696257d04171a1abbe951b1f725ae27ef5626dc6
+head: -
+tệp đổi: 23
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/browser-qa.mjs
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/focus-after.json
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/focus-before.json
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/focus-regression.mjs
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/native-browser-qa.mjs
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/affected-test.txt
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/browser-qa.json
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-editor-1440.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-editor-1920.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-editor-320.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-editor-390.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-table-1440.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-table-1920.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-table-320.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-table-390.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-validation-390.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-nojs-error-200.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-nojs-preview-200.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-nojs.json
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-zoom.json
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-zoom200-save-focus.png
+  docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-zoom200-tab.png
+  src/TaxManager.Web/wwwroot/workspace.js
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/browser-qa.mjs unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/focus-after.json unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/focus-before.json unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/focus-regression.mjs unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/native-browser-qa.mjs unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/affected-test.txt unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/browser-qa.json unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-editor-1440.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-editor-1920.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-editor-320.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-editor-390.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-table-1440.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-table-1920.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-table-320.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-table-390.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/forecast-validation-390.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-nojs-error-200.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-nojs-preview-200.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-nojs.json unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-zoom.json unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-zoom200-save-focus.png unknown_file file belongs to no ecosystem and nobody references it
+nới → module: docs/reviews/01M8KGKX8KZ8XGVGBHNNYWFDN7/qa/native-zoom200-tab.png unknown_file file belongs to no ecosystem and nobody references it
+thư mục test: ./<dotnet:src/TaxManager.Core ./<dotnet:src/TaxManager.Data ./<dotnet:src/TaxManager.Web ./<dotnet:tests/TaxManager.Core.Tests ./<dotnet:tests/TaxManager.Data.Tests ./<dotnet:tests/TaxManager.Web.Tests
+lệnh: rc=0; (dotnet test src/TaxManager.Core/TaxManager.Core.csproj) || rc=1; (dotnet test src/TaxManager.Data/TaxManager.Data.csproj) || rc=1; (dotnet test src/TaxManager.Web/TaxManager.Web.csproj) || rc=1; (dotnet test tests/TaxManager.Core.Tests/TaxManager.Core.Tests.csproj) || rc=1; (dotnet test tests/TaxManager.Data.Tests/TaxManager.Data.Tests.csproj) || rc=1; (dotnet test tests/TaxManager.Web.Tests/TaxManager.Web.Tests.csproj) || rc=1; exit $rc
+lỗi: lệnh kiểm thử thoát với mã 1

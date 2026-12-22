@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-12-21T17:03:55.916Z",
+  "base": "http://127.0.0.1:5097",
+  "passed": true,
+  "beforeSave": {
+    "scroll": 1713,
+    "saveTop": 546
+  },
+  "afterSave": {
+    "url": "http://127.0.0.1:5097/Forecast?id=c0593e6a-81e2-4f38-8467-fc8d7b737d36",
+    "activeTag": "BUTTON",
+    "focusedSave": true,
+    "hasFocus": true,
+    "scroll": 1857,
+    "gross": "30.000.000",
+    "saveTop": 546,
+    "profile": "c0593e6a-81e2-4f38-8467-fc8d7b737d36",
+    "status": "Đã lưu hồ sơ."
+  },
+  "afterTab": {
+    "activeTag": "DIV",
+    "activeId": "",
+    "hasFocus": true,
+    "scroll": 2526
+  }
+}

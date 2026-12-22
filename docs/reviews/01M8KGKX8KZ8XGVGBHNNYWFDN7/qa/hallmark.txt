@@ -1,0 +1,12 @@
+src\TaxManager.Web\wwwroot\site.css
+  FAIL 48 :378 colour literal #fff outside tokens (background on .google-signin) | fix: Lift the value into the token block
+  FAIL 48 :378 colour literal #1f1f1f outside tokens (color on .google-signin)
+  FAIL 48 :378 colour literal #747775 outside tokens (border-color on .google-signin)
+  FAIL 48 :378 font-family literal "Arial,sans-serif" on .google-signin
+  FAIL 48 :379 colour literal #f2f2f2 outside tokens (background on .google-signin:hover)
+  FAIL 48 :453 colour literal #fff outside tokens (background on .authenticator-qr)
+  WARN 3 :478 side stripe border-left: 3px solid var(--forecast-forest) on .annual-difference | fix: Hairline all round, none, or an accent square
+  WARN F7 :75 same container recipe on 7 selectors (.input-panel, .form-actions, .profile-rows, .mo…...) | fix: Vary weight, radius, or fill by role; not every box is the same box
+  WARN F22 :9 justified text without hyphenation on main p:not(.save-state) | fix: Set it left, or add hyphens: auto
+  NOTE 24b :378 gap: 10px (off the 4px scale) on .google-signin | fix: Use the 4px spacing scale
+sloplint: 6 FAIL, 3 WARN, 1 NOTE across 1 file(s).

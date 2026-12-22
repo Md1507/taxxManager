@@ -374,6 +374,7 @@
             if (submitter?.name) payload.append(submitter.name, submitter.value);
             const controls = [...form.elements].filter(control => !control.disabled && control.type !== 'hidden');
             const oldScroll = scrollY;
+            const submitterTop = submitter?.getBoundingClientRect().top;
             const oldCount = handler === 'AddPeriod' ? form.querySelectorAll('input[name^="Periods["][name$=".FromMonth"]').length
                 : handler === 'AddBonus' ? form.querySelectorAll('input[name^="Bonuses["][name$=".Month"]').length
                 : handler === 'AddDependentPeriod' ? form.querySelectorAll('input[name^="DependentPeriods["][name$=".FromMonth"]').length : 0;
@@ -448,6 +449,7 @@
                 else if (handler === 'SelectMonth' || handler === 'ClearMonth') target = form.querySelector('#sua-thang fieldset input:not([type="hidden"])');
                 else if (handler === 'ConfirmClearMonth') target = form.querySelector('button[formaction*="handler=ClearMonth"]');
                 else if (handler === 'RemovePeriod') target = form.querySelector('button[formaction*="handler=AddPeriod"]');
+                else if (successfulSave) target = form.querySelector('button[formaction*="handler=Save"]');
                 if (!target && ['AddPeriod', 'AddBonus', 'AddDependentPeriod'].includes(handler) && !hasErrors) {
                     edited = priorEdited;
                     if (state) state.textContent = priorSaveState;
@@ -459,7 +461,14 @@
                     inlineNotice.textContent = ` ${notice.textContent}`;
                     feedbackTarget.after(inlineNotice);
                 }
-                if (target) { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'nearest' }); }
+                if (target) {
+                    // Replacing the form removes the focused control. Restore focus immediately;
+                    // keep Save at its previous viewport position even when the form changes height.
+                    target.focus({ preventScroll: true });
+                    if (successfulSave && submitterTop !== undefined)
+                        window.scrollTo(0, scrollY + target.getBoundingClientRect().top - submitterTop);
+                    else target.scrollIntoView({ block: 'nearest' });
+                }
                 else window.scrollTo(0, oldScroll);
             } catch {
                 controls.forEach(control => { control.disabled = false; });
@@ -467,6 +476,8 @@
                     ? 'Không nhận được kết quả lưu. Dữ liệu đang nhập vẫn được giữ; hãy kiểm tra hồ sơ trước khi thử lưu lại.'
                     : 'Không thể hoàn tất. Dữ liệu đang nhập vẫn được giữ; hãy kiểm tra kết nối và thử lại.';
                 if (notice) inlineNotice.textContent = ` ${notice.textContent}`;
+                // Disabling controls also releases focus when the request fails without replacing them.
+                if (submitter?.isConnected) submitter.focus({ preventScroll: true });
             } finally {
                 previewPending = false;
                 form.removeAttribute('aria-busy');
@@ -483,6 +494,9 @@
         previewResult.setAttribute('aria-busy', 'true');
         previewLabel.textContent = 'Đang cập nhật…';
         previewStatus.textContent = 'Đang cập nhật…';
+        const actionStatus = document.querySelector('[data-action-status]');
+        if (actionStatus) actionStatus.textContent = '';
+        form.querySelector('[data-inline-action-status]')?.remove();
         try {
             const response = await fetch(action, { method: 'POST', body: payload, credentials: 'same-origin' });
             if (!response.ok || response.redirected) throw new Error('Preview request failed');
