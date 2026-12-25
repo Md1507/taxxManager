@@ -414,9 +414,9 @@
                 if (successfulSave) {
                     history.replaceState(history.state, '', response.url);
                     edited = false;
-                    const heading = document.querySelector('.forecast-heading h1');
-                    const nextHeading = page.querySelector('.forecast-heading h1');
-                    if (heading && nextHeading) heading.textContent = nextHeading.textContent;
+                    const titleLine = document.querySelector('[data-forecast-title-line]');
+                    const nextTitleLine = page.querySelector('[data-forecast-title-line]');
+                    if (titleLine && nextTitleLine) titleLine.replaceChildren(...nextTitleLine.childNodes);
                     if (state) state.textContent = page.querySelector('[data-save-state]')?.textContent || 'Đã lưu hồ sơ';
                     const nextNotice = page.querySelector('[data-action-status]');
                     if (notice && nextNotice) {
@@ -562,4 +562,35 @@
         if (field && field.type !== 'hidden') field.focus();
     });
     form.addEventListener('submit', event => { if (!event.defaultPrevented) submitting = true; });
+})();
+
+
+// Profile rename keeps the native fallback link while using an in-page dialog when supported.
+(() => {
+    document.querySelectorAll('[data-profile-rename]').forEach(trigger => {
+        const dialog = document.getElementById(trigger.getAttribute('aria-controls'));
+        if (!(dialog instanceof HTMLDialogElement)) return;
+        const input = dialog.querySelector('input[name="ProfileName"]');
+        let opener = trigger;
+        const openModal = () => {
+            if (typeof dialog.showModal !== 'function') return false;
+            // A server-rendered <dialog open> is non-modal. Reopen it through
+            // the native API so a POST error still gets the modal focus trap.
+            if (dialog.open && !dialog.matches(':modal')) dialog.close();
+            if (!dialog.matches(':modal')) dialog.showModal();
+            input?.focus();
+            return true;
+        };
+        const close = () => { if (dialog.open) dialog.close(); };
+        trigger.addEventListener('click', event => {
+            if (!openModal()) return;
+            event.preventDefault();
+            opener = trigger;
+        });
+        dialog.querySelector('[data-profile-dialog-cancel]')?.addEventListener('click', close);
+        dialog.addEventListener('close', () => opener?.focus({ preventScroll: true }));
+        if (dialog.dataset.profileDialog === 'open' && typeof dialog.showModal === 'function') {
+            openModal();
+        }
+    });
 })();

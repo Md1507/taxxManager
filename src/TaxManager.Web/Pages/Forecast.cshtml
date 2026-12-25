@@ -8,16 +8,17 @@
     var unsaved = posted && !Model.SavedInputConfirmed;
 }
 <p><a asp-page="/ForecastProfiles">Trở lại hồ sơ</a></p>
-<div class="page-heading forecast-heading"><div><h1>Thu nhập và thuế@(string.IsNullOrEmpty(Model.SavedProfileLabel) ? "" : " — " + Model.SavedProfileLabel)</h1><p class="hint">Dành cho cá nhân cư trú có thu nhập từ một nơi trả lương.</p><p class="save-state" data-save-state role="status">@(unsaved ? "Có thay đổi chưa lưu" : Model.ProfileId is null ? "Hồ sơ chưa lưu" : $"Bản lưu {Model.Revision}")</p></div></div>
-<p class="action-status" data-action-status role="status" aria-live="polite"></p>
+<div class="page-heading forecast-heading"><div class="forecast-title-block"><div class="forecast-title-line" data-forecast-title-line><h1>Thu nhập và thuế@(string.IsNullOrEmpty(Model.SavedProfileLabel) ? "" : " — " + Model.SavedProfileLabel)</h1>
 @if (Model.ProfileId is not null) {
-@* Keep Preview as the first associated submitter even when rename controls precede the form. *@
 <button type="submit" form="forecast-form" asp-page-handler="Preview" hidden tabindex="-1" aria-hidden="true">Xem trước 12 tháng</button>
-<details open="@(Model.Renaming ? "open" : null)"><summary>Đổi tên</summary>
-    <label asp-for="ProfileName">Tên hồ sơ (tối đa 100 ký tự)</label><input asp-for="ProfileName" form="forecast-form" aria-describedby="profile-name-error" /><span id="profile-name-error" class="error" asp-validation-for="ProfileName"></span>
-    <div class="profile-rename-actions"><button type="submit" form="forecast-form" asp-page-handler="Rename" formnovalidate>Lưu tên</button><button type="submit" form="forecast-form" asp-page-handler="CancelRename" formnovalidate>Hủy</button></div>
+<details class="profile-rename" open="@(Model.Renaming ? "open" : null)">
+    <summary class="profile-rename-icon" aria-label="Đổi tên hồ sơ" title="Đổi tên hồ sơ"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 16-.7 4.7L8 20l11.5-11.5a2.8 2.8 0 0 0-4-4L4 16Z"/><path d="m13.8 6.2 4 4"/></svg><span class="visually-hidden">Đổi tên hồ sơ</span></summary>
+    <div class="profile-rename-fields"><label asp-for="ProfileName">Tên hồ sơ (tối đa 100 ký tự)</label><input asp-for="ProfileName" form="forecast-form" aria-describedby="profile-name-error" /><span id="profile-name-error" class="error" asp-validation-for="ProfileName"></span>
+    <div class="profile-rename-actions"><button type="submit" form="forecast-form" asp-page-handler="Rename" formnovalidate>Lưu tên</button><button type="submit" form="forecast-form" asp-page-handler="CancelRename" formnovalidate>Hủy</button></div></div>
 </details>
 }
+</div><p class="hint">Dành cho cá nhân cư trú có thu nhập từ một nơi trả lương.</p><p class="save-state" data-save-state role="status">@(unsaved ? "Có thay đổi chưa lưu" : Model.ProfileId is null ? "Hồ sơ chưa lưu" : $"Bản lưu {Model.Revision}")</p></div></div>
+<p class="action-status" data-action-status role="status" aria-live="polite"></p>
 <form method="post" asp-page-handler="Preview" id="forecast-form" data-forecast-form autocomplete="off" data-unsaved="@(unsaved ? "true" : "false")">
 <input type="hidden" asp-for="DraftToken" />
 <input type="hidden" asp-for="ProfileId" /><input type="hidden" asp-for="Revision" />

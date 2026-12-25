@@ -21,7 +21,7 @@ public sealed class ForecastProfilesHttpTests
         var editor = await saved.Content.ReadAsStringAsync();
         var id = Field(editor, "ProfileId");
         Assert.NotEmpty(id);
-        Assert.Matches("<details[^>]*>\\s*<summary>Đổi tên</summary>", editor);
+        Assert.Matches("<details[^>]*class=\"profile-rename\"[^>]*>[\\s\\S]*aria-label=\"Đổi tên hồ sơ\"", editor);
         using var renamed = await client.PostAsync("/Forecast?handler=Rename", new FormUrlEncodedContent(new Dictionary<string, string> {
             ["__RequestVerificationToken"] = Field(editor, "__RequestVerificationToken"), ["ProfileId"] = id,
             ["Revision"] = Field(editor, "Revision"), ["NameVersion"] = Field(editor, "NameVersion"),
@@ -80,6 +80,9 @@ public sealed class ForecastProfilesHttpTests
         Assert.Contains("Chưa có hồ sơ đã lưu", empty);
         Assert.DoesNotContain("<form", empty);
         Assert.Contains("href=\"/Forecast\"", empty);
+        Assert.DoesNotContain("Mở hồ sơ để xem các mục của hồ sơ", empty);
+        Assert.Contains("Công cụ tính tháng", empty);
+        Assert.Contains("Sao lưu và khôi phục", empty);
 
         var ids = new List<string>();
         foreach (var complete in new[] { false, true })
@@ -109,7 +112,7 @@ public sealed class ForecastProfilesHttpTests
         Assert.Contains("Lưu tên", text);
         Assert.Contains("Thiếu dữ liệu", text);
         Assert.Contains("Đủ dữ liệu", text);
-        Assert.Contains("1 lần lưu", text);
+        Assert.DoesNotContain("lần lưu", text);
         Assert.DoesNotContain("Dữ liệu cần bổ sung", text);
         foreach (var id in ids)
         {
@@ -118,5 +121,48 @@ public sealed class ForecastProfilesHttpTests
             Assert.Contains(id == ids[1] ? "Đủ dữ liệu" : "Thiếu dữ liệu", row);
         }
         Assert.Single(Regex.Matches(list, "class=\"button primary\""));
+    }
+
+    [Fact]
+    public async Task Rename_error_summary_targets_the_dialog_name_field()
+    {
+        await using var host = await DemoHost.StartAsync();
+        using var client = new HttpClient(new HttpClientHandler { UseCookies = true }) { BaseAddress = host.Address };
+        var editor = await client.GetStringAsync("/Forecast");
+        string Field(string html, string name) => WebUtility.HtmlDecode(Regex.Match(html, $"name=\"{name}\"[^>]*value=\"([^\"]*)\"").Groups[1].Value);
+        using var saved = await client.PostAsync("/Forecast?handler=Save", new FormUrlEncodedContent(new Dictionary<string, string> {
+            ["__RequestVerificationToken"] = Field(editor, "__RequestVerificationToken"),
+            ["FromMonth"] = "1", ["ToMonth"] = "12", ["Gross"] = "12345678", ["ProfileName"] = "Hồ sơ lỗi liên kết"
+        }));
+        saved.EnsureSuccessStatusCode();
+        var savedHtml = await saved.Content.ReadAsStringAsync();
+        var id = Field(savedHtml, "ProfileId");
+        var rename = await client.GetStringAsync("/ho-so?rename=" + id);
+        using var invalid = await client.PostAsync("/ho-so?handler=Rename", new FormUrlEncodedContent(new Dictionary<string, string> {
+            ["__RequestVerificationToken"] = Field(rename, "__RequestVerificationToken"),
+            ["Id"] = Field(rename, "Id"), ["NameVersion"] = Field(rename, "NameVersion"),
+            ["ProfileName"] = new string('x', 101)
+        }));
+        var html = await invalid.Content.ReadAsStringAsync();
+        Assert.True(invalid.IsSuccessStatusCode);
+        Assert.Contains("id=\"ProfileName\"", html);
+        Assert.Contains("<label for=\"ProfileName\">", html);
+        Assert.Contains("href=\"#ProfileName\"", html);
+
+        using var conflict = await client.PostAsync("/ho-so?handler=Rename", new FormUrlEncodedContent(new Dictionary<string, string> {
+            ["__RequestVerificationToken"] = Field(rename, "__RequestVerificationToken"),
+            ["Id"] = Field(rename, "Id"), ["NameVersion"] = "-1",
+            ["ProfileName"] = "Tên chưa được lưu"
+        }));
+        var conflictHtml = await conflict.Content.ReadAsStringAsync();
+        Assert.True(conflict.IsSuccessStatusCode);
+        Assert.Contains("Không thể đổi tên", WebUtility.HtmlDecode(conflictHtml));
+        Assert.Contains("href=\"#ProfileName\"", conflictHtml);
+        Assert.Contains("<label for=\"ProfileName\">", conflictHtml);
+        Assert.Contains("id=\"ProfileName\"", conflictHtml);
+        Assert.Contains("Tên chưa được lưu", WebUtility.HtmlDecode(conflictHtml));
+        var listAfterConflict = WebUtility.HtmlDecode(await client.GetStringAsync("/ho-so"));
+        Assert.Contains("Hồ sơ lỗi liên kết", listAfterConflict);
+        Assert.DoesNotContain("Tên chưa được lưu", listAfterConflict);
     }
 }

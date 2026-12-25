@@ -60,7 +60,10 @@ public sealed class ForecastProfilesModel(TaxManager.Web.Backup.SelectedDatabase
         }
         catch (Exception ex) when (ex is DataProtectionException or DbUpdateException or InvalidOperationException or Microsoft.Data.Sqlite.SqliteException)
         {
-            ModelState.AddModelError(string.Empty, "Không thể đổi tên. Hồ sơ có thể đã thay đổi hoặc đã bị xóa. Hãy mở lại và kiểm tra.");
+            // Keep the summary actionable when the optimistic concurrency check fails.
+            // The dialog renders the ProfileName field, so the error must target that
+            // field rather than an empty summary entry.
+            ModelState.AddModelError(nameof(ProfileName), "Không thể đổi tên. Hồ sơ có thể đã thay đổi hoặc đã bị xóa. Hãy mở lại và kiểm tra.");
             return await RenameErrorAsync();
         }
     }

@@ -181,8 +181,8 @@ public sealed class ProtectedBackupTests
             Assert.Equal(HttpStatusCode.Gone, wrongOwner.StatusCode);
         using (var confirm = await Post(browser, "/khoi-phuc/xem-truoc", preview)) confirm.EnsureSuccessStatusCode();
         Assert.Equal(original, Dump(source));
-        Assert.Contains("2 lần lưu", WebUtility.HtmlDecode(await browser.GetStringAsync("/ho-so")));
-        Assert.Contains("3 lần lưu", WebUtility.HtmlDecode(await other.GetStringAsync("/ho-so")));
+        Assert.DoesNotContain("lần lưu", WebUtility.HtmlDecode(await browser.GetStringAsync("/ho-so")));
+        Assert.DoesNotContain("lần lưu", WebUtility.HtmlDecode(await other.GetStringAsync("/ho-so")));
         using (var stale = await Post(browser, "/sao-luu", staleForm, ("password", Password), ("confirmation", Password)))
             Assert.Equal(HttpStatusCode.BadRequest, stale.StatusCode);
         using (var replay = await Post(browser, "/khoi-phuc/xem-truoc", preview)) Assert.Equal(HttpStatusCode.BadRequest, replay.StatusCode);
@@ -195,7 +195,7 @@ public sealed class ProtectedBackupTests
         }
         var returnForm = await browser.GetStringAsync("/sao-luu");
         using (var returned = await Post(browser, "/sao-luu?handler=Return", returnForm)) returned.EnsureSuccessStatusCode();
-        Assert.Contains("3 lần lưu", WebUtility.HtmlDecode(await browser.GetStringAsync("/ho-so")));
+        Assert.DoesNotContain("lần lưu", WebUtility.HtmlDecode(await browser.GetStringAsync("/ho-so")));
         Assert.Equal(original, Dump(source));
     }
 

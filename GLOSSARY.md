@@ -67,3 +67,25 @@ _Avoid_: Tháng đăng ký (khi chỉ thời điểm bắt đầu đủ điều 
 **Giảm trừ đã được nơi trả thu nhập áp dụng**:
 Khoản giảm trừ được nơi trả thu nhập sử dụng khi tính khấu trừ thuế cho kỳ trả thu nhập, theo thông tin được ghi nhận. Việc đã áp dụng không tự chứng minh đủ điều kiện pháp lý.
 _Avoid_: Giảm trừ đã được cơ quan thuế xác nhận
+
+## Bảo mật và vận hành
+
+**Mô hình đe dọa**:
+Tập hợp các tác nhân, tài sản, đường tấn công và giới hạn bảo vệ được chốt cho một phạm vi phát hành. Mô hình này phân biệt rủi ro có thể kiểm thử trong ứng dụng với rủi ro thuộc máy chủ, thiết bị hoặc vận hành bên ngoài.
+_Avoid_: Ứng dụng an toàn tuyệt đối
+
+**Cổng phát hành bảo mật**:
+Điều kiện kiểm tra bắt buộc phải đạt trước khi cho phép dùng dữ liệu thật hoặc mở ứng dụng ra ngoài phạm vi local synthetic, gồm kiểm thử, review độc lập và bằng chứng vận hành cần thiết.
+_Avoid_: Đã bảo mật (khi chỉ có test kỹ thuật)
+
+**Dữ liệu thật**:
+Dữ liệu cá nhân hoặc tài chính phát sinh từ người dùng thực, khác với fixture synthetic được tạo để kiểm thử. Việc có tài khoản hoặc mã hóa không tự làm dữ liệu trở thành dữ liệu synthetic.
+_Avoid_: Dữ liệu production (khi chưa có môi trường production được chốt)
+
+**Đánh giá bảo mật độc lập**:
+Việc một người hoặc công cụ không trực tiếp viết thay đổi kiểm tra threat model, mã nguồn, cấu hình, test và bằng chứng phát hành theo tiêu chí đã chốt. Kết quả là bằng chứng review, không phải chứng nhận pháp lý.
+_Avoid_: Chứng nhận bảo mật
+
+**Phạm vi ngoài đe dọa**:
+Các tình huống được ghi rõ là không được ứng dụng bảo vệ hoặc chưa cam kết trong một cổng, chẳng hạn máy chủ/process/DB administrator đã bị chiếm, người có cả DB và key, thiết bị người dùng bị nhiễm hoặc forensic erasure.
+_Avoid_: Không có rủi ro

@@ -164,15 +164,14 @@ public sealed class ProfileNamesAcceptanceBlackBoxTests
         Assert.All(labels, label => Assert.False(string.IsNullOrWhiteSpace(label)));
         Assert.Equal(ids.Count, labels.Distinct(StringComparer.Ordinal).Count());
         Assert.DoesNotContain("Phiên bản", list.Dom.Body!.TextContent);
-        Assert.Matches("(?i)lần lưu", list.Dom.Body.TextContent);
+        Assert.DoesNotMatch("(?i)lần lưu", list.Dom.Body.TextContent);
         Assert.Matches("(?i)cập nhật", list.Dom.Body.TextContent);
         foreach (var id in ids)
         {
             Assert.DoesNotContain(id.ToString(), list.Dom.Body.TextContent);
             var control = RenameControl(Row(list.Dom, id));
             Assert.False(string.IsNullOrWhiteSpace(control.GetAttribute("aria-label")));
-            Assert.False(string.IsNullOrWhiteSpace(control.GetAttribute("title")));
-            Assert.NotNull(control.QuerySelector("svg, img"));
+            Assert.Contains("Đổi tên", control.TextContent, StringComparison.OrdinalIgnoreCase);
         }
         Assert.Equal(ids.Count, ids.Select(id => RenameControl(Row(list.Dom, id)).GetAttribute("aria-label")).Distinct().Count());
         var third = await RenameForm(browser, ids[2]);

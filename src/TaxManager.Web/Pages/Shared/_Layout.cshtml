@@ -11,12 +11,13 @@
     <meta name="color-scheme" content="light" />
     <title>@ViewData["Title"] | TaxManager</title>
     <link rel="preload" href="/fonts/InterVariable.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/SourceSans3-Variable.ttf" as="font" type="font/ttf" crossorigin />
     <link rel="stylesheet" href="/css/tokens.css" asp-append-version="true" />
     <link rel="stylesheet" href="/site.css" asp-append-version="true" />
     <script src="/workspace.js" defer asp-append-version="true"></script>
     <script src="/citation.js" defer></script>
 </head>
-<body data-amount-format="@(ViewContext.HttpContext.Request.HasFormContentType && ViewContext.HttpContext.Request.Form["AmountFormat"] == TaxManager.Web.MoneyInput.GroupedFormat ? TaxManager.Web.MoneyInput.GroupedFormat : "canonical")">
+<body class="@(page == "/ForecastProfiles" ? "profiles-shell" : "")" data-amount-format="@(ViewContext.HttpContext.Request.HasFormContentType && ViewContext.HttpContext.Request.Form["AmountFormat"] == TaxManager.Web.MoneyInput.GroupedFormat ? TaxManager.Web.MoneyInput.GroupedFormat : "canonical")">
 <a class="skip-link" href="#main">Đến nội dung</a>
 <div class="app-shell">
     <aside class="sidebar">
@@ -24,6 +25,11 @@
         <button class="navigation-toggle" data-navigation-toggle aria-controls="primary-navigation" aria-expanded="true" aria-label="Đóng menu" title="Đóng menu" hidden><span class="visually-hidden" data-navigation-label>Đóng menu</span><span data-navigation-open hidden><partial name="Shared/_Icon" model='@("menu")' /></span><span data-navigation-close><partial name="Shared/_Icon" model='@("close")' /></span></button></div>
         <p class="sidebar-caption">Thuế thu nhập cá nhân</p>
         <nav id="primary-navigation" aria-label="Điều hướng chính">
+            @if (page == "/ForecastProfiles") {
+            <a asp-page="/ForecastProfiles" aria-current="page"><partial name="Shared/_Icon" model='@("profiles")' />Hồ sơ thuế</a>
+            <a href="/" aria-current="@(page == "/Index" ? "page" : null)"><partial name="Shared/_Icon" model='@("calculator")' />Công cụ tính tháng</a>
+            <a asp-page="/Backup" aria-current="@(page is "/Backup" or "/Restore" or "/RestorePreview" ? "page" : null)"><partial name="Shared/_Icon" model='@("backup")' />Sao lưu và khôi phục</a>
+            } else {
             <a asp-page="/ForecastProfiles" aria-current="@(page == "/ForecastProfiles" ? "page" : null)"><partial name="Shared/_Icon" model='@("profiles")' />Hồ sơ thuế</a>
             @if (page != "/Forecast" && profile is null) {
             <p class="navigation-group-label">Mở hồ sơ để xem các mục của hồ sơ</p>
@@ -46,6 +52,7 @@
             <a href="/" aria-current="@(page == "/Index" ? "page" : null)"><partial name="Shared/_Icon" model='@("calculator")' />Công cụ tính tháng</a>
             <a asp-page="/Backup" aria-current="@(page is "/Backup" or "/Restore" or "/RestorePreview" ? "page" : null)"><partial name="Shared/_Icon" model='@("backup")' />Sao lưu và khôi phục</a>
             </div>
+            }
         </nav>
     </aside>
     <div class="workspace">
