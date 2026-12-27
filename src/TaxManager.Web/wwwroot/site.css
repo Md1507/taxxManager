@@ -330,8 +330,6 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .account-error-heading{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-2);color:var(--error)}
 .account-error-heading h2{margin:0}
 .account-errors ul{padding-left:calc(var(--icon-size) + var(--space-3));font-size:var(--font-sm);color:var(--text-muted)}
-.account-errors .account-error-action{margin-left:calc(var(--icon-size) + var(--space-3));margin-top:var(--space-2);font-size:var(--font-sm);color:var(--brand);font-weight:var(--font-medium)}
-.account-errors .account-error-action{display:inline-flex;align-items:center;min-height:var(--target-touch)}
 .password-input{position:relative}
 .password-input[data-password-ready] input{padding-right:calc(var(--target-touch) + var(--space-2))}
 .password-input .password-toggle{position:absolute;top:0;right:0;display:flex;align-items:center;justify-content:center;width:var(--target-touch);height:var(--target-touch);padding:0;color:var(--text-muted)}
