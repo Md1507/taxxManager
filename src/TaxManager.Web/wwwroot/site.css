@@ -160,10 +160,13 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .monthly-preview .forecast-preview .badge.planned{color:var(--table-planned)}
 .monthly-preview .forecast-preview .badge svg{display:none}
 .monthly-preview tbody tr:last-child>*{border-bottom:0}
-.forecast-sources h3{margin:var(--space-6) 0 var(--space-3);font-size:var(--font-base);font-weight:var(--font-semibold)}
-.forecast-source-entry{margin-block:var(--space-4);overflow-wrap:anywhere}
-.forecast-source-entry p{margin:0;font-size:var(--font-base);font-weight:var(--font-medium)}
-.forecast-source-entry dl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:var(--space-3);row-gap:var(--space-1);margin:var(--space-1) 0 0;font-size:var(--font-sm)}
+.forecast-sources-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--space-2) var(--space-4);align-items:start}
+.forecast-sources-grid>h3{grid-column:1/-1}
+.forecast-sources[open]>summary{margin-bottom:var(--space-1)}
+.forecast-sources h3{margin:var(--space-4) 0 var(--space-1);padding-top:var(--space-3);border-top:var(--border-width) solid var(--divider);font-size:var(--font-base);font-weight:var(--font-semibold)}
+.forecast-source-entry{min-width:0;margin:0;padding:var(--space-2) 0 var(--space-3);border-bottom:var(--border-width) solid var(--divider);overflow-wrap:anywhere}
+.forecast-source-entry p{margin:0;font-size:var(--font-sm);font-weight:var(--font-semibold);line-height:var(--line-heading)}
+.forecast-source-entry dl{display:grid;grid-template-columns:max-content minmax(0,1fr);column-gap:var(--space-2);row-gap:var(--space-1);margin:var(--space-2) 0 0;font-size:var(--font-xs);line-height:var(--line-body)}
 .forecast-source-entry dt{color:var(--text-muted)}
 .forecast-source-entry dd{margin:0;min-width:0;white-space:pre-wrap}
 .month-row-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--space-1)}
@@ -555,6 +558,10 @@ td .badge{display:flex;width:max-content;margin-top:var(--space-2);margin-left:a
 .profiles-shell .profile-status.incomplete{color:var(--profile-danger)}
 @media(max-width:48rem){.profiles-shell .sidebar[data-navigation-ready] nav{left:var(--gutter-mobile);right:auto;width:min(280px,calc(100dvw - 64px));min-width:0}.profiles-shell .sidebar nav a{min-height:3rem}}
 @media(prefers-reduced-motion:reduce){.profile-row{transition:none}}
+
+/* Keep the provenance appendix readable without repeating a full-width block for every value. */
+@container monthly-preview (max-width:55rem){.forecast-sources-grid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--space-4)}}
+@container monthly-preview (max-width:34rem){.forecast-sources-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* Hồ sơ thuế là mốc theme chung: mọi màn dùng cùng canvas, surface và điều hướng. */
 body .sidebar{background:var(--profile-nav-surface);color:var(--text);border-bottom:var(--border-width) solid var(--divider)}

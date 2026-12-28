@@ -20,12 +20,13 @@ var withheld = Model.WithheldPreview.GetValueOrDefault(month.Key);
 </div></td></tr>
 }
 </tbody></table></div>
-<details class="forecast-sources" open="@(Model.PreviewDetailMonth is not null ? "open" : null)"><summary>Nguồn và ghi chú của bản xem trước</summary>
+<details class="forecast-sources" open="@(Model.PreviewDetailMonth is not null ? "open" : null)"><summary>Nguồn và ghi chú</summary>
+<div class="forecast-sources-grid">
 @foreach (var month in Model.Preview.Months) {
 var insurance = Model.InsurancePreview.GetValueOrDefault(month.Key);
 var dependents = Model.DependentsPreview.GetValueOrDefault(month.Key);
 var withheld = Model.WithheldPreview.GetValueOrDefault(month.Key);
-<h3 id="chi-tiet-thang-@month.Key">Nguồn và ghi chú tháng @month.Key</h3>
+<h3 id="chi-tiet-thang-@month.Key" aria-label="Nguồn và ghi chú tháng @month.Key">Tháng @month.Key</h3>
 @foreach (var entry in new[] { ("Lương", month.Value), ("Bảo hiểm", insurance), ("Khấu trừ", withheld) }) {
 <div class="forecast-source-entry"><p>@entry.Item1 tháng @month.Key: @(entry.Item2 is null ? "Chưa nhập" : ForecastModel.FormatAmount(entry.Item2.Value) + " đ")</p>
 @if (entry.Item2 is { } value) { <dl><dt>Trạng thái</dt><dd><partial name="_ForecastStatus" model="value.Status" /></dd><dt>Nguồn</dt><dd>@(string.IsNullOrWhiteSpace(value.Source) ? "Chưa bổ sung" : value.Source)</dd>@if (!string.IsNullOrWhiteSpace(value.Note)) { <dt>Ghi chú</dt><dd>@value.Note</dd> }<dt>Ngày nhập</dt><dd>@ForecastModel.LocalTime(value.EnteredAt) giờ Việt Nam</dd></dl> }</div>
@@ -41,5 +42,6 @@ var withheld = Model.WithheldPreview.GetValueOrDefault(month.Key);
 <h3>Người phụ thuộc theo giai đoạn đã nhập</h3>
 @foreach (var period in Model.DependentPeriodPreview) { <div class="forecast-source-entry"><p>Người phụ thuộc từ tháng @period.FromMonth đến tháng @period.ToMonth: @period.Count.Value <partial name="_ForecastStatus" model="period.Count.Status" /></p><dl><dt>Nguồn</dt><dd>@(string.IsNullOrWhiteSpace(period.Count.Source) ? "Chưa bổ sung" : period.Count.Source)</dd>@if (!string.IsNullOrWhiteSpace(period.Count.Note)) { <dt>Ghi chú</dt><dd>@period.Count.Note</dd> }<dt>Ngày nhập</dt><dd>@ForecastModel.LocalTime(period.Count.EnteredAt) giờ Việt Nam</dd></dl></div> }
 }
+</div>
 </details>
 </section>
