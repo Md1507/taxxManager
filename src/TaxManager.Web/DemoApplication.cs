@@ -33,6 +33,9 @@ public static class DemoApplication
         builder.Services.AddSingleton(accounts);
         builder.WebHost.UseUrls($"{(accounts.Enabled ? "https" : "http")}://127.0.0.1:{port}");
         builder.Logging.ClearProviders();
+        // Hosting.Diagnostics includes the full request target in its messages;
+        // recovery links carry one-time credentials in the query string.
+        builder.Logging.AddFilter("Microsoft.AspNetCore.Hosting.Diagnostics", LogLevel.None);
         builder.Services.AddDataProtection().UseEphemeralDataProtectionProvider();
         builder.Services.AddSingleton(TimeProvider.System);
         builder.Services.AddSingleton(_ => new SyntheticDatabase(Directory.GetCurrentDirectory(), builder.Configuration["SyntheticStore"]));
@@ -54,6 +57,9 @@ public static class DemoApplication
         }
         app.Use(async (context, next) =>
         {
+            context.Response.Headers.CacheControl = "no-store";
+            context.Response.Headers.XContentTypeOptions = "nosniff";
+            context.Response.Headers.ContentSecurityPolicy = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; frame-ancestors 'none'";
             if (context.Connection.RemoteIpAddress is not { } remote || !IPAddress.IsLoopback(remote) ||
                 !(context.Request.Host.Host.Equals("127.0.0.1", StringComparison.OrdinalIgnoreCase) ||
                   context.Request.Host.Host.Equals("localhost", StringComparison.OrdinalIgnoreCase)))

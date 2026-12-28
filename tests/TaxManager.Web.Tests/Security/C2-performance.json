@@ -1,0 +1,39 @@
+{
+  "baselineRef": "fa1296eeef5253b1c70f233405b2e8f5fef8ef3c",
+  "path": "/ho-so",
+  "requestsPerRepetition": 10000,
+  "repetitions": 5,
+  "warmupRequests": 100,
+  "maxSlowdown": 1.5,
+  "baselineUrl": "https://127.0.0.1:63389/",
+  "candidateUrl": "https://127.0.0.1:60631/",
+  "machine": "DESKTOP-53QAB0S",
+  "os": "Microsoft Windows NT 10.0.26300.0",
+  "powershell": "7.6.11",
+  "dotnet": "10.0.16",
+  "fixtureMarker": "Hồ sơ thuế 1",
+  "baselineRunsMs": [
+    185375.322,
+    204137.6297,
+    217647.4683,
+    202123.4664,
+    168001.8685
+  ],
+  "candidateRunsMs": [
+    108672.4501,
+    135942.4455,
+    146227.9523,
+    141434.4094,
+    129554.0128
+  ],
+  "baselineMedianMs": 202123.466,
+  "candidateMedianMs": 135942.446,
+  "slowdown": 0.6726,
+  "passed": true,
+  "measuredAtUtc": "2026-12-27T17:00:41.2561920Z",
+  "hostDotnetSdk": "10.0.404",
+  "configuration": "Debug/net10.0; same DemoHost HTTPS certificate fixture; Development + SyntheticDemo + SyntheticAccounts + loopback",
+  "fixture": "One synthetic account; one saved 2026 profile, 12 months gross 37462819, insurance/dependents/withheld 0; identical LocalAccountsHttpTests Register/Login/NewProfile helpers from both builds",
+  "baselineWebAssemblySha256": "565DC6B5D4905D20394743FDC1922782AECC60F241A84296AF57C2BB4654933C",
+  "candidateWebAssemblySha256": "9DBE16FBC1C006805D3073C24D24B916E9745A32D969EF49C9DDC12A8389FD80"
+}

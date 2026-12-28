@@ -15,6 +15,7 @@ internal static class AccountServices
         services.AddScoped<AccountDeletion>();
         services.AddScoped<GoogleAccountConfirmation>();
         services.AddSingleton<GoogleConfirmationTickets>();
+        services.AddSingleton<GoogleLoginTickets>();
         services.AddSingleton<PasskeyCeremonies>();
         services.AddScoped<PasskeyAccounts>();
         services.AddScoped<BackupCodes>();

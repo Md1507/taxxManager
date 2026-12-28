@@ -22,6 +22,9 @@ public sealed class IndexModel(SignInManager<LocalUser> signIn, LocalDataUse dat
     }
     public async Task<IActionResult> OnPostLogoutAsync()
     {
+        var user = await users.GetUserAsync(User);
+        if (user is not null && !(await users.UpdateSecurityStampAsync(user)).Succeeded)
+            return StatusCode(StatusCodes.Status503ServiceUnavailable);
         await signIn.SignOutAsync();
         return RedirectToPage("/Accounts/Login");
     }

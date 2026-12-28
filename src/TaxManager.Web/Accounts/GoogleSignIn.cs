@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Authentication.Google;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Identity;
 using System.Security.Claims;
+using Microsoft.EntityFrameworkCore;
 
 namespace TaxManager.Web.Accounts;
 
@@ -45,10 +46,29 @@ internal static class GoogleSignInServices
             options.UsePkce = true;
             options.SaveTokens = false;
             options.RemoteAuthenticationTimeout = TimeSpan.FromMinutes(5);
-            options.Events.OnTicketReceived = context =>
+            options.Events.OnTicketReceived = async context =>
             {
                 context.Response.Headers.CacheControl = "no-store";
-                return Task.CompletedTask;
+                if (context.Properties is not { } properties ||
+                    !properties.Items.TryGetValue(GoogleSignIn.FlowKey, out var flow) || flow != "login") return;
+                var subject = context.Principal?.FindFirstValue(ClaimTypes.NameIdentifier);
+                if (string.IsNullOrEmpty(subject))
+                {
+                    context.HandleResponse();
+                    context.Response.Redirect("/tai-khoan/google/ket-qua?failed=true");
+                    return;
+                }
+                var registry = context.HttpContext.RequestServices.GetRequiredService<LocalIdentityDb>();
+                var account = await (from login in registry.UserLogins.AsNoTracking()
+                                     join user in registry.Users.AsNoTracking() on login.UserId equals user.Id
+                                     where login.LoginProvider == GoogleSignIn.Scheme && login.ProviderKey == subject
+                                     select new { user.Id, user.SecurityStamp }).SingleOrDefaultAsync(context.HttpContext.RequestAborted);
+                if (!context.HttpContext.RequestServices.GetRequiredService<GoogleLoginTickets>()
+                    .Issue(properties, subject, account?.Id, account?.SecurityStamp))
+                {
+                    context.HandleResponse();
+                    context.Response.Redirect("/tai-khoan/google/ket-qua?failed=true");
+                }
             };
             options.Events.OnRemoteFailure = context =>
             {

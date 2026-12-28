@@ -1,7 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using TaxManager.Data.Forecasting;
-using TaxManager.Web.Demo;
+using TaxManager.Data.Protection;
 
 namespace TaxManager.Web.Pages;
 
@@ -16,8 +16,16 @@ public sealed class ForecastAnnualHistoryModel(TaxManager.Web.Backup.SelectedDat
         Id = id;
         await using var context = database.Open();
         var service = new AnnualForecastService(context);
-        History = await service.HistoryAsync(id);
-        ProfileExists = await new ForecastStore(context).ReadAsync(id) is not null;
+        try
+        {
+            ProfileExists = await new ForecastStore(context).ReadAsync(id) is not null;
+            History = await service.HistoryAsync(id);
+        }
+        catch (DataProtectionException)
+        {
+            return StatusCode(StatusCodes.Status503ServiceUnavailable);
+        }
+        if (!ProfileExists && History.Count == 0) return NotFound();
         if (record is not null)
         {
             Selected = await service.ReadAsync(id, record.Value);

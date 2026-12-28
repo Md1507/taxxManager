@@ -24,6 +24,73 @@ public sealed class GoogleSignInHttpTests
     private const string Result = "/tai-khoan/google/ket-qua";
 
     [Fact]
+    public async Task Used_google_login_ticket_cannot_create_another_session_after_logout()
+    {
+        await using var host = await Host();
+        await Account(host, "alice", linked: true);
+        var jar = new CookieContainer();
+        using var owner = host.AccountClient(jar);
+        using var start = await Start(owner, false);
+        using var callback = await Callback(owner, start);
+        var external = jar.GetCookies(host.Address).Cast<Cookie>().Single(cookie => cookie.Name == "__Host-taxmanager.external");
+        var captured = external.Name + "=" + external.Value;
+        using var completed = await owner.GetAsync(callback.Headers.Location);
+        Assert.Equal(HttpStatusCode.OK, (await owner.GetAsync("/ho-so")).StatusCode);
+        using var logout = await owner.PostAsync("/tai-khoan?handler=Logout", Form(Token(await owner.GetStringAsync("/tai-khoan"))));
+        Assert.Equal(HttpStatusCode.Redirect, logout.StatusCode);
+        using var savedTicket = host.AccountClient();
+        savedTicket.DefaultRequestHeaders.Add("Cookie", captured);
+        using var rejected = await savedTicket.GetAsync(Result);
+        Assert.DoesNotContain("__Host-taxmanager.identity=", string.Join(";", rejected.Headers.TryGetValues("Set-Cookie", out var cookies) ? cookies : []));
+        Assert.Equal(HttpStatusCode.Redirect, (await savedTicket.GetAsync("/ho-so")).StatusCode);
+        using var fresh = host.AccountClient();
+        using var freshStart = await Start(fresh, false);
+        using var freshCallback = await Callback(fresh, freshStart);
+        using var freshCompleted = await fresh.GetAsync(freshCallback.Headers.Location);
+        Assert.Equal(HttpStatusCode.OK, (await fresh.GetAsync("/ho-so")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Unused_google_login_ticket_cannot_survive_account_stamp_revocation()
+    {
+        await using var host = await Host();
+        var user = await Account(host, "alice", linked: true);
+        using var owner = host.AccountClient();
+        using var start = await Start(owner, false);
+        using var callback = await Callback(owner, start);
+        using (var scope = host.Services.CreateScope())
+        {
+            var users = scope.ServiceProvider.GetRequiredService<UserManager<LocalUser>>();
+            Assert.True((await users.UpdateSecurityStampAsync((await users.FindByIdAsync(user.Id))!)).Succeeded);
+        }
+        using var rejected = await owner.GetAsync(callback.Headers.Location);
+        Assert.Equal(HttpStatusCode.Redirect, (await owner.GetAsync("/ho-so")).StatusCode);
+        using var freshStart = await Start(owner, false);
+        using var freshCallback = await Callback(owner, freshStart);
+        using var freshCompleted = await owner.GetAsync(freshCallback.Headers.Location);
+        Assert.Equal(HttpStatusCode.OK, (await owner.GetAsync("/ho-so")).StatusCode);
+    }
+
+    [Fact]
+    public async Task Registration_google_ticket_is_consumed_before_creating_a_session()
+    {
+        await using var host = await Host();
+        var jar = new CookieContainer();
+        using var owner = host.AccountClient(jar);
+        using var start = await Start(owner, false);
+        using var callback = await Callback(owner, start);
+        var external = jar.GetCookies(host.Address).Cast<Cookie>().Single(cookie => cookie.Name == "__Host-taxmanager.external");
+        var captured = external.Name + "=" + external.Value;
+        var consent = await owner.GetStringAsync(callback.Headers.Location);
+        using var created = await owner.PostAsync(Result + "?handler=Create", Form(Token(consent), ("AcceptDataUse", "true")));
+        Assert.Equal(HttpStatusCode.OK, (await owner.GetAsync("/ho-so")).StatusCode);
+        using var savedTicket = host.AccountClient();
+        savedTicket.DefaultRequestHeaders.Add("Cookie", captured);
+        using var rejected = await savedTicket.GetAsync(Result);
+        Assert.Equal(HttpStatusCode.Redirect, (await savedTicket.GetAsync("/ho-so")).StatusCode);
+    }
+
+    [Fact]
     public async Task Disabled_provider_has_no_button_and_enabled_provider_requires_configuration()
     {
         await using var host = await DemoHost.StartAsync(accounts: true);

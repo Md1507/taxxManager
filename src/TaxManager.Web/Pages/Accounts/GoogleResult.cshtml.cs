@@ -13,7 +13,8 @@ namespace TaxManager.Web.Pages.Accounts;
 
 [AllowAnonymous, EnableRateLimiting("account-entry")]
 public sealed class GoogleResultModel(GoogleSignIn google, SignInManager<LocalUser> signIn,
-    LocalIdentityDb registry, LocalAccountStores stores, UserManager<LocalUser> users, LocalDataUse dataUse) : PageModel
+    LocalIdentityDb registry, LocalAccountStores stores, UserManager<LocalUser> users, LocalDataUse dataUse,
+    GoogleLoginTickets tickets) : PageModel
 {
     public bool ContinueLink { get; private set; }
     public string? ConfirmationPage { get; private set; }
@@ -41,6 +42,7 @@ public sealed class GoogleResultModel(GoogleSignIn google, SignInManager<LocalUs
                 login.ProviderKey == info.ProviderKey).Select(login => login.UserId).SingleOrDefaultAsync();
             if (id is null)
             {
+                if (!tickets.Matches(info, null, null)) return Page();
                 CreateAccount = true;
                 return Page();
             }
@@ -48,6 +50,9 @@ public sealed class GoogleResultModel(GoogleSignIn google, SignInManager<LocalUs
             await gate.WaitAsync(HttpContext.RequestAborted);
             try
             {
+                registry.ChangeTracker.Clear();
+                var user = await users.FindByIdAsync(id);
+                if (user is null || !tickets.Take(info, user.Id, user.SecurityStamp)) return Page();
                 // Google authenticates with its own factors; the app's TOTP protects local password sign-in.
                 var result = await signIn.ExternalLoginSignInAsync(GoogleSignIn.Scheme, info.ProviderKey, isPersistent: false, bypassTwoFactor: true);
                 if (!result.Succeeded)
@@ -76,6 +81,12 @@ public sealed class GoogleResultModel(GoogleSignIn google, SignInManager<LocalUs
         // Existing mappings always win. Never attach a Google subject by name or email.
         if (await users.FindByLoginAsync(info.LoginProvider, info.ProviderKey) is not null)
             return RedirectToPage("/Accounts/GoogleResult");
+        if (!tickets.Take(info, null, null))
+        {
+            CreateAccount = false;
+            await HttpContext.SignOutAsync(IdentityConstants.ExternalScheme);
+            return Page();
+        }
         using var store = new SyntheticDatabase(Directory.GetCurrentDirectory());
         await using var transaction = await registry.Database.BeginTransactionAsync();
         var user = new LocalUser { UserName = "google-" + Guid.NewGuid().ToString("N")[..12], StoreRoot = store.RootPath };

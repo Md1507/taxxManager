@@ -8,6 +8,32 @@ namespace TaxManager.Web.Tests.Security;
 public sealed class HostTests
 {
     [Fact]
+    public async Task Security_headers_cover_normal_static_and_rejected_responses()
+    {
+        await using var host = await DemoHost.StartAsync();
+        using var client = new HttpClient { BaseAddress = host.Address };
+        using var rejectedRequest = new HttpRequestMessage(HttpMethod.Get, "/");
+        rejectedRequest.Headers.Host = "attacker.example";
+        using var normal = await client.GetAsync("/");
+        using var asset = await client.GetAsync("/workspace.js");
+        using var rejected = await client.SendAsync(rejectedRequest);
+        Assert.Equal(HttpStatusCode.OK, normal.StatusCode);
+        Assert.Equal(HttpStatusCode.OK, asset.StatusCode);
+        Assert.Equal(HttpStatusCode.Forbidden, rejected.StatusCode);
+        foreach (var response in new[] { normal, asset, rejected })
+        {
+            Assert.Equal("nosniff", Assert.Single(response.Headers.GetValues("X-Content-Type-Options")));
+            var csp = Assert.Single(response.Headers.GetValues("Content-Security-Policy"));
+            Assert.Contains("default-src 'self'", csp);
+            Assert.Contains("img-src 'self' data:", csp);
+            Assert.Contains("object-src 'none'", csp);
+            Assert.Contains("base-uri 'none'", csp);
+            Assert.Contains("frame-ancestors 'none'", csp);
+            Assert.True(response.Headers.CacheControl?.NoStore);
+        }
+    }
+
+    [Fact]
     public async Task Remote_host_header_is_rejected_even_on_loopback()
     {
         await using var host = await DemoHost.StartAsync();
